@@ -1601,6 +1601,7 @@ section[id] { scroll-margin-top: 90px; }
     walls.forEach(function (w) {
       if (w.fin && terra) w.fin.terra = true;
       if (!(w.fin && w.fin.terra)) return;
+      if (w.fin.w < 80) { var gr = 80 - w.fin.w; w.fin.w = 80; w.fin.da = Math.max(0, Math.min(w.fin.da - Math.round(gr / 2), w.L - 80)); }
       // se la proposta ha lasciato la parete libera vicino alla portafinestra, la portafinestra va proprio lì
       var s = 0, best = null;
       w.mods.forEach(function (m) { var ov = Math.min(s + m.w, w.fin.da + w.fin.w) - Math.max(s, w.fin.da); if (m.t === 'spazio' && m.w >= w.fin.w && ov > 0 && (!best || ov > best.ov)) best = { s: s, w: m.w, ov: ov }; s += m.w; });
@@ -1664,7 +1665,7 @@ section[id] { scroll-margin-top: 90px; }
     var f0 = row.fin.da, f1 = row.fin.da + row.fin.w, s = 0, out = [], lost = [];
     row.mods.forEach(function (m) {
       var a = s, b = s + m.w; s = b;
-      if (Math.min(b, f1) - Math.max(a, f0) > 2) { if (/^(lavello|lavastoviglie|piano_cottura|forno_sotto|frigo_sottotop)$/.test(m.t)) lost.push({ t: m.t, w: m.w }); var last = out[out.length - 1]; if (last && last.t === 'spazio') last.w += m.w; else out.push({ t: 'spazio', w: m.w }); }
+      if (Math.min(b, f1) - Math.max(a, f0) > 2) { if (/^(lavello|lavastoviglie|piano_cottura|forno_sotto|frigo_sottotop|colonna_frigo|colonna_forno)$/.test(m.t)) lost.push({ t: m.t, w: m.w }); var last = out[out.length - 1]; if (last && last.t === 'spazio') last.w += m.w; else out.push({ t: 'spazio', w: m.w }); }
       else out.push(m);
     });
     // un riempitivo rimasto attaccato alla parete libera diventa parete libera
@@ -1677,11 +1678,14 @@ section[id] { scroll-margin-top: 90px; }
   function placeLost(rows, lost) {
     var FREE = /^(base|cassettiera|estraibile|raccordo)$/;
     lost.sort(function (a, b) { return b.w - a.w; }).forEach(function (m) {
-      var best = null;
+      var best = null, col = /^colonna_/.test(m.t), OK = col ? /^(base|cassettiera|estraibile|raccordo|spazio)$/ : FREE;
       rows.forEach(function (r) {
+        if (col && r.kind !== 'parete') return;
+        var st = [], s0 = 0; r.mods.forEach(function (x) { st.push(s0); s0 += x.w; });
+        function free(k) { var x = r.mods[k]; if (!OK.test(x.t)) return false; return !(col && r.fin && Math.min(st[k] + x.w, r.fin.da + r.fin.w) - Math.max(st[k], r.fin.da) > 2); }
         for (var i = 0; i < r.mods.length; i++) {
           var sum = 0;
-          for (var j = i; j < r.mods.length && FREE.test(r.mods[j].t); j++) {
+          for (var j = i; j < r.mods.length && free(j); j++) {
             sum += r.mods[j].w;
             if (sum >= m.w) { if (!best || sum - m.w < best.ex) best = { r: r, i: i, n: j - i + 1, ex: sum - m.w }; break; }
           }
