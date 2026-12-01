@@ -1671,7 +1671,7 @@ section[id] { scroll-margin-top: 90px; }
     }
     var kf = F.kf || '';
     // cucina ad angolo scelta nel modulo: la Parete B c'è sempre
-    if (kf === 'Ad angolo' && walls[0] && !walls[1]) {
+    if ((kf === 'Ad angolo' || F.lenB) && walls[0] && !walls[1]) {
       var BL = F.lenB || 180, bm = [{ t: 'angolo', w: 97 }], brem = BL - 97;
       while (brem > 15) { var bb0 = (PC.base || []).filter(function (x) { return x[0] <= brem; }).pop(); if (!bb0) break; bm.push({ t: 'base', w: bb0[0] }); brem -= bb0[0]; }
       if (brem > 0) bm.push({ t: 'raccordo', w: brem });
@@ -1679,6 +1679,13 @@ section[id] { scroll-margin-top: 90px; }
       walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
     }
     if (walls[1] && F.lenB) fitRow(walls[1], F.lenB, false);
+    // cucina lineare o con isola scelta nel modulo: la seconda parete non c'è, i suoi moduli importanti vanno altrove
+    var preLost = [];
+    if (walls[1] && !F.lenB && (kf === 'Lineare' || kf === 'Con isola')) {
+      walls[1].mods.forEach(function (m) { if (/^(lavello|lavastoviglie|piano_cottura|forno_sotto|frigo_sottotop|colonna_frigo|colonna_forno)$/.test(m.t)) preLost.push({ t: m.t, w: m.w }); });
+      np.rows.splice(np.rows.indexOf(walls[1]), 1);
+      walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
+    }
     // penisola o isola: se il cliente la chiede c'è sempre, con la sua misura se l'ha scritta
     var want = kf === 'Con penisola' ? 'penisola' : kf === 'Con isola' ? 'isola' : (/\bisol[ae]\b|kitchen island|\binsul[aă]\b|[îi]lot\b|kochinsel/i.test(desc || '') ? 'isola' : '');
     var pi = np.rows.filter(function (r) { return r.kind === 'isola' || r.kind === 'penisola'; })[0];
@@ -1694,7 +1701,7 @@ section[id] { scroll-margin-top: 90px; }
       }
     }
     if (pi && F.lenP) fitRow(pi, F.lenP, false);
-    var lost = [];
+    var lost = preLost;
     if (F.aps && F.aps.length) {
       // finestre e porte scritte nel modulo: sono le misure vere, comandano loro
       walls.forEach(function (w) { w.fins = []; });
@@ -1885,7 +1892,10 @@ section[id] { scroll-margin-top: 90px; }
   // rimette lavello, cottura e lavastoviglie al posto di basi semplici (anche sulla penisola), senza cambiare le misure
   function placeLost(rows, lost) {
     var FREE = /^(base|cassettiera|estraibile|raccordo)$/;
+    var SAME = { piano_cottura: /^(piano_cottura|forno_sotto)$/, forno_sotto: /^(piano_cottura|forno_sotto)$/, frigo_sottotop: /^(frigo_sottotop|colonna_frigo)$/, colonna_frigo: /^(frigo_sottotop|colonna_frigo)$/, colonna_forno: /^(colonna_forno|forno_sotto)$/, lavello: /^lavello$/, lavastoviglie: /^lavastoviglie$/ };
     lost.sort(function (a, b) { return b.w - a.w; }).forEach(function (m) {
+      // se in cucina c'è già (un solo piano cottura, un solo frigo...), non serve rimetterlo
+      if (SAME[m.t] && rows.some(function (r) { return r.mods.some(function (x) { return SAME[m.t].test(x.t); }); })) return;
       var best = null, col = /^colonna_/.test(m.t), OK = col ? /^(base|cassettiera|estraibile|raccordo|spazio)$/ : FREE;
       rows.forEach(function (r) {
         if (col && r.kind !== 'parete') return;
@@ -1895,7 +1905,7 @@ section[id] { scroll-margin-top: 90px; }
           var sum = 0;
           for (var j = i; j < r.mods.length && free(j); j++) {
             sum += r.mods[j].w;
-            if (sum >= m.w) { if (!best || sum - m.w < best.ex) best = { r: r, i: i, n: j - i + 1, ex: sum - m.w }; break; }
+            if (sum >= m.w) { var sc = sum - m.w + (col && i > 0 && j < r.mods.length - 1 ? 500 : 0); if (!best || sc < best.sc) best = { r: r, i: i, n: j - i + 1, ex: sum - m.w, sc: sc }; break; }
           }
         }
       });
@@ -2029,7 +2039,7 @@ section[id] { scroll-margin-top: 90px; }
       var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + finsTxt(r) + ': ' + r.mods.map(pcLine).join(' + ');
     }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno'; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
       (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
-      (plan.tavolo ? ' | Zona pranzo ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm: tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
+      (plan.tavolo ? ' | Zona pranzo' + (plan.tavolo.room ? '' : ' ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm') + ': tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.room ? ' (posizione nella pianta)' : plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
     aiExpl.textContent = plan.spiegazione;
     aiTips.innerHTML = plan.consigli.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
     aiTips.hidden = !plan.consigli.length;
@@ -2073,7 +2083,7 @@ section[id] { scroll-margin-top: 90px; }
   function syncMore() {
     var os = forma === 'Open space', kf = curKf();
     document.getElementById('ai-os').hidden = !os;
-    document.getElementById('ai-lenb-f').hidden = kf !== 'Ad angolo';
+    document.getElementById('ai-lenb-f').hidden = !/^(Ad angolo|Con penisola|Con isola)$/.test(kf);
     document.getElementById('ai-plen-f').hidden = !(kf === 'Con penisola' || kf === 'Con isola');
     document.getElementById('ai-kx').hidden = !/^(Ad angolo|Con penisola|Con isola)$/.test(kf);
     document.getElementById('ai-ap').hidden = !(os || /^(Ad angolo|Con penisola|Con isola)$/.test(forma));
@@ -2081,7 +2091,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function syncWalls() {
     var kf = curKf(), opts = [['A', TX.apWalls.A]];
-    if (kf === 'Ad angolo') opts.push(['B', TX.apWalls.B]);
+    if (/^(Ad angolo|Con penisola|Con isola)$/.test(kf)) opts.push(['B', TX.apWalls.B]);
     if (forma === 'Open space') opts.push(['S', TX.apWalls.S]);
     apList.querySelectorAll('.ap-p').forEach(function (sel) {
       var v = sel.value;
@@ -2116,7 +2126,7 @@ section[id] { scroll-margin-top: 90px; }
   function numv(id, a, b) { var v = parseInt((document.getElementById(id) || {}).value, 10); return v >= a && v <= b ? v : 0; }
   function readForm() {
     var os = forma === 'Open space', kf = curKf(), F = { kf: /^(Lineare|Ad angolo|Con penisola|Con isola)$/.test(kf) ? kf : '' };
-    F.lenB = F.kf === 'Ad angolo' ? numv('ai-lenb', 60, 600) : 0;
+    F.lenB = /^(Ad angolo|Con penisola|Con isola)$/.test(F.kf) ? numv('ai-lenb', 60, 600) : 0;
     F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
     F.aps = document.getElementById('ai-ap').hidden ? [] : readAps();
     if (os) {
@@ -2136,7 +2146,7 @@ section[id] { scroll-margin-top: 90px; }
     var n = function (v, a, b) { v = Math.round(Number(v)); return v >= a && v <= b ? v : 0; }, p = [];
     var KF = { 'Lineare': 'lineare', 'Ad angolo': 'ad angolo', 'Con penisola': 'con penisola', 'Con isola': 'con isola' };
     if (KF[x.kf]) p.push('cucina ' + KF[x.kf]);
-    if (n(x.lenB, 60, 600)) p.push('seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
+    if (n(x.lenB, 60, 600)) p.push((x.kf === 'Con penisola' ? 'cucina a U: Parete A, Parete B e penisola; ' : x.kf === 'Con isola' ? 'cucina ad angolo con isola; ' : '') + 'seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
     if (n(x.lenP, 90, 300)) p.push((x.kf === 'Con isola' ? 'isola' : 'penisola') + ' lunga ' + n(x.lenP, 90, 300) + ' cm');
     if (n(x.rl, 200, 3000) && n(x.rw, 200, 2000)) p.push('stanza ' + n(x.rl, 200, 3000) + ' x ' + n(x.rw, 200, 2000) + ' cm, ' + ({ fila: 'zone tutte in fila', fronte: "cucina e soggiorno uno di fronte all'altro", L: 'cucina e soggiorno a L' }[x.disp] || 'zone tutte in fila'));
     if (x.posti === 0) p.push('senza zona pranzo'); else if (n(x.posti, 2, 12)) p.push('zona pranzo con tavolo da ' + n(x.posti, 2, 12) + ' posti');
@@ -2388,6 +2398,8 @@ section[id] { scroll-margin-top: 90px; }
     if (RL < kx1 + 60) { RL = kx1 + 60; warn = true; }
     if (RW < kz1 + 100) { RW = kz1 + 100; warn = true; }
     var X0 = right ? kx1 - RL : 0, X1 = X0 + RL, L = sog.L, disp = R.disp, map;
+    // "in fila" in una stanza stretta: se la parete del soggiorno non ci sta accanto alla cucina, la fila va in profondità
+    if (disp === 'fila' && (right ? X0 + 40 + L > -60 : kx1 + 60 + L + 40 > X1)) disp = 'fronte';
     var tmp = { boxes: [], wins: [], pw: [] };
     living3(tmp, 0, sog);
     var sw = plan.sofa && window.CHSofa ? window.CHSofa.boxes(plan.sofa, { flip: true }) : null, D = sw ? sw.D : 0;
@@ -2468,7 +2480,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function bestYaw(S) {
     var best = 0.5, bs = -1, cb = Math.cos(PITCH0), sb = Math.sin(PITCH0);
-    [0.5, -0.5, 1.1, -1.1, 1.8, -1.8, 2.5, -2.5, Math.PI].forEach(function (y, i) {
+    [0.5, -0.5, 1.1, -1.1].forEach(function (y, i) {
       var cam = [-Math.sin(y) * cb, sb, Math.cos(y) * cb], sc = 0;
       S.boxes.forEach(function (b) {
         if (!b.fr) return;
