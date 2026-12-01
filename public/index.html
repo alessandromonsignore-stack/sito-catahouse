@@ -668,6 +668,10 @@ button.dv-plan { background: none; border: 0; color: inherit; cursor: pointer; w
 .k3f.chair.t { fill: #3a3129; }
 .k3f.chair.l { fill: #2e2721; }
 .k3f.chair.s { fill: #221d18; }
+.k3f.lib { stroke: var(--ivory); }
+.k3f.lib.t { fill: #3a2f25; }
+.k3f.lib.l { fill: #2e251d; }
+.k3f.lib.s { fill: #221b15; }
 .k3win { fill: none; stroke: var(--brass); stroke-width: 1.4; stroke-linejoin: round; opacity: 0.9; }
 .kl.win { stroke: var(--brass); }
 .hp { display: none !important; }
@@ -1218,7 +1222,7 @@ section[id] { scroll-margin-top: 90px; }
 
 <script>
 (function () {
-  /*I18N*/var TX = {"lang": "it", "copied": "Numero copiato", "selected": "Numero selezionato", "menuOpen": "Apri il menu", "menuClose": "Chiudi il menu", "fName": "il nome", "fSurname": "il cognome", "fTel": "un numero di telefono valido", "fMsg": "la descrizione della richiesta (almeno qualche parola)", "fPrivacy": "la conferma dell'informativa privacy", "missing": "Manca {x}.", "waHead": "Ciao CataHouse! Nuova richiesta dal sito.", "waName": "Nome", "waTel": "Telefono", "waReq": "Richiesta", "wallA": "Parete A", "wallB": "Parete B", "pen": "Penisola", "isl": "Isola", "titleFallback": "La tua cucina", "tipi": {"lavello": "lavello", "lavastoviglie": "lavastoviglie", "piano_cottura": "piano cottura", "forno_sotto": "forno sotto il piano", "base": "base", "cassettiera": "cassettiera", "estraibile": "estraibile", "angolo": "angolo", "frigo_sottotop": "frigo sottotop", "colonna_frigo": "colonna frigo", "colonna_forno": "colonna forno", "colonna_dispensa": "colonna dispensa", "raccordo": "raccordo", "base_sospesa": "base sospesa", "colonna_giorno": "colonna soggiorno", "spazio": "parete libera"}, "tipiShort": {"lavello": "LAV", "lavastoviglie": "LS", "piano_cottura": "PC", "forno_sotto": "FORNO", "base": "", "cassettiera": "CASS", "estraibile": "E", "angolo": "ANG", "frigo_sottotop": "FRIGO", "colonna_frigo": "FRIGO", "colonna_forno": "FORNO", "colonna_dispensa": "DISP", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "Vorrei questo progetto: {t}. {s}.", "notes": " Le mie note: {n}", "prefillStart": "Vorrei un progetto per la mia cucina.", "wallLen": "Parete {n} cm.", "needInput": "Scrivi almeno la lunghezza della parete o qualche riga sulla tua cucina.", "busy": "Il progettista sta disegnando la tua cucina", "tagExample": "Esempio", "tagYours": "La tua proposta", "aiLang": "italiano, dando del tu al cliente", "err": {"not_granted": "Per usare il progettista devi consentire l'uso dell'AI. Intanto puoi richiederci un progetto con il pulsante qui sotto.", "rate_limited": "Troppe richieste in poco tempo: riprova tra qualche minuto.", "daily_limit": "Per oggi hai già provato il progettista 3 volte. Richiedi il progetto con le misure: lo prepariamo noi sulla tua cucina.", "invalid_json": "Non sono riuscito a leggere la proposta: riprova, magari con una descrizione più semplice.", "unavailable": "Il progettista AI in questo momento non è attivo. Raccontaci la tua cucina con il pulsante \"Richiedi il progetto con le misure\" e la progettiamo noi."}, "example": {"titolo": "Cucina lineare con colonne", "spiegazione": "Un esempio di cucina lineare: lavello e lavastoviglie vicini, il piano cottura con la cappa e un estraibile per spezie e oli, poi le colonne di forno e frigo. Scrivi la tua parete e i tuoi desideri qui sopra e il progettista prepara la tua proposta.", "consigli": ["Tra piano cottura e colonna conviene lasciare un po' di piano libero per appoggiare le pentole", "Con una parete più corta il frigo può diventare sottotop e il forno andare sotto il piano"]}, "k3aria": "Vista 3D della cucina proposta: ", "hintTouch": "Scorri di lato per ruotare", "quizCount": "Domanda {n} di {t}", "yourStyle": "Il tuo stile", "quizWa": "Ciao CataHouse! Ho fatto il quiz sul sito: il mio stile è {s}.", "quizWaEnd": "Vorrei parlarne in negozio.", "startFrom": "Partiamo da: {r}. Vieni a vederlo dal vivo in Viale Mazzini.", "talk": "Parliamone in negozio", "again": "Rifai il quiz", "styles": {"M": {"name": "Moderno", "desc": "Linee essenziali, superfici lisce e colori neutri con un dettaglio deciso. Ti piace una casa ordinata, dove ogni cosa ha il suo posto.", "tips": ["Cucine con ante senza maniglie", "Divani dalle linee basse", "Luci a sospensione essenziali"]}, "C": {"name": "Classico", "desc": "Ami il fascino che non passa di moda: legni pregiati, dettagli curati, marmo e tessuti morbidi.", "tips": ["Cucine con ante a telaio", "Vetrine e boiserie", "Lampadari e luci calde"]}, "N": {"name": "Naturale", "desc": "Luce, legno chiaro, fibre naturali e piante: per te la casa è un posto dove respirare.", "tips": ["Rovere e frassino", "Tessuti in lino e cotone", "Lampade in paglia e carta"]}, "I": {"name": "Industriale", "desc": "Carattere da loft: metallo, mattoni, legno vissuto e un tocco di città.", "tips": ["Piani effetto cemento", "Strutture in metallo nero", "Mensole a giorno e luci a gabbia"]}}, "quiz": [{"q": "Quale sedia sceglieresti?", "key": "Sedia", "opts": ["Linee pulite", "Eleganza classica", "Legno naturale", "Metallo e carattere"]}, {"q": "Che materiale ti piace toccare?", "key": "Materiale", "opts": ["Laccato opaco", "Marmo e venature", "Rovere e fibre", "Mattoni e ferro"]}, {"q": "Che lampada accenderesti?", "key": "Lampada", "opts": ["Sospensione essenziale", "Lampadario", "Paglia intrecciata", "Lampadina a gabbia"]}, {"q": "Da quale stanza vuoi partire?", "key": "Stanza", "opts": ["Cucina", "Soggiorno", "Camera", "Tutta la casa"]}], "fMail": "un'email valida (oppure lasciala vuota)", "waMail": "Email", "doneOkE": "Richiesta ricevuta", "doneOkT": "Grazie, ti ricontattiamo noi", "doneOkS": "Abbiamo ricevuto la tua richiesta e ti richiamiamo a breve. Se vuoi una risposta ancora più veloce, invia anche il messaggio su WhatsApp: è già pronto.", "pcNote": "Moduli del listino Prima Cucine", "living": "Soggiorno", "sofa": "Divano", "needSogg": "Per l'open space scrivi anche quanto è lunga la parete del soggiorno (tra 150 e 1200 cm).", "table": "Tavolo", "seats": "{n} posti"};/*/I18N*/
+  /*I18N*/var TX = {"lang": "it", "copied": "Numero copiato", "selected": "Numero selezionato", "menuOpen": "Apri il menu", "menuClose": "Chiudi il menu", "fName": "il nome", "fSurname": "il cognome", "fTel": "un numero di telefono valido", "fMsg": "la descrizione della richiesta (almeno qualche parola)", "fPrivacy": "la conferma dell'informativa privacy", "missing": "Manca {x}.", "waHead": "Ciao CataHouse! Nuova richiesta dal sito.", "waName": "Nome", "waTel": "Telefono", "waReq": "Richiesta", "wallA": "Parete A", "wallB": "Parete B", "pen": "Penisola", "isl": "Isola", "titleFallback": "La tua cucina", "tipi": {"lavello": "lavello", "lavastoviglie": "lavastoviglie", "piano_cottura": "piano cottura", "forno_sotto": "forno sotto il piano", "base": "base", "cassettiera": "cassettiera", "estraibile": "estraibile", "angolo": "angolo", "frigo_sottotop": "frigo sottotop", "colonna_frigo": "colonna frigo", "colonna_forno": "colonna forno", "colonna_dispensa": "colonna dispensa", "raccordo": "raccordo", "base_sospesa": "base sospesa", "colonna_giorno": "colonna soggiorno", "spazio": "parete libera"}, "tipiShort": {"lavello": "LAV", "lavastoviglie": "LS", "piano_cottura": "PC", "forno_sotto": "FORNO", "base": "", "cassettiera": "CASS", "estraibile": "E", "angolo": "ANG", "frigo_sottotop": "FRIGO", "colonna_frigo": "FRIGO", "colonna_forno": "FORNO", "colonna_dispensa": "DISP", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "Vorrei questo progetto: {t}. {s}.", "notes": " Le mie note: {n}", "prefillStart": "Vorrei un progetto per la mia cucina.", "wallLen": "Parete {n} cm.", "needInput": "Scrivi almeno la lunghezza della parete o qualche riga sulla tua cucina.", "busy": "Il progettista sta disegnando la tua cucina", "tagExample": "Esempio", "tagYours": "La tua proposta", "aiLang": "italiano, dando del tu al cliente", "err": {"not_granted": "Per usare il progettista devi consentire l'uso dell'AI. Intanto puoi richiederci un progetto con il pulsante qui sotto.", "rate_limited": "Troppe richieste in poco tempo: riprova tra qualche minuto.", "daily_limit": "Per oggi hai già provato il progettista 3 volte. Richiedi il progetto con le misure: lo prepariamo noi sulla tua cucina.", "invalid_json": "Non sono riuscito a leggere la proposta: riprova, magari con una descrizione più semplice.", "unavailable": "Il progettista AI in questo momento non è attivo. Raccontaci la tua cucina con il pulsante \"Richiedi il progetto con le misure\" e la progettiamo noi."}, "example": {"titolo": "Cucina lineare con colonne", "spiegazione": "Un esempio di cucina lineare: lavello e lavastoviglie vicini, il piano cottura con la cappa e un estraibile per spezie e oli, poi le colonne di forno e frigo. Scrivi la tua parete e i tuoi desideri qui sopra e il progettista prepara la tua proposta.", "consigli": ["Tra piano cottura e colonna conviene lasciare un po' di piano libero per appoggiare le pentole", "Con una parete più corta il frigo può diventare sottotop e il forno andare sotto il piano"]}, "k3aria": "Vista 3D della cucina proposta: ", "hintTouch": "Scorri di lato per ruotare", "quizCount": "Domanda {n} di {t}", "yourStyle": "Il tuo stile", "quizWa": "Ciao CataHouse! Ho fatto il quiz sul sito: il mio stile è {s}.", "quizWaEnd": "Vorrei parlarne in negozio.", "startFrom": "Partiamo da: {r}. Vieni a vederlo dal vivo in Viale Mazzini.", "talk": "Parliamone in negozio", "again": "Rifai il quiz", "styles": {"M": {"name": "Moderno", "desc": "Linee essenziali, superfici lisce e colori neutri con un dettaglio deciso. Ti piace una casa ordinata, dove ogni cosa ha il suo posto.", "tips": ["Cucine con ante senza maniglie", "Divani dalle linee basse", "Luci a sospensione essenziali"]}, "C": {"name": "Classico", "desc": "Ami il fascino che non passa di moda: legni pregiati, dettagli curati, marmo e tessuti morbidi.", "tips": ["Cucine con ante a telaio", "Vetrine e boiserie", "Lampadari e luci calde"]}, "N": {"name": "Naturale", "desc": "Luce, legno chiaro, fibre naturali e piante: per te la casa è un posto dove respirare.", "tips": ["Rovere e frassino", "Tessuti in lino e cotone", "Lampade in paglia e carta"]}, "I": {"name": "Industriale", "desc": "Carattere da loft: metallo, mattoni, legno vissuto e un tocco di città.", "tips": ["Piani effetto cemento", "Strutture in metallo nero", "Mensole a giorno e luci a gabbia"]}}, "quiz": [{"q": "Quale sedia sceglieresti?", "key": "Sedia", "opts": ["Linee pulite", "Eleganza classica", "Legno naturale", "Metallo e carattere"]}, {"q": "Che materiale ti piace toccare?", "key": "Materiale", "opts": ["Laccato opaco", "Marmo e venature", "Rovere e fibre", "Mattoni e ferro"]}, {"q": "Che lampada accenderesti?", "key": "Lampada", "opts": ["Sospensione essenziale", "Lampadario", "Paglia intrecciata", "Lampadina a gabbia"]}, {"q": "Da quale stanza vuoi partire?", "key": "Stanza", "opts": ["Cucina", "Soggiorno", "Camera", "Tutta la casa"]}], "fMail": "un'email valida (oppure lasciala vuota)", "waMail": "Email", "doneOkE": "Richiesta ricevuta", "doneOkT": "Grazie, ti ricontattiamo noi", "doneOkS": "Abbiamo ricevuto la tua richiesta e ti richiamiamo a breve. Se vuoi una risposta ancora più veloce, invia anche il messaggio su WhatsApp: è già pronto.", "pcNote": "Moduli del listino Prima Cucine", "living": "Soggiorno", "sofa": "Divano", "needSogg": "Per l'open space scrivi anche quanto è lunga la parete del soggiorno (tra 150 e 1200 cm).", "table": "Tavolo", "seats": "{n} posti", "shelf": "Libreria divisoria bifacciale"};/*/I18N*/
   var btn = document.getElementById('copy-tel');
   var toast = document.getElementById('toast');
   var timer;
@@ -1493,6 +1497,7 @@ section[id] { scroll-margin-top: 90px; }
     }
     if (row.tav) {
       var T = row.tav, ta = x0 + T.c * k, hw = T.a / 2 * k;
+      if (T.lib) rect(x0 + (T.lb - 17) * k, Y(200), 35 * k, 200 * v, 'kl col');
       rect(ta - hw, Y(76), 2 * hw, 4 * v, 'kl');
       line('M' + (ta - hw + 5 * k) + ' ' + Y(72) + ' L' + (ta - hw + 5 * k) + ' ' + yF + ' M' + (ta + hw - 5 * k) + ' ' + Y(72) + ' L' + (ta + hw - 5 * k) + ' ' + yF, 'kl');
       [-1, 1].forEach(function (sd) {
@@ -1533,6 +1538,15 @@ section[id] { scroll-margin-top: 90px; }
   function table3(S, xs, T) {
     function bx(x0, x1, y0, y1, z0, z1, kind) { S.boxes.push({ x0: x0, x1: x1, y0: y0, y1: y1, z0: z0, z1: z1, kind: kind, deco: [] }); }
     var X0 = xs + T.c - T.a / 2, X1 = xs + T.c + T.a / 2;
+    if (T.lib) {
+      var lx = xs + T.lb, lb = { x0: lx - 17, x1: lx + 18, y0: 0, y1: 200, z0: 40, z1: 220, kind: 'lib', deco: [] };
+      ['+x', '-x'].forEach(function (f) {
+        var x = f === '+x' ? lb.x1 : lb.x0;
+        [40, 80, 120, 160].forEach(function (y) { lb.deco.push({ f: f, p: [[x, y, lb.z0], [x, y, lb.z1]], c: '', z: false }); });
+        [100, 160].forEach(function (z) { lb.deco.push({ f: f, p: [[x, 0, z], [x, 200, z]], c: 'thin', z: false }); });
+      });
+      S.boxes.push(lb);
+    }
     bx(X0, X1, 72, 76, T.z0, T.z1, 'table');
     [[X0 + 3, T.z0 + 3], [X1 - 8, T.z0 + 3], [X0 + 3, T.z1 - 8], [X1 - 8, T.z1 - 8]].forEach(function (p) { bx(p[0], p[0] + 5, 0, 72, p[1], p[1] + 5, 'table'); });
     T.chairs.forEach(function (c) {
@@ -1647,7 +1661,10 @@ section[id] { scroll-margin-top: 90px; }
       var T = np.tavolo;
       T.zona = Math.max(190, Math.min(T.zona || Math.round(sg.L * 0.045) * 10, sg.L - 200));
       T.L = Math.max(120, Math.min(T.L, 240));
+      var pm = /(\d{1,2})\s*(sedie|posti|persone|chairs|seats|scaune|locuri|persoane|chaises|places|personnes|st[üu]hle|pl[äa]tze|personen)/i.exec(desc || '');
+      if (pm) T.posti = Number(pm[1]);
       T.posti = Math.max(2, Math.min(T.posti, 10));
+      T.lib = /librer|divisori|bifacc|bookcase|divider|bibliotec|bibliot|raumteiler|b[üu]cherregal|s[ée]parat/i.test(desc || '');
       T.perp = T.zona < T.L + 110;
       if (T.perp) T.L = Math.max(T.L, Math.min(240, Math.ceil(T.posti / 2) * 60 - (T.posti % 2 ? 0 : 60)));
       // con la Parete B il soggiorno sta a sinistra della cucina: la zona pranzo va dalla parte della cucina
@@ -1655,6 +1672,7 @@ section[id] { scroll-margin-top: 90px; }
       T.s0 = right ? sg.L - T.zona : 0; T.s1 = T.s0 + T.zona;
       sg.dz = right ? { s0: 0, s1: T.s0 } : { s0: T.s1, s1: sg.L };
       sg.mods = livingWall(T.zona, sg.dz.s1 - sg.dz.s0, right);
+      T.lb = right ? T.s0 : T.s1;
       sg.tav = T; tableLay(sg);
     } else np.tavolo = null;
     var dzw = sg ? (sg.dz ? sg.dz.s1 - sg.dz.s0 : sg.L) : 0;
@@ -1711,6 +1729,24 @@ section[id] { scroll-margin-top: 90px; }
     dv.push({ t: 'spazio', w: g - Math.floor(g / 2) });
     if (col) dv.push({ t: 'colonna_giorno', w: col });
     return mergeFree((right ? dv.concat(pz) : pz.concat(dv)).filter(function (m) { return m.w > 0; }));
+  }
+  // misure scritte nella descrizione ("parete lunga 4.35 metri", "soggiorno 552 cm", "4 m e 20"): servono se i campi sono vuoti
+  function descLens(t) {
+    var out = { k: 0, s: 0 }, re = /(\d+(?:[.,]\d+)?)\s*(m|mt|metri|metro|meters?|metres?|cm|centimetri|centimeters?|centimètres?|zentimeter|metri|metrii?)?\b(?:\s*e\s*(\d{1,2})\b)?/gi, m;
+    while ((m = re.exec(t || ''))) {
+      var v = parseFloat(m[1].replace(',', '.')), u = (m[2] || '').toLowerCase(), cm;
+      if (m[3] && /^m/.test(u)) cm = Math.round(v * 100 + Number(m[3]));
+      else if (/^c|^z/.test(u)) cm = Math.round(v);
+      else if (/^m/.test(u)) cm = Math.round(v * 100);
+      else if (v >= 100) cm = Math.round(v);
+      else continue;
+      if (cm < 60 || cm > 1500) continue;
+      var before = t.slice(Math.max(0, m.index - 40), m.index), cut = Math.max(before.lastIndexOf(','), before.lastIndexOf(';'), before.search(/\.\s[^.]*$/));
+      if (cut >= 0) before = before.slice(cut + 1);
+      if (/soggiorn|living|salott|zona giorno|sufragerie|camera de zi|wohn|s[ée]jour|salon|lounge/i.test(before)) { if (!out.s) out.s = cm; }
+      else if (!out.k) out.k = cm;
+    }
+    return out;
   }
   async function withSofa(np) {
     if (!np.divano || !window.CHSofa) return;
@@ -1792,18 +1828,18 @@ section[id] { scroll-margin-top: 90px; }
     aiTitle.textContent = plan.titolo;
     wallComp.innerHTML = plan.rows.map(function (r) {
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(TIPI[m.t][1]); }).join(' · ') + '</p>';
-    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + plan.tavolo.L + ' × 90 cm · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
+    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + plan.tavolo.L + ' × 90 cm · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
       var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + (r.fin ? ' [finestra da ' + r.fin.da + ' cm, larga ' + r.fin.w + ' cm]' : '') + ': ' + r.mods.map(pcLine).join(' + ');
     }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno'; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
       (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
-      (plan.tavolo ? ' | Zona pranzo ' + plan.tavolo.zona + ' cm: tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' : '');
+      (plan.tavolo ? ' | Zona pranzo ' + plan.tavolo.zona + ' cm: tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
     aiExpl.textContent = plan.spiegazione;
     aiTips.innerHTML = plan.consigli.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
     aiTips.hidden = !plan.consigli.length;
     var summary = plan.rows.map(function (r) { return r.nome + ': ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return TIPI[m.t][1]; }).join(', '); }).join('. ');
     if (plan.sofa) summary += '. ' + TX.sofa + ': Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' ' + plan.sofa.lati[0].L + ' cm';
-    if (plan.tavolo) summary += '. ' + TX.table + ': ' + TX.seats.replace('{n}', plan.tavolo.posti);
+    if (plan.tavolo) summary += '. ' + TX.table + ': ' + TX.seats.replace('{n}', plan.tavolo.posti) + (plan.tavolo.lib ? '. ' + TX.shelf : '');
     var note = aiDesc.value.trim();
     wallCta.setAttribute('data-prefill', TX.prefillPlan.replace('{t}', function () { return plan.titolo; }).replace('{s}', function () { return summary; }) + (note ? TX.notes.replace('{n}', function () { return note; }) : ''));
     show3d(plan);
@@ -1850,9 +1886,12 @@ section[id] { scroll-margin-top: 90px; }
     e.preventDefault();
     var len = parseInt(aiLen.value, 10);
     if (!(len >= 60 && len <= 1500)) len = 0;
-    var desc = aiDesc.value.trim().slice(0, 1500);
+    var desc = aiDesc.value.trim().slice(0, 1500), dl = descLens(desc);
+    if (!len && dl.k) { len = dl.k; aiLen.value = len; }
+    if (dl.s && forma === 'Consigliami tu') { var osb = formaBox.querySelector('button[data-forma="Open space"]'); if (osb) osb.click(); }
     if (!len && desc.length < 8) { fail(TX.needInput); return; }
     var sogg = parseInt(document.getElementById('ai-sogg').value, 10);
+    if (!(sogg >= 150 && sogg <= 1200) && dl.s) { sogg = dl.s; document.getElementById('ai-sogg').value = sogg; }
     if (forma === 'Open space' && !(sogg >= 150 && sogg <= 1200)) { fail(TX.needSogg); return; }
     if (forma !== 'Open space') sogg = 0;
     wallCta.setAttribute('data-prefill', TX.prefillStart + ' ' + (len ? TX.wallLen.replace('{n}', len) + ' ' : '') + desc);
