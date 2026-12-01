@@ -957,8 +957,8 @@ section[id] { scroll-margin-top: 90px; }
       <div class="wall">
         <form class="ai-form" id="ai-form" novalidate>
           <div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h" id="ai-forma-l"><span class="hp">Step 1: </span>Kitchen layout</h3><div class="seg seg-wide seg-ico seg-shape" id="ai-forma" role="group" aria-labelledby="ai-forma-l"><button type="button" data-forma="Lineare" aria-pressed="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/></svg>Straight</button><button type="button" data-forma="Ad angolo" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="23" y="7" width="5" height="11"/></svg>L-shaped</button><button type="button" data-forma="A U" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="23" y="7" width="5" height="11"/><rect x="2" y="7" width="5" height="11"/></svg>U-shaped</button><button type="button" data-forma="Con penisola" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="5" y="9" width="5" height="10"/></svg>With peninsula</button><button type="button" data-forma="Con isola" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="8" y="12" width="14" height="5"/></svg>With island</button></div></div></div>
-          <div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 2: </span>Measurements</h3><div class="ai-grid"><label class="f" for="ai-len"><span>Main wall (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="e.g. 320"></label><label hidden class="f" id="ai-lenb-f" for="ai-lenb"><span>Second wall (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label class="f" id="ai-kdep-f" for="ai-kdep" hidden><span>Kitchen depth (cm)</span><input id="ai-kdep" type="number" inputmode="numeric" min="150" max="1500" placeholder="optional"></label><label class="f" id="ai-lenc-f" for="ai-lenc" hidden><span>Left-hand wall (cm)</span><input id="ai-lenc" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label hidden class="f" id="ai-plen-f" for="ai-plen"><span>Peninsula or island (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="300" placeholder="e.g. 180"></label></div><details class="pl-more" id="ai-ap"><summary>Windows and doors (optional)</summary><p class="note">Measure the distance from the left-hand corner, facing the wall.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Add a window or door</button></div></details></div></div>
-          <div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 3: </span>What you need</h3><div class="ai-grid"><label class="f" id="ai-pc-pos-f" for="ai-pc-pos" hidden><span>Hob</span><select id="ai-pc-pos"><option value="parete">On the wall</option><option value="isola">On the island</option></select></label><label class="f" id="ai-lv-pos-f" for="ai-lv-pos" hidden><span>Sink</span><select id="ai-lv-pos"><option value="parete">On the wall</option><option value="isola">On the island</option></select></label><label class="f" for="ai-frigo"><span>Fridge</span><select id="ai-frigo"><option value="colonna">Tall unit</option><option value="sottotop">Under the worktop</option></select></label><label class="f" for="ai-forno"><span>Oven</span><select id="ai-forno"><option value="colonna">Tall unit</option><option value="sotto">Under the hob</option></select></label></div><div class="chk-grid"><label class="chk" for="ai-n-ls"><input type="checkbox" id="ai-n-ls" checked><span>Dishwasher</span></label><label class="chk" for="ai-n-disp"><input type="checkbox" id="ai-n-disp"><span>Tall pantry unit</span></label><label class="chk" for="ai-n-cass"><input type="checkbox" id="ai-n-cass"><span>Drawers instead of doors</span></label><label class="chk" for="ai-n-pens"><input type="checkbox" id="ai-n-pens" checked><span>Wall units</span></label><label class="chk" for="ai-n-cols" id="ai-cols-f" hidden><input type="checkbox" id="ai-n-cols"><span>Wall behind the island all tall units</span></label><label class="chk" for="ai-n-snack" id="ai-snack-f" hidden><input type="checkbox" id="ai-n-snack"><span>Breakfast bar with stools</span></label></div></div></div>
+          <div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 2: </span>Measurements</h3><div class="ai-grid"><label class="f" for="ai-len"><span>Main wall (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="e.g. 320"></label><label hidden class="f" id="ai-lenb-f" for="ai-lenb"><span>Second wall (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label class="f" id="ai-kdep-f" for="ai-kdep" hidden><span>Kitchen depth (cm)</span><input id="ai-kdep" type="number" inputmode="numeric" min="150" max="1500" placeholder="optional"></label><label class="f" id="ai-lenc-f" for="ai-lenc" hidden><span>Left-hand wall (cm)</span><input id="ai-lenc" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label hidden class="f" id="ai-plen-f" for="ai-plen" title="the long side; the depth is already calculated"><span>Peninsula or island (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="300" placeholder="e.g. 180"></label></div><details class="pl-more" id="ai-ap"><summary>Windows and doors (optional)</summary><p class="note">Measure the distance from the left-hand corner, facing the wall.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Add a window or door</button></div></details></div></div>
+          <div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 3: </span>What you need</h3><div class="ai-grid"><label class="f" id="ai-pc-pos-f" for="ai-pc-pos" hidden><span>Hob</span><select id="ai-pc-pos"><option value="parete">On the wall</option><option value="isola">On the island</option></select></label><label class="f" id="ai-lv-pos-f" for="ai-lv-pos" hidden><span>Sink</span><select id="ai-lv-pos"><option value="parete">On the wall</option><option value="isola">On the island</option></select></label><label class="f" for="ai-frigo"><span>Fridge</span><select id="ai-frigo"><option value="colonna">Tall unit</option><option value="sottotop">Under the worktop</option></select></label><label class="f" for="ai-forno"><span>Oven</span><select id="ai-forno"><option value="colonna">Tall unit</option><option value="sotto">Under the hob</option></select></label></div><div class="ai-grid"><label class="f" for="ai-hb"><span>Base unit height</span><select id="ai-hb"><option value="72" selected>H. 72 cm (standard)</option><option value="78">H. 78 cm</option></select></label><label class="f" for="ai-hc"><span>Tall unit height</span><select id="ai-hc"><option value="204">H. 204 cm</option><option value="216" selected>H. 216 cm (standard)</option><option value="228">H. 228 cm</option></select></label><label class="f" for="ai-hp"><span>Wall unit height</span><select id="ai-hp"><option value="36">H. 36 cm</option><option value="48">H. 48 cm</option><option value="60">H. 60 cm</option><option value="72" selected>H. 72 cm (standard)</option><option value="78">H. 78 cm</option><option value="96">H. 96 cm</option></select></label></div><div class="chk-grid"><label class="chk" for="ai-n-ls"><input type="checkbox" id="ai-n-ls" checked><span>Dishwasher</span></label><label class="chk" for="ai-n-disp"><input type="checkbox" id="ai-n-disp"><span>Tall pantry unit</span></label><label class="chk" for="ai-n-cass"><input type="checkbox" id="ai-n-cass"><span>Drawers instead of doors</span></label><label class="chk" for="ai-n-pens"><input type="checkbox" id="ai-n-pens" checked><span>Wall units</span></label><label class="chk" for="ai-n-cols" id="ai-cols-f" hidden><input type="checkbox" id="ai-n-cols"><span>Wall behind the island all tall units</span></label><label class="chk" for="ai-n-snack" id="ai-snack-f" hidden><input type="checkbox" id="ai-n-snack"><span>Breakfast bar with stools</span></label></div></div></div>
           <div class="ai-more" id="ai-os" hidden><p class="ai-sub">The room</p><div class="ai-grid"><label class="f" for="ai-rl"><span>Room length (cm)</span><input id="ai-rl" type="number" inputmode="numeric" min="200" max="3000" placeholder="e.g. 800"></label><label class="f" for="ai-rw"><span>Room width (cm)</span><input id="ai-rw" type="number" inputmode="numeric" min="200" max="2000" placeholder="e.g. 500"></label></div><div class="f"><span id="ai-disp-l">How to arrange the areas</span><div class="seg seg-wide seg-ico" id="ai-disp" role="group" aria-labelledby="ai-disp-l"><button type="button" data-disp="fila" aria-pressed="true"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="8" height="5"/><rect x="11" y="1" width="8" height="5"/><rect x="21" y="1" width="8" height="5"/></svg>All in a row</button><button type="button" data-disp="fronte" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="28" height="4"/><rect x="8" y="9" width="14" height="4"/></svg>Kitchen and living room facing</button><button type="button" data-disp="L" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="18" height="4"/><rect x="25" y="1" width="4" height="12"/></svg>L-shaped</button></div></div><div class="f"><span id="ai-kf-l">Kitchen shape</span><div class="seg seg-wide" id="ai-kf" role="group" aria-labelledby="ai-kf-l"><button type="button" data-kf="" aria-pressed="true">Suggest one</button><button type="button" data-kf="Lineare" aria-pressed="false">Straight</button><button type="button" data-kf="Ad angolo" aria-pressed="false">L-shaped</button><button type="button" data-kf="Con penisola" aria-pressed="false">With peninsula</button><button type="button" data-kf="Con isola" aria-pressed="false">With island</button></div></div><div class="ai-grid"><label class="f" for="ai-sogg"><span>Living-room wall (cm)</span><input id="ai-sogg" type="number" inputmode="numeric" min="150" max="1200" placeholder="e.g. 350"></label><label class="f" for="ai-posti"><span>Dining area</span><select id="ai-posti"><option value="">As in the description</option><option value="0">No dining area</option><option value="4">4 seats</option><option value="6">6 seats</option><option value="8">8 seats</option><option value="10">10 seats</option></select></label><label class="f" for="ai-dvf"><span>Sofa</span><select id="ai-dvf"><option value="">Suggest one</option><option value="lineare">Straight</option><option value="penisola-sx">Chaise on the left</option><option value="penisola-dx">Chaise on the right</option></select></label></div><label class="chk" for="ai-lib"><input type="checkbox" id="ai-lib"><span>Double-sided room-divider bookcase</span></label></div>
           <textarea id="ai-desc" hidden></textarea>
           <div class="ai-actions">
@@ -1271,7 +1271,7 @@ section[id] { scroll-margin-top: 90px; }
 
 <script>
 (function () {
-  /*I18N*/var TX = {"lang": "en", "copied": "Number copied", "selected": "Number selected", "menuOpen": "Open menu", "menuClose": "Close menu", "fName": "your first name", "fSurname": "your surname", "fTel": "a valid phone number", "fMsg": "a description of your request (at least a few words)", "fPrivacy": "your confirmation of the privacy notice", "missing": "Please add {x}.", "waHead": "Hello CataHouse! New request from the website (English).", "waName": "Name", "waTel": "Phone", "waReq": "Request", "wallA": "Wall A", "wallB": "Wall B", "pen": "Peninsula", "isl": "Island", "titleFallback": "Your kitchen", "tipi": {"lavello": "sink", "lavastoviglie": "dishwasher", "piano_cottura": "hob", "forno_sotto": "oven under the hob", "base": "base unit", "cassettiera": "drawer unit", "estraibile": "pull-out", "angolo": "corner unit", "frigo_sottotop": "under-counter fridge", "colonna_frigo": "fridge tower", "colonna_forno": "oven tower", "colonna_dispensa": "larder unit", "raccordo": "filler", "base_sospesa": "wall-hung base unit", "colonna_giorno": "living-room tall unit", "spazio": "free wall"}, "tipiShort": {"lavello": "SINK", "lavastoviglie": "DW", "piano_cottura": "HOB", "forno_sotto": "OVEN", "base": "", "cassettiera": "DRW", "estraibile": "P", "angolo": "CRN", "frigo_sottotop": "FRIDGE", "colonna_frigo": "FRIDGE", "colonna_forno": "OVEN", "colonna_dispensa": "LARD", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "I'd like this plan: {t}. {s}.", "notes": " My notes: {n}", "prefillStart": "I'd like a plan for my kitchen.", "wallLen": "Wall {n} cm.", "needInput": "Write at least the length of the wall or a few lines about your kitchen.", "busy": "The planner is drawing your kitchen", "tagExample": "Example", "tagYours": "Your suggestion", "aiLang": "inglese (britannico)", "err": {"not_granted": "To use the planner you need to allow the use of AI. In the meantime you can request a plan from us with the button below.", "rate_limited": "Too many requests in a short time: try again in a few minutes.", "daily_limit": "You've already used the planner 3 times today. Request the plan with measurements: we'll prepare it for your kitchen.", "invalid_json": "I couldn't read the suggestion: try again, perhaps with a simpler description.", "unavailable": "The AI planner isn't available right now. Tell us about your kitchen with the \"Request the plan with measurements\" button and we'll design it for you."}, "example": {"titolo": "Straight kitchen with tall units", "spiegazione": "An example of a straight kitchen: sink and dishwasher side by side, the hob with the hood, a pull-out for spices and oils, then the oven and fridge towers. Choose the layout, measurements and what you need above, and the planner will prepare your suggestion.", "consigli": ["Between the hob and a tall unit it's worth leaving some free worktop to put pans down", "With a shorter wall the fridge can go under the counter and the oven under the hob"]}, "k3aria": "3D view of the suggested kitchen: ", "hintTouch": "Swipe sideways to rotate", "quizCount": "Question {n} of {t}", "yourStyle": "Your style", "quizWa": "Hello CataHouse! I took the quiz on the website: my style is {s}.", "quizWaEnd": "I'd like to talk about it in the shop.", "startFrom": "Let's start with: {r}. Come and see it in person in Viale Mazzini.", "talk": "Let's talk in the shop", "again": "Take the quiz again", "styles": {"M": {"name": "Modern", "desc": "Clean lines, smooth surfaces and neutral colours with one bold detail. You like a tidy home, where everything has its place.", "tips": ["Handleless kitchen doors", "Low-profile sofas", "Minimal pendant lights"]}, "C": {"name": "Classic", "desc": "You love timeless charm: fine woods, careful details, marble and soft fabrics.", "tips": ["Kitchens with framed doors", "Display cabinets and wall panelling", "Chandeliers and warm lights"]}, "N": {"name": "Natural", "desc": "Light, pale wood, natural fibres and plants: for you, home is a place to breathe.", "tips": ["Oak and ash", "Linen and cotton fabrics", "Straw and paper lamps"]}, "I": {"name": "Industrial", "desc": "Loft character: metal, brick, weathered wood and a touch of the city.", "tips": ["Concrete-effect worktops", "Black metal frames", "Open shelves and cage lights"]}}, "quiz": [{"q": "Which chair would you choose?", "key": "Chair", "opts": ["Clean lines", "Classic elegance", "Natural wood", "Metal and character"]}, {"q": "Which material do you like to touch?", "key": "Material", "opts": ["Matt lacquer", "Veined marble", "Oak and fibres", "Brick and iron"]}, {"q": "Which lamp would you switch on?", "key": "Lamp", "opts": ["Minimal pendant", "Chandelier", "Woven straw", "Caged bulb"]}, {"q": "Which room do you want to start with?", "key": "Room", "opts": ["Kitchen", "Living room", "Bedroom", "The whole house"]}], "fMail": "a valid email (or leave it blank)", "waMail": "Email", "doneOkE": "Request received", "doneOkT": "Thank you, we'll be in touch", "doneOkS": "We've received your request and will call you shortly. For an even faster reply, send the message on WhatsApp too: it's ready to go.", "pcNote": "Modules from the Prima Cucine range", "living": "Living area", "sofa": "Sofa", "needSogg": "For an open-plan layout, also enter the living-room wall length (150 to 1200 cm).", "table": "Table", "seats": "{n} seats", "shelf": "Double-sided room-divider bookcase", "apT": "Type", "apTypes": {"finestra": "Window", "portafinestra": "French window (to the floor)", "porta": "Door"}, "apW": "Wall", "apFrom": "From the left corner (cm)", "apWidth": "Width (cm)", "apRemove": "Remove", "roomT": "Room", "eg": "e.g.", "tight": "With these measurements some passages are tight: we'll check them together in the showroom.", "wallC": "Wall C", "needLen": "Please enter the length of the main wall.", "needLv": "Please enter the length of the TV wall (150 to 900 cm).", "lvTitle": "Your living-room wall", "lvExpl": "A wall unit made with Prima Cucine living-room modules and a Samoa sofa that really fits. You choose colours and finishes with us in the showroom.", "apWalls": {"A": "Main wall", "B": "Right-hand wall", "C": "Left-hand wall"}, "lenBs": {"ang": "Second wall (cm)", "U": "Right-hand wall (cm)", "opt": "Second wall, if any (cm)"}, "islF": {"sulla": "on the island", "alla": "to the island", "la": "the island"}, "penF": {"sulla": "on the peninsula", "alla": "to the peninsula", "la": "the peninsula"}, "onIsl": "On the island", "onPen": "On the peninsula", "islW": "island", "penW": "peninsula", "eMain": "The main wall must be at least {m} cm: you need {w}. You entered {n} cm.", "eMainW": "60 cm for the sink and 60 for the hob", "eMainW1": "at least 60 cm for the units", "eU": "In a U-shaped kitchen the main wall must be at least 210 cm: the two corners take 60 cm each and you need at least 90 cm in between to move. You entered {n} cm.", "eSide": "The {p} must be at least 100 cm, because the corner unit alone takes 97. You entered {n} cm.", "eIsl": "With {cosa} {sulla} you need at least {m} cm of {i}: you entered {n}.", "cosaLv": "the sink", "cosaLs": "the dishwasher", "cosaPc": "the hob", "cosaAnd": " and ", "eAp": "The {t} on the {p} ends at {e} cm, but the wall is {n} cm long. Check the distance from the corner and the width.", "eDepI": "With a depth of {d} cm the island does not fit: you need at least {m} cm (60 for the units, 90 to walk through and {i} for the island).", "eDepP": "A {p} cm peninsula does not fit: there are {d} cm in front of the wall and the peninsula starts after the 60 cm of units, so it can be at most {m} cm long.", "eCols": "The all-tall-units wall is not possible with a window on the main wall: tall units reach 216 cm.", "eColsLen": "The all-tall-units wall needs a main wall of at least 120 cm. You entered {n} cm.", "wGas": "Hob {sulla}: if it is gas, the gas pipe has to reach {la}; with induction you only need power. The hood can be ceiling-mounted or built into the hob.", "wWater": "Sink {sulla}: you need water and a floor drain under {la}.", "wPass": "The passage between the wall and {la} will be about {r} cm: it works, but at least 100 cm is recommended.", "wPenEnd": "There are {r} cm left at the end of the peninsula: if people walk there, at least 90 cm is recommended.", "warnT": "Please note", "walls": {"A": "main wall", "B": "right-hand wall", "C": "left-hand wall"}, "apNames": {"finestra": "window", "portafinestra": "French window", "porta": "door"}, "dnTitle": "Your dining room", "dnWall": "Dining room wall", "dnExpl": "A Zamagna table sized for the number of people you chose, with room to move the chairs. On the wall, Prima Cucine wall-hung units and wall cabinets instead of a sideboard. You choose finishes and colours with us in the showroom.", "needDn": "Please enter the wall length and the room depth (200 to 1500 cm).", "eDn": "For {n} people you need a table of at least {a} × {p} cm and at least 75 cm around it to move the chairs: the room should be at least {x} × {y} cm. Yours is {l} × {d} cm.", "wDnOpen": "When extended the table reaches {m} cm: there is little room for chairs at the ends.", "extTo": "extends to {n} cm", "chairs": "Chairs", "chairsTxt": "Zamagna, model to choose in the showroom"};/*/I18N*/
+  /*I18N*/var TX = {"lang": "en", "copied": "Number copied", "selected": "Number selected", "menuOpen": "Open menu", "menuClose": "Close menu", "fName": "your first name", "fSurname": "your surname", "fTel": "a valid phone number", "fMsg": "a description of your request (at least a few words)", "fPrivacy": "your confirmation of the privacy notice", "missing": "Please add {x}.", "waHead": "Hello CataHouse! New request from the website (English).", "waName": "Name", "waTel": "Phone", "waReq": "Request", "wallA": "Wall A", "wallB": "Wall B", "pen": "Peninsula", "isl": "Island", "titleFallback": "Your kitchen", "tipi": {"lavello": "sink", "lavastoviglie": "dishwasher", "piano_cottura": "hob", "forno_sotto": "oven under the hob", "base": "base unit", "cassettiera": "drawer unit", "estraibile": "pull-out", "angolo": "corner unit", "frigo_sottotop": "under-counter fridge", "colonna_frigo": "fridge tower", "colonna_forno": "oven tower", "colonna_dispensa": "larder unit", "raccordo": "filler", "base_sospesa": "wall-hung base unit", "colonna_giorno": "living-room tall unit", "spazio": "free wall"}, "tipiShort": {"lavello": "SINK", "lavastoviglie": "DW", "piano_cottura": "HOB", "forno_sotto": "OVEN", "base": "", "cassettiera": "DRW", "estraibile": "P", "angolo": "CRN", "frigo_sottotop": "FRIDGE", "colonna_frigo": "FRIDGE", "colonna_forno": "OVEN", "colonna_dispensa": "LARD", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "I'd like this plan: {t}. {s}.", "notes": " My notes: {n}", "prefillStart": "I'd like a plan for my kitchen.", "wallLen": "Wall {n} cm.", "needInput": "Write at least the length of the wall or a few lines about your kitchen.", "busy": "The planner is drawing your kitchen", "tagExample": "Example", "tagYours": "Your suggestion", "aiLang": "inglese (britannico)", "err": {"not_granted": "To use the planner you need to allow the use of AI. In the meantime you can request a plan from us with the button below.", "rate_limited": "Too many requests in a short time: try again in a few minutes.", "daily_limit": "You've already used the planner 3 times today. Request the plan with measurements: we'll prepare it for your kitchen.", "invalid_json": "I couldn't read the suggestion: try again, perhaps with a simpler description.", "unavailable": "The AI planner isn't available right now. Tell us about your kitchen with the \"Request the plan with measurements\" button and we'll design it for you."}, "example": {"titolo": "Straight kitchen with tall units", "spiegazione": "An example of a straight kitchen: sink and dishwasher side by side, the hob with the hood, a pull-out for spices and oils, then the oven and fridge towers. Choose the layout, measurements and what you need above, and the planner will prepare your suggestion.", "consigli": ["Between the hob and a tall unit it's worth leaving some free worktop to put pans down", "With a shorter wall the fridge can go under the counter and the oven under the hob"]}, "k3aria": "3D view of the suggested kitchen: ", "hintTouch": "Swipe sideways to rotate", "quizCount": "Question {n} of {t}", "yourStyle": "Your style", "quizWa": "Hello CataHouse! I took the quiz on the website: my style is {s}.", "quizWaEnd": "I'd like to talk about it in the shop.", "startFrom": "Let's start with: {r}. Come and see it in person in Viale Mazzini.", "talk": "Let's talk in the shop", "again": "Take the quiz again", "styles": {"M": {"name": "Modern", "desc": "Clean lines, smooth surfaces and neutral colours with one bold detail. You like a tidy home, where everything has its place.", "tips": ["Handleless kitchen doors", "Low-profile sofas", "Minimal pendant lights"]}, "C": {"name": "Classic", "desc": "You love timeless charm: fine woods, careful details, marble and soft fabrics.", "tips": ["Kitchens with framed doors", "Display cabinets and wall panelling", "Chandeliers and warm lights"]}, "N": {"name": "Natural", "desc": "Light, pale wood, natural fibres and plants: for you, home is a place to breathe.", "tips": ["Oak and ash", "Linen and cotton fabrics", "Straw and paper lamps"]}, "I": {"name": "Industrial", "desc": "Loft character: metal, brick, weathered wood and a touch of the city.", "tips": ["Concrete-effect worktops", "Black metal frames", "Open shelves and cage lights"]}}, "quiz": [{"q": "Which chair would you choose?", "key": "Chair", "opts": ["Clean lines", "Classic elegance", "Natural wood", "Metal and character"]}, {"q": "Which material do you like to touch?", "key": "Material", "opts": ["Matt lacquer", "Veined marble", "Oak and fibres", "Brick and iron"]}, {"q": "Which lamp would you switch on?", "key": "Lamp", "opts": ["Minimal pendant", "Chandelier", "Woven straw", "Caged bulb"]}, {"q": "Which room do you want to start with?", "key": "Room", "opts": ["Kitchen", "Living room", "Bedroom", "The whole house"]}], "fMail": "a valid email (or leave it blank)", "waMail": "Email", "doneOkE": "Request received", "doneOkT": "Thank you, we'll be in touch", "doneOkS": "We've received your request and will call you shortly. For an even faster reply, send the message on WhatsApp too: it's ready to go.", "pcNote": "Modules from the Prima Cucine range", "living": "Living area", "sofa": "Sofa", "needSogg": "For an open-plan layout, also enter the living-room wall length (150 to 1200 cm).", "table": "Table", "seats": "{n} seats", "shelf": "Double-sided room-divider bookcase", "apT": "Type", "apTypes": {"finestra": "Window", "portafinestra": "French window (to the floor)", "porta": "Door"}, "apW": "Wall", "apFrom": "From the left corner (cm)", "apWidth": "Width (cm)", "apRemove": "Remove", "roomT": "Room", "eg": "e.g.", "tight": "With these measurements some passages are tight: we'll check them together in the showroom.", "wallC": "Wall C", "needLen": "Please enter the length of the main wall.", "needLv": "Please enter the length of the TV wall (150 to 900 cm).", "lvTitle": "Your living-room wall", "lvExpl": "A wall unit made with Prima Cucine living-room modules and a Samoa sofa that really fits. You choose colours and finishes with us in the showroom.", "apWalls": {"A": "Main wall", "B": "Right-hand wall", "C": "Left-hand wall"}, "lenBs": {"ang": "Second wall (cm)", "U": "Right-hand wall (cm)", "opt": "Second wall, if any (cm)"}, "islF": {"sulla": "on the island", "alla": "to the island", "la": "the island"}, "penF": {"sulla": "on the peninsula", "alla": "to the peninsula", "la": "the peninsula"}, "onIsl": "On the island", "onPen": "On the peninsula", "islW": "island", "penW": "peninsula", "eMain": "The main wall must be at least {m} cm: you need {w}. You entered {n} cm.", "eMainW": "60 cm for the sink and 60 for the hob", "eMainW1": "at least 60 cm for the units", "eU": "In a U-shaped kitchen the main wall must be at least 210 cm: the two corners take 60 cm each and you need at least 90 cm in between to move. You entered {n} cm.", "eSide": "The {p} must be at least 100 cm, because the corner unit alone takes 97. You entered {n} cm.", "eIsl": "With {cosa} {sulla} you need at least {m} cm of {i}: you entered {n}.", "cosaLv": "the sink", "cosaLs": "the dishwasher", "cosaPc": "the hob", "cosaAnd": " and ", "eAp": "The {t} on the {p} ends at {e} cm, but the wall is {n} cm long. Check the distance from the corner and the width.", "eDepI": "With a depth of {d} cm the island does not fit: you need at least {m} cm (60 for the units, 90 to walk in front, {i} for the island and 90 to walk behind).", "eDepP": "A {p} cm peninsula does not fit: there are {d} cm in front of the wall and the peninsula starts after the 60 cm of units, so it can be at most {m} cm long.", "eCols": "The all-tall-units wall is not possible with a window on the main wall: tall units reach 216 cm.", "eColsLen": "The all-tall-units wall needs a main wall of at least 120 cm. You entered {n} cm.", "wGas": "Hob {sulla}: if it is gas, the gas pipe has to reach {la}; with induction you only need power. The hood can be ceiling-mounted or built into the hob.", "wWater": "Sink {sulla}: you need water and a floor drain under {la}.", "wPass": "The passage between the wall and {la} will be about {r} cm: it works, but at least 100 cm is recommended.", "wPenEnd": "There are {r} cm left at the end of the peninsula: if people walk there, at least 90 cm is recommended.", "warnT": "Please note", "walls": {"A": "main wall", "B": "right-hand wall", "C": "left-hand wall"}, "apNames": {"finestra": "window", "portafinestra": "French window", "porta": "door"}, "dnTitle": "Your dining room", "dnWall": "Dining room wall", "dnExpl": "A Zamagna table sized for the number of people you chose, with room to move the chairs. On the wall, Prima Cucine wall-hung units and wall cabinets instead of a sideboard. You choose finishes and colours with us in the showroom.", "needDn": "Please enter the wall length and the room depth (200 to 1500 cm).", "eDn": "For {n} people you need a table of at least {a} × {p} cm and at least 75 cm around it to move the chairs: the room should be at least {x} × {y} cm. Yours is {l} × {d} cm.", "wDnOpen": "When extended the table reaches {m} cm: there is little room for chairs at the ends.", "extTo": "extends to {n} cm", "chairs": "Chairs", "chairsTxt": "Zamagna, model to choose in the showroom", "lenIsl": "Island length (cm)", "lenPen": "Peninsula length (cm)", "lenNote": "the long side; the depth is already calculated", "heightsT": "Heights", "heightsV": "base units {b} cm · tall units {c} cm · wall units {p} cm", "eGap": "With {c} cm tall units and {p} cm wall units, only {g} cm remain between the worktop ({t} cm from the floor) and the wall units: you need at least 50. Choose lower wall units or taller tall units.", "wHigh": "The wall units start {h} cm from the floor: a little high to reach. You can choose taller wall units or lower tall units.", "wKeep": "There was no room on the wall for {cosa}: it stays {sulla}. Our designer will sort it out with you."};/*/I18N*/
   var btn = document.getElementById('copy-tel');
   var toast = document.getElementById('toast');
   var timer;
@@ -2007,7 +2007,7 @@ section[id] { scroll-margin-top: 90px; }
     if (row.kind === 'soggiorno') return drawLiving(row, y, k);
     var W = row.L * k, x0 = (1000 - W) / 2, x = x0;
     var wall = row.kind === 'parete';
-    var wt = y + 16, wb = wt + 84, top = wall ? wt + 156 : y + 24, bot = top + 90;
+    var sc = 1.08, bot = wall ? y + 16 + 246 : y + 24 + HT * sc, wt = bot - HH * sc, wb = bot - HW * sc, top = bot - HT * sc;
     var runStart = null, fins = wall ? finsOf(row) : [];
     function underWin(s, w) { return finHit(fins, s, w, 5); }
     fins.forEach(function (fin) {
@@ -2019,13 +2019,13 @@ section[id] { scroll-margin-top: 90px; }
     });
     function closeRun(xe) { if (runStart !== null) { line('M' + (runStart - (runStart === x0 ? 6 : 0)) + ' ' + (top - 4) + ' L' + (xe + (row.kind === 'parete' ? 0 : 0)) + ' ' + (top - 4), 'kl'); runStart = null; } }
     row.mods.forEach(function (m) {
-      var w = m.w * k, col = m.t.indexOf('colonna_') === 0;
+      var w = m.w * k, col = m.t.indexOf('colonna_') === 0 || !!m.alto;
       if (m.t === 'spazio') { closeRun(x); x += w; return; }
       if (col) {
         closeRun(x);
         var ct = wall ? wt : top - 150;
         rect(x, ct, w, bot - ct, 'kl col');
-        if (m.t === 'colonna_frigo') { line('M' + x + ' ' + (ct + (bot - ct) * 0.62) + ' L' + (x + w) + ' ' + (ct + (bot - ct) * 0.62), 'kl thin'); line('M' + (x + w - 12) + ' ' + (ct + 60) + ' L' + (x + w - 12) + ' ' + (ct + 110), 'kl'); }
+        if (m.alto) {} else if (m.t === 'colonna_frigo') { line('M' + x + ' ' + (ct + (bot - ct) * 0.62) + ' L' + (x + w) + ' ' + (ct + (bot - ct) * 0.62), 'kl thin'); line('M' + (x + w - 12) + ' ' + (ct + 60) + ' L' + (x + w - 12) + ' ' + (ct + 110), 'kl'); }
         else if (m.t === 'colonna_forno') { line('M' + x + ' ' + (ct + 64) + ' L' + (x + w) + ' ' + (ct + 64) + ' M' + x + ' ' + (ct + 156) + ' L' + (x + w) + ' ' + (ct + 156), 'kl thin'); rect(x + 10, ct + 76, w - 20, 66, 'kl thin'); line('M' + (x + 18) + ' ' + (ct + 88) + ' L' + (x + w - 18) + ' ' + (ct + 88), 'kl'); }
         else { line('M' + x + ' ' + (ct + (bot - ct) * 0.5) + ' L' + (x + w) + ' ' + (ct + (bot - ct) * 0.5), 'kl thin'); line('M' + (x + w - 10) + ' ' + (ct + 70) + ' L' + (x + w - 10) + ' ' + (ct + 96), 'kl'); }
       } else {
@@ -2070,6 +2070,7 @@ section[id] { scroll-margin-top: 90px; }
   }
 
   function render(plan, tag) {
+    setH(plan.h);
     while (wallSvg.firstChild) wallSvg.removeChild(wallSvg.firstChild);
     var maxL = Math.max.apply(null, plan.rows.map(function (r) { return r.L; }));
     var k = Math.min(1.5, 900 / maxL);
@@ -2100,6 +2101,10 @@ section[id] { scroll-margin-top: 90px; }
       window.__pcProg += ' | Stanza ' + plan.room.L + ' x ' + plan.room.W + ' cm, ' + ({ fila: 'zone in fila', fronte: 'cucina e soggiorno di fronte', L: 'cucina e soggiorno a L' }[plan.room.disp] || '');
     }
     if (plan.warn) wallComp.insertAdjacentHTML('beforeend', '<p class="note">' + esc(TX.tight) + '</p>');
+    if (plan.h && (plan.h.b !== 72 || plan.h.c !== 216 || plan.h.p !== 72 || plan.rows.some(function (r) { return r.kind === 'parete'; }))) {
+      wallComp.insertAdjacentHTML('afterbegin', '<p><b>' + esc(TX.heightsT) + '</b>: ' + esc(fmt(TX.heightsV, plan.h)) + '</p>');
+      window.__pcProg += ' | Altezze scelte: basi H. ' + plan.h.b + ', colonne H. ' + plan.h.c + ', pensili H. ' + plan.h.p + (plan.h.b !== 72 || plan.h.c !== 216 || plan.h.p !== 72 ? ' (i codici indicati sono quelli standard H. 72 / H. 216: vanno presi quelli dell\u2019altezza scelta)' : '');
+    }
     (plan.avvisi || []).forEach(function (w) { wallComp.insertAdjacentHTML('beforeend', '<p class="ai-warn"><b>' + esc(TX.warnT) + ':</b> ' + esc(w) + '</p>'); });
   }
 
@@ -2135,6 +2140,8 @@ section[id] { scroll-margin-top: 90px; }
     document.getElementById('ai-lenc-f').hidden = kf !== 'A U';
     syncPos(kf);
     document.getElementById('ai-snack-f').hidden = !(kf === 'Con penisola' || kf === 'Con isola');
+    var pls = document.querySelector('#ai-plen-f span');
+    if (pls) pls.textContent = kf === 'Con penisola' ? TX.lenPen : TX.lenIsl;
     var lbs = document.querySelector('#ai-lenb-f span');
     if (lbs) lbs.textContent = kf === 'Ad angolo' ? TX.lenBs.ang : kf === 'A U' ? TX.lenBs.U : TX.lenBs.opt;
     syncWalls();
@@ -2185,6 +2192,7 @@ section[id] { scroll-margin-top: 90px; }
     F.lvPos = pi ? document.getElementById('ai-lv-pos').value : '';
     F.cols = F.kf === 'Con isola' && F.pcPos === 'isola' && F.lvPos === 'isola' && document.getElementById('ai-n-cols').checked;
     F.kdep = pi ? numv('ai-kdep', 150, 1500) : 0;
+    F.h = { b: Number(document.getElementById('ai-hb').value) || 72, c: Number(document.getElementById('ai-hc').value) || 216, p: Number(document.getElementById('ai-hp').value) || 72 };
     F.ls = document.getElementById('ai-n-ls').checked; F.snack = document.getElementById('ai-n-snack').checked; F.frigo = document.getElementById('ai-frigo').value; F.forno = document.getElementById('ai-forno').value;
     F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
     F.aps = readAps();
@@ -2276,8 +2284,10 @@ section[id] { scroll-margin-top: 90px; }
       }
       var np = normalize(plan);
       fitPlan(np, len, sogg, desc, F);
-      applyPos(np, F);
-      np.avvisi = chk.warn;
+      var posW = applyPos(np, F) || [];
+      tidyRows(np);
+      np.h = F.h;
+      np.avvisi = (chk.warn || []).concat(posW);
       await withSofa(np);
       render(np, TX.tagYours);
       lastPlan.cucina = [np, TX.tagYours];
@@ -2400,6 +2410,11 @@ section[id] { scroll-margin-top: 90px; }
     if ((kf === 'Ad angolo' || kf === 'A U') && lb && lb < 100) return { err: fmt(TX.eSide, { p: TX.walls.B, n: lb }) };
     if (kf === 'A U' && lc && lc < 100) return { err: fmt(TX.eSide, { p: TX.walls.C, n: lc }) };
     var res = {};
+    if (!F.noPens && F.h) {
+      var tt = F.h.b + 18, bw = F.h.c - F.h.p, gap = bw - tt;
+      if (gap < 50) return { err: fmt(TX.eGap, { c: F.h.c, p: F.h.p, t: tt, g: gap }) };
+      if (bw > 160) warn.push(fmt(TX.wHigh, { h: bw }));
+    }
     if (isl || pen) {
       var need = 0, cosa = [];
       if (!lvW) { need += 60 + (F.ls ? 45 : 0); cosa.push(TX.cosaLv); if (F.ls) cosa.push(TX.cosaLs); }
@@ -2411,9 +2426,9 @@ section[id] { scroll-margin-top: 90px; }
       var PL = pl || res.lenP || (isl ? 180 : 150);
       if (F.kdep) {
         var islD = isl ? (F.snack ? 90 : 60) : 0;
-        if (isl && F.kdep < 60 + 90 + islD) return { err: fmt(TX.eDepI, { d: F.kdep, m: 60 + 90 + islD, i: islD }) };
+        if (isl && F.kdep < 60 + 90 + islD + 90) return { err: fmt(TX.eDepI, { d: F.kdep, m: 60 + 90 + islD + 90, i: islD }) };
         if (pen && 60 + PL > F.kdep) return { err: fmt(TX.eDepP, { p: PL, d: F.kdep, m: F.kdep - 60 }) };
-        if (isl && F.kdep - 60 - islD < 100 + 100) { var r1 = Math.min(110, Math.round((F.kdep - 60 - islD) / 2)); if (r1 < 100) warn.push(fmi(TX.wPass, { i: iw, r: r1 })); }
+        if (isl && F.kdep - 60 - islD < 200) warn.push(fmi(TX.wPass, { r: Math.round((F.kdep - 60 - islD) / 2) }));
         if (pen && F.kdep - 60 - PL < 90) warn.push(fmt(TX.wPenEnd, { r: F.kdep - 60 - PL }));
       }
       if (!pcW) warn.push(fmi(TX.wGas, { i: iw }));
@@ -2478,20 +2493,83 @@ section[id] { scroll-margin-top: 90px; }
       walls.forEach(function (w) { take(w, HOB); });
       if (!isl.mods.some(function (m) { return HOB.test(m.t); })) put(isl, F.forno === 'sotto' ? 'forno_sotto' : 'piano_cottura', 'R');
     } else if (F.pcPos === 'parete') lost = lost.concat(take(isl, HOB));
-    if (lost.length) placeLost(walls, lost);
+    var keepW = [];
+    if (lost.length) {
+      placeLost(walls, lost);
+      // quello che sulla parete non ci sta torna sull'isola o sulla penisola, non si perde
+      lost.forEach(function (m) {
+        if (walls.some(function (w) { return w.mods.some(function (x) { return x.t === m.t; }); })) return;
+        if (put(isl, m.t, HOB.test(m.t) ? 'R' : 'L')) keepW.push(m.t);
+      });
+    }
     if (F.cols) {
       var A = walls[0], cols = [], rem = A.L;
       function col(t, w) { if (rem >= w) { cols.push({ t: t, w: w }); rem -= w; } }
       if (F.frigo !== 'sottotop') col('colonna_frigo', 60);
       if (F.forno !== 'sotto') col('colonna_forno', 60);
-      while (rem >= 30) { var cd = (PC.colonna_dispensa || []).filter(function (x) { return x[0] <= Math.min(rem, 60); }).pop(); if (!cd) break; col('colonna_dispensa', cd[0]); }
-      if (rem > 0) cols.push({ t: 'raccordo', w: rem });
+      bestFill(rem, (PC.colonna_dispensa || []).map(function (x) { return x[0]; }).filter(function (w) { return w <= 60; })).forEach(function (w) { col('colonna_dispensa', w); });
+      if (rem > 0) cols.push({ t: 'raccordo', w: rem, alto: true });
       // frigo e forno in mezzo, dispense ai lati
       var mid = cols.filter(function (m) { return m.t !== 'colonna_dispensa' && m.t !== 'raccordo'; }), side = cols.filter(function (m) { return m.t === 'colonna_dispensa'; }), half = Math.ceil(side.length / 2);
       A.mods = side.slice(0, half).concat(mid, side.slice(half), cols.filter(function (m) { return m.t === 'raccordo'; }));
       A.noUp = true;
       if (F.frigo === 'sottotop' && !isl.mods.some(function (m) { return m.t === 'frigo_sottotop'; })) put(isl, 'frigo_sottotop', 'L');
     }
+    var IF = isl.kind === 'isola' ? TX.islF : TX.penF, NM = { lavello: TX.cosaLv, lavastoviglie: TX.cosaLs, piano_cottura: TX.cosaPc, forno_sotto: TX.cosaPc };
+    return keepW.length ? [fmt(TX.wKeep, { cosa: keepW.map(function (t) { return NM[t]; }).join(TX.cosaAnd), sulla: IF.sulla })] : [];
+  }
+
+  /* ---- Niente pezzetti: si sceglie la combinazione di larghezze del listino che riempie meglio ---- */
+  function bestFill(L, sizes) {
+    // combinazione che lascia il minimo avanzo, poi con meno pezzi; preferisce pezzi grandi
+    var best = [], bestRem = L, memo = {};
+    (function go(rem, from, cur) {
+      var key = rem + ':' + from + ':' + cur.length;
+      if (memo[key]) return; memo[key] = 1;
+      if (rem < bestRem || (rem === bestRem && cur.length < best.length)) { bestRem = rem; best = cur.slice(); }
+      if (cur.length >= 8) return;
+      for (var i = from; i < sizes.length; i++) if (sizes[i] <= rem) { cur.push(sizes[i]); go(rem - sizes[i], i, cur); cur.pop(); }
+    })(L, 0, []);
+    sizes = sizes.slice().sort(function (a, b) { return b - a; });
+    return best.sort(function (a, b) { return b - a; });
+  }
+  // isole e penisole: un riempitivo in fondo si assorbe cambiando larghezza ai moduli (sempre misure del listino)
+  function tidyRows(np) {
+    var FREE = /^(base|cassettiera|estraibile)$/;
+    np.rows.forEach(function (row) {
+      if (row.kind !== 'isola' && row.kind !== 'penisola') return;
+      var rq = row.mods.filter(function (m) { return m.t === 'raccordo' || m.t === 'spazio'; }).reduce(function (a, m) { return a + m.w; }, 0);
+      if (!rq) return;
+      var keys = row.mods.filter(function (m) { return m.t !== 'raccordo' && m.t !== 'spazio' && !FREE.test(m.t); });
+      var freeW = row.mods.filter(function (m) { return FREE.test(m.t); }).reduce(function (a, m) { return a + m.w; }, 0);
+      var opts = keys.map(function (m) { var s = (PC[m.t] || []).map(function (x) { return x[0]; }).filter(function (w) { return Math.abs(w - m.w) <= 30; }); return s.length ? s : [m.w]; });
+      var baseS = (PC.base || []).map(function (x) { return x[0]; }).sort(function (a, b) { return b - a; });
+      var bestC = null;
+      (function go(i, cur, sum) {
+        if (i === keys.length) {
+          var restW = row.L - sum;
+          if (restW < 0) return;
+          var fill = restW ? bestFill(restW, baseS) : [], left = restW - fill.reduce(function (a, w) { return a + w; }, 0);
+          var ch = cur.reduce(function (a, w, j) { return a + (w !== keys[j].w ? 1 : 0); }, 0);
+          var sc = left * 10 + ch * 3 + fill.length;
+          if (!bestC || sc < bestC.sc) bestC = { sc: sc, ws: cur.slice(), fill: fill, left: left };
+          return;
+        }
+        opts[i].forEach(function (w) { cur.push(w); go(i + 1, cur, sum + w); cur.pop(); });
+      })(0, [], 0);
+      if (!bestC || bestC.left >= rq) return;
+      var out = [], fi = 0, ki = 0, freeT = row.mods.filter(function (m) { return FREE.test(m.t); }).map(function (m) { return m.t; });
+      // stesso ordine di prima: i moduli liberi vengono rifatti con le basi trovate, nello stesso posto
+      var freeSeen = false;
+      row.mods.forEach(function (m) {
+        if (m.t === 'raccordo' || m.t === 'spazio') return;
+        if (FREE.test(m.t)) { if (!freeSeen) { freeSeen = true; bestC.fill.forEach(function (w, j) { var ot = (freeT[j] || 'base'); out.push({ t: (PC[ot] || []).some(function (x) { return x[0] === w; }) ? ot : 'base', w: w }); }); } return; }
+        out.push({ t: m.t, w: bestC.ws[ki++] });
+      });
+      if (!freeSeen) bestC.fill.forEach(function (w) { out.push({ t: 'base', w: w }); });
+      if (bestC.left > 0) out.push({ t: 'raccordo', w: bestC.left });
+      row.mods = out;
+    });
   }
 
   /* ---- Sala da pranzo: tavolo Zamagna e parete con basi sospese e pensili Prima Cucine (senza AI) ---- */
@@ -2575,6 +2653,8 @@ section[id] { scroll-margin-top: 90px; }
   var k3Ctrl = document.getElementById('k3-ctrl'), k3WireBtn = document.getElementById('k3-wire'), k3View = document.getElementById('ai-view');
   var YAW0 = 0.5, PITCH0 = 0.42, YMIN = -1.15, YMAX = 1.15, PMIN = 0.08, PMAX = 1.15;
   var HP = 12, HB = 86, HT = 90, HW = 144, HH = 216, WALLH = 250;
+  // altezze scelte dal cliente (listino Prima Cucine): basi H. 72/78, colonne H. 204/216/228, pensili H. 36-96 allineati alle colonne
+  function setH(hh) { hh = hh || {}; var b = hh.b || 72, c = hh.c || 216, p = hh.p || 72; HB = b + 14; HT = HB + 4; HH = c; HW = c - p; WALLH = Math.max(250, c + 30); }
   var QUOTE = false; // true per rimostrare le quote nel 3D
   var K3 = { yaw: YAW0, pitch: PITCH0, wire: false, mode: '3d', scene: null, raf: 0, anim: 0, fresh: false, inView: false };
   var reduce3 = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2703,9 +2783,9 @@ section[id] { scroll-margin-top: 90px; }
   function addRun3(S, R, row, kind) {
     var wall = kind === 'wall', segs = [], s = 0, tall = false;
     row.mods.forEach(function (m) {
-      var ty = m.t === 'spazio' ? 'gap' : isCol(m.t) ? 'col' : 'base', g = segs[segs.length - 1];
+      var ty = m.t === 'spazio' ? 'gap' : isCol(m.t) || m.alto ? 'col' : 'base', g = segs[segs.length - 1];
       if (!g || g.ty !== ty) { g = { ty: ty, s0: s, mods: [] }; segs.push(g); }
-      g.mods.push({ t: m.t, w: m.w, s: s }); s += m.w; g.s1 = s;
+      g.mods.push({ t: m.t, w: m.w, s: s, alto: m.alto }); s += m.w; g.s1 = s;
     });
     segs.forEach(function (g) {
       if (g.ty === 'gap') return;
@@ -2713,7 +2793,7 @@ section[id] { scroll-margin-top: 90px; }
         tall = true;
         var c = box3(S, R, g.s0, g.s1, 0, 60, 0, HH, 'col');
         dec(c, R.F, [R.P(g.s0, HP, 60), R.P(g.s1, HP, 60)], 'thin');
-        g.mods.forEach(function (m, i) { if (i) dec(c, R.F, [R.P(m.s, 0, 60), R.P(m.s, HH, 60)]); colDet(c, R, m); });
+        g.mods.forEach(function (m, i) { if (i) dec(c, R.F, [R.P(m.s, 0, 60), R.P(m.s, HH, 60)]); if (!m.alto) colDet(c, R, m); });
       } else {
         var b = box3(S, R, g.s0, g.s1, 0, 60, 0, HB, 'base');
         var t = box3(S, R, g.s0, g.s1, wall ? 0 : -30, 60, HB, HT, 'top');
