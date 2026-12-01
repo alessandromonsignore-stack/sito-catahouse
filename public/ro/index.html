@@ -668,6 +668,10 @@ button.dv-plan { background: none; border: 0; color: inherit; cursor: pointer; w
 .k3f.chair.t { fill: #3a3129; }
 .k3f.chair.l { fill: #2e2721; }
 .k3f.chair.s { fill: #221d18; }
+.k3f.lib { stroke: var(--ivory); }
+.k3f.lib.t { fill: #3a2f25; }
+.k3f.lib.l { fill: #2e251d; }
+.k3f.lib.s { fill: #221b15; }
 .k3win { fill: none; stroke: var(--brass); stroke-width: 1.4; stroke-linejoin: round; opacity: 0.9; }
 .kl.win { stroke: var(--brass); }
 .hp { display: none !important; }
@@ -1218,7 +1222,7 @@ section[id] { scroll-margin-top: 90px; }
 
 <script>
 (function () {
-  /*I18N*/var TX = {"lang": "ro", "copied": "Număr copiat", "selected": "Număr selectat", "menuOpen": "Deschide meniul", "menuClose": "Închide meniul", "fName": "prenumele", "fSurname": "numele", "fTel": "un număr de telefon valid", "fMsg": "descrierea cererii (măcar câteva cuvinte)", "fPrivacy": "confirmarea politicii de confidențialitate", "missing": "Lipsește: {x}.", "waHead": "Bună, CataHouse! Cerere nouă de pe site (română).", "waName": "Nume", "waTel": "Telefon", "waReq": "Cerere", "wallA": "Peretele A", "wallB": "Peretele B", "pen": "Peninsulă", "isl": "Insulă", "titleFallback": "Bucătăria ta", "tipi": {"lavello": "chiuvetă", "lavastoviglie": "mașină de spălat vase", "piano_cottura": "plită", "forno_sotto": "cuptor sub plită", "base": "corp jos", "cassettiera": "corp cu sertare", "estraibile": "corp extractibil", "angolo": "corp de colț", "frigo_sottotop": "frigider sub blat", "colonna_frigo": "coloană frigider", "colonna_forno": "coloană cuptor", "colonna_dispensa": "coloană cămară", "raccordo": "completare", "base_sospesa": "bază suspendată", "colonna_giorno": "coloană living", "spazio": "perete liber"}, "tipiShort": {"lavello": "CHIUV", "lavastoviglie": "MSV", "piano_cottura": "PLITĂ", "forno_sotto": "CUPT", "base": "", "cassettiera": "SERT", "estraibile": "EXT", "angolo": "COLȚ", "frigo_sottotop": "FRIG", "colonna_frigo": "FRIG", "colonna_forno": "CUPT", "colonna_dispensa": "CĂM", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "Aș vrea acest proiect: {t}. {s}.", "notes": " Notițele mele: {n}", "prefillStart": "Aș vrea un proiect pentru bucătăria mea.", "wallLen": "Perete de {n} cm.", "needInput": "Scrie măcar lungimea peretelui sau câteva rânduri despre bucătăria ta.", "busy": "Proiectantul îți desenează bucătăria", "tagExample": "Exemplu", "tagYours": "Propunerea ta", "aiLang": "rumeno, dando del tu al cliente", "err": {"not_granted": "Ca să folosești proiectantul trebuie să permiți folosirea AI. Între timp ne poți cere un proiect cu butonul de mai jos.", "rate_limited": "Prea multe cereri într-un timp scurt: încearcă din nou peste câteva minute.", "daily_limit": "Azi ai folosit deja proiectantul de 3 ori. Cere proiectul cu măsurile: îl pregătim noi pentru bucătăria ta.", "invalid_json": "Nu am reușit să citesc propunerea: încearcă din nou, poate cu o descriere mai simplă.", "unavailable": "Proiectantul AI nu este disponibil acum. Povestește-ne despre bucătăria ta cu butonul „Cere proiectul cu măsurile” și o proiectăm noi."}, "example": {"titolo": "Bucătărie liniară cu coloane", "spiegazione": "Un exemplu de bucătărie liniară: chiuveta și mașina de spălat vase alături, plita cu hota, un corp extractibil pentru condimente și uleiuri, apoi coloanele pentru cuptor și frigider. Scrie mai sus peretele și dorințele tale, iar proiectantul îți pregătește propunerea.", "consigli": ["Între plită și coloană e bine să lași puțin blat liber pentru a pune oalele", "Cu un perete mai scurt, frigiderul poate fi sub blat, iar cuptorul sub plită"]}, "k3aria": "Vedere 3D a bucătăriei propuse: ", "hintTouch": "Glisează lateral pentru a roti", "quizCount": "Întrebarea {n} din {t}", "yourStyle": "Stilul tău", "quizWa": "Bună, CataHouse! Am făcut testul de pe site: stilul meu este {s}.", "quizWaEnd": "Aș vrea să vorbim despre asta în magazin.", "startFrom": "Începem cu: {r}. Vino să vezi pe viu în Viale Mazzini.", "talk": "Hai să vorbim în magazin", "again": "Reia testul", "styles": {"M": {"name": "Modern", "desc": "Linii simple, suprafețe netede și culori neutre, cu un detaliu îndrăzneț. Îți place o casă ordonată, în care fiecare lucru își are locul.", "tips": ["Bucătării cu uși fără mânere", "Canapele joase", "Lustre suspendate simple"]}, "C": {"name": "Clasic", "desc": "Iubești farmecul care nu se demodează: lemn prețios, detalii îngrijite, marmură și țesături moi.", "tips": ["Bucătării cu uși cu ramă", "Vitrine și lambriuri", "Candelabre și lumini calde"]}, "N": {"name": "Natural", "desc": "Lumină, lemn deschis, fibre naturale și plante: pentru tine casa este un loc în care respiri.", "tips": ["Stejar și frasin", "Țesături din in și bumbac", "Lămpi din paie și hârtie"]}, "I": {"name": "Industrial", "desc": "Caracter de loft: metal, cărămidă, lemn vechi și o notă de oraș.", "tips": ["Blaturi cu efect de beton", "Structuri din metal negru", "Rafturi deschise și lămpi cu cușcă"]}}, "quiz": [{"q": "Ce scaun ai alege?", "key": "Scaun", "opts": ["Linii simple", "Eleganță clasică", "Lemn natural", "Metal cu caracter"]}, {"q": "Ce material îți place să atingi?", "key": "Material", "opts": ["Lăcuit mat", "Marmură cu vinișoare", "Stejar și fibre", "Cărămidă și fier"]}, {"q": "Ce lampă ai aprinde?", "key": "Lampă", "opts": ["Suspendată simplă", "Candelabru", "Paie împletite", "Bec cu cușcă"]}, {"q": "Cu ce cameră vrei să începi?", "key": "Cameră", "opts": ["Bucătărie", "Living", "Dormitor", "Toată casa"]}], "fMail": "un email valid (sau lasă câmpul gol)", "waMail": "Email", "doneOkE": "Cerere primită", "doneOkT": "Mulțumim, te contactăm noi", "doneOkS": "Am primit cererea ta și te sunăm în scurt timp. Dacă vrei un răspuns și mai rapid, trimite și mesajul pe WhatsApp: este deja pregătit.", "pcNote": "Module din gama Prima Cucine", "living": "Living", "sofa": "Canapea", "needSogg": "Pentru open space scrie și lungimea peretelui de living (între 150 și 1200 cm).", "table": "Masă", "seats": "{n} locuri"};/*/I18N*/
+  /*I18N*/var TX = {"lang": "ro", "copied": "Număr copiat", "selected": "Număr selectat", "menuOpen": "Deschide meniul", "menuClose": "Închide meniul", "fName": "prenumele", "fSurname": "numele", "fTel": "un număr de telefon valid", "fMsg": "descrierea cererii (măcar câteva cuvinte)", "fPrivacy": "confirmarea politicii de confidențialitate", "missing": "Lipsește: {x}.", "waHead": "Bună, CataHouse! Cerere nouă de pe site (română).", "waName": "Nume", "waTel": "Telefon", "waReq": "Cerere", "wallA": "Peretele A", "wallB": "Peretele B", "pen": "Peninsulă", "isl": "Insulă", "titleFallback": "Bucătăria ta", "tipi": {"lavello": "chiuvetă", "lavastoviglie": "mașină de spălat vase", "piano_cottura": "plită", "forno_sotto": "cuptor sub plită", "base": "corp jos", "cassettiera": "corp cu sertare", "estraibile": "corp extractibil", "angolo": "corp de colț", "frigo_sottotop": "frigider sub blat", "colonna_frigo": "coloană frigider", "colonna_forno": "coloană cuptor", "colonna_dispensa": "coloană cămară", "raccordo": "completare", "base_sospesa": "bază suspendată", "colonna_giorno": "coloană living", "spazio": "perete liber"}, "tipiShort": {"lavello": "CHIUV", "lavastoviglie": "MSV", "piano_cottura": "PLITĂ", "forno_sotto": "CUPT", "base": "", "cassettiera": "SERT", "estraibile": "EXT", "angolo": "COLȚ", "frigo_sottotop": "FRIG", "colonna_frigo": "FRIG", "colonna_forno": "CUPT", "colonna_dispensa": "CĂM", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "Aș vrea acest proiect: {t}. {s}.", "notes": " Notițele mele: {n}", "prefillStart": "Aș vrea un proiect pentru bucătăria mea.", "wallLen": "Perete de {n} cm.", "needInput": "Scrie măcar lungimea peretelui sau câteva rânduri despre bucătăria ta.", "busy": "Proiectantul îți desenează bucătăria", "tagExample": "Exemplu", "tagYours": "Propunerea ta", "aiLang": "rumeno, dando del tu al cliente", "err": {"not_granted": "Ca să folosești proiectantul trebuie să permiți folosirea AI. Între timp ne poți cere un proiect cu butonul de mai jos.", "rate_limited": "Prea multe cereri într-un timp scurt: încearcă din nou peste câteva minute.", "daily_limit": "Azi ai folosit deja proiectantul de 3 ori. Cere proiectul cu măsurile: îl pregătim noi pentru bucătăria ta.", "invalid_json": "Nu am reușit să citesc propunerea: încearcă din nou, poate cu o descriere mai simplă.", "unavailable": "Proiectantul AI nu este disponibil acum. Povestește-ne despre bucătăria ta cu butonul „Cere proiectul cu măsurile” și o proiectăm noi."}, "example": {"titolo": "Bucătărie liniară cu coloane", "spiegazione": "Un exemplu de bucătărie liniară: chiuveta și mașina de spălat vase alături, plita cu hota, un corp extractibil pentru condimente și uleiuri, apoi coloanele pentru cuptor și frigider. Scrie mai sus peretele și dorințele tale, iar proiectantul îți pregătește propunerea.", "consigli": ["Între plită și coloană e bine să lași puțin blat liber pentru a pune oalele", "Cu un perete mai scurt, frigiderul poate fi sub blat, iar cuptorul sub plită"]}, "k3aria": "Vedere 3D a bucătăriei propuse: ", "hintTouch": "Glisează lateral pentru a roti", "quizCount": "Întrebarea {n} din {t}", "yourStyle": "Stilul tău", "quizWa": "Bună, CataHouse! Am făcut testul de pe site: stilul meu este {s}.", "quizWaEnd": "Aș vrea să vorbim despre asta în magazin.", "startFrom": "Începem cu: {r}. Vino să vezi pe viu în Viale Mazzini.", "talk": "Hai să vorbim în magazin", "again": "Reia testul", "styles": {"M": {"name": "Modern", "desc": "Linii simple, suprafețe netede și culori neutre, cu un detaliu îndrăzneț. Îți place o casă ordonată, în care fiecare lucru își are locul.", "tips": ["Bucătării cu uși fără mânere", "Canapele joase", "Lustre suspendate simple"]}, "C": {"name": "Clasic", "desc": "Iubești farmecul care nu se demodează: lemn prețios, detalii îngrijite, marmură și țesături moi.", "tips": ["Bucătării cu uși cu ramă", "Vitrine și lambriuri", "Candelabre și lumini calde"]}, "N": {"name": "Natural", "desc": "Lumină, lemn deschis, fibre naturale și plante: pentru tine casa este un loc în care respiri.", "tips": ["Stejar și frasin", "Țesături din in și bumbac", "Lămpi din paie și hârtie"]}, "I": {"name": "Industrial", "desc": "Caracter de loft: metal, cărămidă, lemn vechi și o notă de oraș.", "tips": ["Blaturi cu efect de beton", "Structuri din metal negru", "Rafturi deschise și lămpi cu cușcă"]}}, "quiz": [{"q": "Ce scaun ai alege?", "key": "Scaun", "opts": ["Linii simple", "Eleganță clasică", "Lemn natural", "Metal cu caracter"]}, {"q": "Ce material îți place să atingi?", "key": "Material", "opts": ["Lăcuit mat", "Marmură cu vinișoare", "Stejar și fibre", "Cărămidă și fier"]}, {"q": "Ce lampă ai aprinde?", "key": "Lampă", "opts": ["Suspendată simplă", "Candelabru", "Paie împletite", "Bec cu cușcă"]}, {"q": "Cu ce cameră vrei să începi?", "key": "Cameră", "opts": ["Bucătărie", "Living", "Dormitor", "Toată casa"]}], "fMail": "un email valid (sau lasă câmpul gol)", "waMail": "Email", "doneOkE": "Cerere primită", "doneOkT": "Mulțumim, te contactăm noi", "doneOkS": "Am primit cererea ta și te sunăm în scurt timp. Dacă vrei un răspuns și mai rapid, trimite și mesajul pe WhatsApp: este deja pregătit.", "pcNote": "Module din gama Prima Cucine", "living": "Living", "sofa": "Canapea", "needSogg": "Pentru open space scrie și lungimea peretelui de living (între 150 și 1200 cm).", "table": "Masă", "seats": "{n} locuri", "shelf": "Bibliotecă despărțitoare cu două fețe"};/*/I18N*/
   var btn = document.getElementById('copy-tel');
   var toast = document.getElementById('toast');
   var timer;
@@ -1493,6 +1497,7 @@ section[id] { scroll-margin-top: 90px; }
     }
     if (row.tav) {
       var T = row.tav, ta = x0 + T.c * k, hw = T.a / 2 * k;
+      if (T.lib) rect(x0 + (T.lb - 17) * k, Y(200), 35 * k, 200 * v, 'kl col');
       rect(ta - hw, Y(76), 2 * hw, 4 * v, 'kl');
       line('M' + (ta - hw + 5 * k) + ' ' + Y(72) + ' L' + (ta - hw + 5 * k) + ' ' + yF + ' M' + (ta + hw - 5 * k) + ' ' + Y(72) + ' L' + (ta + hw - 5 * k) + ' ' + yF, 'kl');
       [-1, 1].forEach(function (sd) {
@@ -1533,6 +1538,15 @@ section[id] { scroll-margin-top: 90px; }
   function table3(S, xs, T) {
     function bx(x0, x1, y0, y1, z0, z1, kind) { S.boxes.push({ x0: x0, x1: x1, y0: y0, y1: y1, z0: z0, z1: z1, kind: kind, deco: [] }); }
     var X0 = xs + T.c - T.a / 2, X1 = xs + T.c + T.a / 2;
+    if (T.lib) {
+      var lx = xs + T.lb, lb = { x0: lx - 17, x1: lx + 18, y0: 0, y1: 200, z0: 40, z1: 220, kind: 'lib', deco: [] };
+      ['+x', '-x'].forEach(function (f) {
+        var x = f === '+x' ? lb.x1 : lb.x0;
+        [40, 80, 120, 160].forEach(function (y) { lb.deco.push({ f: f, p: [[x, y, lb.z0], [x, y, lb.z1]], c: '', z: false }); });
+        [100, 160].forEach(function (z) { lb.deco.push({ f: f, p: [[x, 0, z], [x, 200, z]], c: 'thin', z: false }); });
+      });
+      S.boxes.push(lb);
+    }
     bx(X0, X1, 72, 76, T.z0, T.z1, 'table');
     [[X0 + 3, T.z0 + 3], [X1 - 8, T.z0 + 3], [X0 + 3, T.z1 - 8], [X1 - 8, T.z1 - 8]].forEach(function (p) { bx(p[0], p[0] + 5, 0, 72, p[1], p[1] + 5, 'table'); });
     T.chairs.forEach(function (c) {
@@ -1647,7 +1661,10 @@ section[id] { scroll-margin-top: 90px; }
       var T = np.tavolo;
       T.zona = Math.max(190, Math.min(T.zona || Math.round(sg.L * 0.045) * 10, sg.L - 200));
       T.L = Math.max(120, Math.min(T.L, 240));
+      var pm = /(\d{1,2})\s*(sedie|posti|persone|chairs|seats|scaune|locuri|persoane|chaises|places|personnes|st[üu]hle|pl[äa]tze|personen)/i.exec(desc || '');
+      if (pm) T.posti = Number(pm[1]);
       T.posti = Math.max(2, Math.min(T.posti, 10));
+      T.lib = /librer|divisori|bifacc|bookcase|divider|bibliotec|bibliot|raumteiler|b[üu]cherregal|s[ée]parat/i.test(desc || '');
       T.perp = T.zona < T.L + 110;
       if (T.perp) T.L = Math.max(T.L, Math.min(240, Math.ceil(T.posti / 2) * 60 - (T.posti % 2 ? 0 : 60)));
       // con la Parete B il soggiorno sta a sinistra della cucina: la zona pranzo va dalla parte della cucina
@@ -1655,6 +1672,7 @@ section[id] { scroll-margin-top: 90px; }
       T.s0 = right ? sg.L - T.zona : 0; T.s1 = T.s0 + T.zona;
       sg.dz = right ? { s0: 0, s1: T.s0 } : { s0: T.s1, s1: sg.L };
       sg.mods = livingWall(T.zona, sg.dz.s1 - sg.dz.s0, right);
+      T.lb = right ? T.s0 : T.s1;
       sg.tav = T; tableLay(sg);
     } else np.tavolo = null;
     var dzw = sg ? (sg.dz ? sg.dz.s1 - sg.dz.s0 : sg.L) : 0;
@@ -1711,6 +1729,24 @@ section[id] { scroll-margin-top: 90px; }
     dv.push({ t: 'spazio', w: g - Math.floor(g / 2) });
     if (col) dv.push({ t: 'colonna_giorno', w: col });
     return mergeFree((right ? dv.concat(pz) : pz.concat(dv)).filter(function (m) { return m.w > 0; }));
+  }
+  // misure scritte nella descrizione ("parete lunga 4.35 metri", "soggiorno 552 cm", "4 m e 20"): servono se i campi sono vuoti
+  function descLens(t) {
+    var out = { k: 0, s: 0 }, re = /(\d+(?:[.,]\d+)?)\s*(m|mt|metri|metro|meters?|metres?|cm|centimetri|centimeters?|centimètres?|zentimeter|metri|metrii?)?\b(?:\s*e\s*(\d{1,2})\b)?/gi, m;
+    while ((m = re.exec(t || ''))) {
+      var v = parseFloat(m[1].replace(',', '.')), u = (m[2] || '').toLowerCase(), cm;
+      if (m[3] && /^m/.test(u)) cm = Math.round(v * 100 + Number(m[3]));
+      else if (/^c|^z/.test(u)) cm = Math.round(v);
+      else if (/^m/.test(u)) cm = Math.round(v * 100);
+      else if (v >= 100) cm = Math.round(v);
+      else continue;
+      if (cm < 60 || cm > 1500) continue;
+      var before = t.slice(Math.max(0, m.index - 40), m.index), cut = Math.max(before.lastIndexOf(','), before.lastIndexOf(';'), before.search(/\.\s[^.]*$/));
+      if (cut >= 0) before = before.slice(cut + 1);
+      if (/soggiorn|living|salott|zona giorno|sufragerie|camera de zi|wohn|s[ée]jour|salon|lounge/i.test(before)) { if (!out.s) out.s = cm; }
+      else if (!out.k) out.k = cm;
+    }
+    return out;
   }
   async function withSofa(np) {
     if (!np.divano || !window.CHSofa) return;
@@ -1792,18 +1828,18 @@ section[id] { scroll-margin-top: 90px; }
     aiTitle.textContent = plan.titolo;
     wallComp.innerHTML = plan.rows.map(function (r) {
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(TIPI[m.t][1]); }).join(' · ') + '</p>';
-    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + plan.tavolo.L + ' × 90 cm · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
+    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + plan.tavolo.L + ' × 90 cm · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
       var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + (r.fin ? ' [finestra da ' + r.fin.da + ' cm, larga ' + r.fin.w + ' cm]' : '') + ': ' + r.mods.map(pcLine).join(' + ');
     }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno'; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
       (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
-      (plan.tavolo ? ' | Zona pranzo ' + plan.tavolo.zona + ' cm: tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' : '');
+      (plan.tavolo ? ' | Zona pranzo ' + plan.tavolo.zona + ' cm: tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
     aiExpl.textContent = plan.spiegazione;
     aiTips.innerHTML = plan.consigli.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
     aiTips.hidden = !plan.consigli.length;
     var summary = plan.rows.map(function (r) { return r.nome + ': ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return TIPI[m.t][1]; }).join(', '); }).join('. ');
     if (plan.sofa) summary += '. ' + TX.sofa + ': Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' ' + plan.sofa.lati[0].L + ' cm';
-    if (plan.tavolo) summary += '. ' + TX.table + ': ' + TX.seats.replace('{n}', plan.tavolo.posti);
+    if (plan.tavolo) summary += '. ' + TX.table + ': ' + TX.seats.replace('{n}', plan.tavolo.posti) + (plan.tavolo.lib ? '. ' + TX.shelf : '');
     var note = aiDesc.value.trim();
     wallCta.setAttribute('data-prefill', TX.prefillPlan.replace('{t}', function () { return plan.titolo; }).replace('{s}', function () { return summary; }) + (note ? TX.notes.replace('{n}', function () { return note; }) : ''));
     show3d(plan);
@@ -1850,9 +1886,12 @@ section[id] { scroll-margin-top: 90px; }
     e.preventDefault();
     var len = parseInt(aiLen.value, 10);
     if (!(len >= 60 && len <= 1500)) len = 0;
-    var desc = aiDesc.value.trim().slice(0, 1500);
+    var desc = aiDesc.value.trim().slice(0, 1500), dl = descLens(desc);
+    if (!len && dl.k) { len = dl.k; aiLen.value = len; }
+    if (dl.s && forma === 'Consigliami tu') { var osb = formaBox.querySelector('button[data-forma="Open space"]'); if (osb) osb.click(); }
     if (!len && desc.length < 8) { fail(TX.needInput); return; }
     var sogg = parseInt(document.getElementById('ai-sogg').value, 10);
+    if (!(sogg >= 150 && sogg <= 1200) && dl.s) { sogg = dl.s; document.getElementById('ai-sogg').value = sogg; }
     if (forma === 'Open space' && !(sogg >= 150 && sogg <= 1200)) { fail(TX.needSogg); return; }
     if (forma !== 'Open space') sogg = 0;
     wallCta.setAttribute('data-prefill', TX.prefillStart + ' ' + (len ? TX.wallLen.replace('{n}', len) + ' ' : '') + desc);
