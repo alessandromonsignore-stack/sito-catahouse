@@ -660,8 +660,10 @@ button.dv-plan { background: none; border: 0; color: inherit; cursor: pointer; w
 .k3f.sofa.l { fill: #47392b; }
 .k3f.sofa.s { fill: #33291f; }
 .k3f.tv { fill: #080808; stroke: var(--ivory-2); }
+.ai-warn { margin: 0; padding: 10px 14px; border-left: 2px solid var(--brass); background: rgba(196, 163, 116, 0.08); color: var(--ivory-2); font-size: 0.95rem; }
+.ai-warn b { color: var(--brass); }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pl-rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.pl-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
 .pl-room { display: grid; justify-items: center; gap: 6px; padding: 16px 10px; background: rgba(0, 0, 0, 0.18); border: 1px solid var(--hair); color: var(--ivory-2); cursor: pointer; text-align: center; font: inherit; }
 .pl-room svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .pl-room b { font-family: var(--f-display); font-weight: 500; font-size: 1.02rem; letter-spacing: 0.06em; color: var(--ivory); }
@@ -680,6 +682,7 @@ button.dv-plan { background: none; border: 0; color: inherit; cursor: pointer; w
 .seg-ico.seg-shape svg { width: 30px; height: 20px; }
 .ap-row.ap-row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 760px) { .ap-row.ap-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)) 46px; } }
+@media (max-width: 760px) { .pl-rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .pl-room small { display: none; } .pl-room { padding: 12px 6px; } .pl-step { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; } .pl-n { width: 28px; height: 28px; } }
 .ai-more { display: grid; gap: 16px; padding: 18px; border: 1px solid var(--hair); background: rgba(0, 0, 0, 0.12); }
 .ai-sub { margin: 0; font-family: var(--f-display); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ivory); }
@@ -950,12 +953,12 @@ section[id] { scroll-margin-top: 90px; }
         </div>
         <p>Choose the room, enter your measurements and see it in 3D. Then our designer checks it with you on the exact measurements.</p>
       </div>
-      <div class="pl-rooms" id="pl-rooms" role="tablist" aria-label="Design your home"><button type="button" class="pl-room" role="tab" data-room="cucina" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9h18v12M3 13h18M8 9V5h8v4"/><circle cx="9" cy="17" r="1.2"/><circle cx="15" cy="17" r="1.2"/></svg><b>Kitchen</b><small>Prima Cucine units</small></button><button type="button" class="pl-room" role="tab" data-room="soggiorno" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="9"/><path d="M2 21h20M5 21v-4h14v4"/></svg><b>Living room</b><small>TV wall and sofa</small></button><button type="button" class="pl-room" role="tab" data-room="divano" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 18h18M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M5 18v2M19 18v2"/></svg><b>Sofa</b><small>Samoa sofas</small></button></div>
+      <div class="pl-rooms" id="pl-rooms" role="tablist" aria-label="Design your home"><button type="button" class="pl-room" role="tab" data-room="cucina" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9h18v12M3 13h18M8 9V5h8v4"/><circle cx="9" cy="17" r="1.2"/><circle cx="15" cy="17" r="1.2"/></svg><b>Kitchen</b><small>Prima Cucine units</small></button><button type="button" class="pl-room" role="tab" data-room="soggiorno" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="9"/><path d="M2 21h20M5 21v-4h14v4"/></svg><b>Living room</b><small>TV wall and sofa</small></button><button type="button" class="pl-room" role="tab" data-room="pranzo" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M6 10v9M18 10v9M8 10V6h8v4"/><path d="M2 15h3v4M22 15h-3v4"/></svg><b>Dining room</b><small>Zamagna tables and units</small></button><button type="button" class="pl-room" role="tab" data-room="divano" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 18h18M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M5 18v2M19 18v2"/></svg><b>Sofa</b><small>Samoa sofas</small></button></div>
       <div class="wall">
         <form class="ai-form" id="ai-form" novalidate>
           <div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h" id="ai-forma-l"><span class="hp">Step 1: </span>Kitchen layout</h3><div class="seg seg-wide seg-ico seg-shape" id="ai-forma" role="group" aria-labelledby="ai-forma-l"><button type="button" data-forma="Lineare" aria-pressed="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/></svg>Straight</button><button type="button" data-forma="Ad angolo" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="23" y="7" width="5" height="11"/></svg>L-shaped</button><button type="button" data-forma="A U" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="23" y="7" width="5" height="11"/><rect x="2" y="7" width="5" height="11"/></svg>U-shaped</button><button type="button" data-forma="Con penisola" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="5" y="9" width="5" height="10"/></svg>With peninsula</button><button type="button" data-forma="Con isola" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="8" y="12" width="14" height="5"/></svg>With island</button></div></div></div>
-          <div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 2: </span>Measurements</h3><div class="ai-grid"><label class="f" for="ai-len"><span>Main wall (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="e.g. 320"></label><label hidden class="f" id="ai-lenb-f" for="ai-lenb"><span>Second wall (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label class="f" id="ai-lenc-f" for="ai-lenc" hidden><span>Left-hand wall (cm)</span><input id="ai-lenc" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label hidden class="f" id="ai-plen-f" for="ai-plen"><span>Peninsula or island (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="300" placeholder="e.g. 180"></label></div><details class="pl-more" id="ai-ap"><summary>Windows and doors (optional)</summary><p class="note">Measure the distance from the left-hand corner, facing the wall.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Add a window or door</button></div></details></div></div>
-          <div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 3: </span>What you need</h3><div class="ai-grid"><label class="f" for="ai-frigo"><span>Fridge</span><select id="ai-frigo"><option value="colonna">Tall unit</option><option value="sottotop">Under the worktop</option></select></label><label class="f" for="ai-forno"><span>Oven</span><select id="ai-forno"><option value="colonna">Tall unit</option><option value="sotto">Under the hob</option></select></label></div><div class="chk-grid"><label class="chk" for="ai-n-ls"><input type="checkbox" id="ai-n-ls" checked><span>Dishwasher</span></label><label class="chk" for="ai-n-disp"><input type="checkbox" id="ai-n-disp"><span>Tall pantry unit</span></label><label class="chk" for="ai-n-cass"><input type="checkbox" id="ai-n-cass"><span>Drawers instead of doors</span></label><label class="chk" for="ai-n-pens"><input type="checkbox" id="ai-n-pens" checked><span>Wall units</span></label><label class="chk" for="ai-n-snack" id="ai-snack-f" hidden><input type="checkbox" id="ai-n-snack"><span>Breakfast bar with stools</span></label></div></div></div>
+          <div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 2: </span>Measurements</h3><div class="ai-grid"><label class="f" for="ai-len"><span>Main wall (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="e.g. 320"></label><label hidden class="f" id="ai-lenb-f" for="ai-lenb"><span>Second wall (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label class="f" id="ai-kdep-f" for="ai-kdep" hidden><span>Kitchen depth (cm)</span><input id="ai-kdep" type="number" inputmode="numeric" min="150" max="1500" placeholder="optional"></label><label class="f" id="ai-lenc-f" for="ai-lenc" hidden><span>Left-hand wall (cm)</span><input id="ai-lenc" type="number" inputmode="numeric" min="60" max="600" placeholder="e.g. 220"></label><label hidden class="f" id="ai-plen-f" for="ai-plen"><span>Peninsula or island (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="300" placeholder="e.g. 180"></label></div><details class="pl-more" id="ai-ap"><summary>Windows and doors (optional)</summary><p class="note">Measure the distance from the left-hand corner, facing the wall.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Add a window or door</button></div></details></div></div>
+          <div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 3: </span>What you need</h3><div class="ai-grid"><label class="f" id="ai-pc-pos-f" for="ai-pc-pos" hidden><span>Hob</span><select id="ai-pc-pos"><option value="parete">On the wall</option><option value="isola">On the island</option></select></label><label class="f" id="ai-lv-pos-f" for="ai-lv-pos" hidden><span>Sink</span><select id="ai-lv-pos"><option value="parete">On the wall</option><option value="isola">On the island</option></select></label><label class="f" for="ai-frigo"><span>Fridge</span><select id="ai-frigo"><option value="colonna">Tall unit</option><option value="sottotop">Under the worktop</option></select></label><label class="f" for="ai-forno"><span>Oven</span><select id="ai-forno"><option value="colonna">Tall unit</option><option value="sotto">Under the hob</option></select></label></div><div class="chk-grid"><label class="chk" for="ai-n-ls"><input type="checkbox" id="ai-n-ls" checked><span>Dishwasher</span></label><label class="chk" for="ai-n-disp"><input type="checkbox" id="ai-n-disp"><span>Tall pantry unit</span></label><label class="chk" for="ai-n-cass"><input type="checkbox" id="ai-n-cass"><span>Drawers instead of doors</span></label><label class="chk" for="ai-n-pens"><input type="checkbox" id="ai-n-pens" checked><span>Wall units</span></label><label class="chk" for="ai-n-cols" id="ai-cols-f" hidden><input type="checkbox" id="ai-n-cols"><span>Wall behind the island all tall units</span></label><label class="chk" for="ai-n-snack" id="ai-snack-f" hidden><input type="checkbox" id="ai-n-snack"><span>Breakfast bar with stools</span></label></div></div></div>
           <div class="ai-more" id="ai-os" hidden><p class="ai-sub">The room</p><div class="ai-grid"><label class="f" for="ai-rl"><span>Room length (cm)</span><input id="ai-rl" type="number" inputmode="numeric" min="200" max="3000" placeholder="e.g. 800"></label><label class="f" for="ai-rw"><span>Room width (cm)</span><input id="ai-rw" type="number" inputmode="numeric" min="200" max="2000" placeholder="e.g. 500"></label></div><div class="f"><span id="ai-disp-l">How to arrange the areas</span><div class="seg seg-wide seg-ico" id="ai-disp" role="group" aria-labelledby="ai-disp-l"><button type="button" data-disp="fila" aria-pressed="true"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="8" height="5"/><rect x="11" y="1" width="8" height="5"/><rect x="21" y="1" width="8" height="5"/></svg>All in a row</button><button type="button" data-disp="fronte" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="28" height="4"/><rect x="8" y="9" width="14" height="4"/></svg>Kitchen and living room facing</button><button type="button" data-disp="L" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="18" height="4"/><rect x="25" y="1" width="4" height="12"/></svg>L-shaped</button></div></div><div class="f"><span id="ai-kf-l">Kitchen shape</span><div class="seg seg-wide" id="ai-kf" role="group" aria-labelledby="ai-kf-l"><button type="button" data-kf="" aria-pressed="true">Suggest one</button><button type="button" data-kf="Lineare" aria-pressed="false">Straight</button><button type="button" data-kf="Ad angolo" aria-pressed="false">L-shaped</button><button type="button" data-kf="Con penisola" aria-pressed="false">With peninsula</button><button type="button" data-kf="Con isola" aria-pressed="false">With island</button></div></div><div class="ai-grid"><label class="f" for="ai-sogg"><span>Living-room wall (cm)</span><input id="ai-sogg" type="number" inputmode="numeric" min="150" max="1200" placeholder="e.g. 350"></label><label class="f" for="ai-posti"><span>Dining area</span><select id="ai-posti"><option value="">As in the description</option><option value="0">No dining area</option><option value="4">4 seats</option><option value="6">6 seats</option><option value="8">8 seats</option><option value="10">10 seats</option></select></label><label class="f" for="ai-dvf"><span>Sofa</span><select id="ai-dvf"><option value="">Suggest one</option><option value="lineare">Straight</option><option value="penisola-sx">Chaise on the left</option><option value="penisola-dx">Chaise on the right</option></select></label></div><label class="chk" for="ai-lib"><input type="checkbox" id="ai-lib"><span>Double-sided room-divider bookcase</span></label></div>
           <textarea id="ai-desc" hidden></textarea>
           <div class="ai-actions">
@@ -965,6 +968,7 @@ section[id] { scroll-margin-top: 90px; }
           </div>
         </form>
         <form class="ai-form" id="lv-form" novalidate hidden><div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 1: </span>The living-room wall</h3><div class="ai-grid"><label class="f" for="lv-len"><span>TV wall (cm)</span><input id="lv-len" type="number" inputmode="numeric" min="150" max="900" placeholder="e.g. 380"></label><label class="f" for="lv-dep"><span>Room depth (cm)</span><input id="lv-dep" type="number" inputmode="numeric" min="250" max="1500" placeholder="optional"></label></div></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 2: </span>Windows and doors</h3><details class="pl-more"><summary>Windows and doors (optional)</summary><p class="note">Measure the distance from the left-hand corner, facing the wall.</p><div class="ap-list" id="lv-ap-list"></div><div><button class="btn btn-ghost" type="button" id="lv-ap-add">+ Add a window or door</button></div></details></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Step 3: </span>What you need</h3><div class="ai-grid"><label class="f" for="lv-dv"><span>Sofa</span><select id="lv-dv"><option value="penisola-dx">Chaise on the right</option><option value="penisola-sx">Chaise on the left</option><option value="lineare">Straight</option><option value="">No sofa</option></select></label></div><div class="chk-grid"><label class="chk" for="lv-col"><input type="checkbox" id="lv-col" checked><span>Tall units at the sides</span></label><label class="chk" for="lv-up"><input type="checkbox" id="lv-up" checked><span>Wall units above the low units</span></label></div></div></div><div class="ai-actions"><button class="btn btn-red" type="submit" id="lv-go">Design my living room</button><p class="ai-status" id="lv-status" role="status" aria-live="polite"></p></div></form>
+        <form class="ai-form" id="dn-form" novalidate hidden><div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h">The room</h3><div class="ai-grid"><label class="f" for="dn-len"><span>Wall for the units (cm)</span><input id="dn-len" type="number" inputmode="numeric" min="200" max="1500" placeholder="e.g. 420"></label><label class="f" for="dn-dep"><span>Room depth (cm)</span><input id="dn-dep" type="number" inputmode="numeric" min="200" max="1500" placeholder="e.g. 380"></label></div></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h">Windows and doors</h3><details class="pl-more"><summary>Windows and doors (optional)</summary><p class="note">Measure the distance from the left-hand corner, facing the wall.</p><div class="ap-list" id="dn-ap-list"></div><div><button class="btn btn-ghost" type="button" id="dn-ap-add">+ Add a window or door</button></div></details></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h">What you need</h3><div class="ai-grid"><label class="f" for="dn-posti"><span>How many people</span><select id="dn-posti"><option value="4">4 people</option><option value="6" selected>6 people</option><option value="8">8 people</option><option value="10">10 people</option></select></label></div><div class="chk-grid"><label class="chk" for="dn-ext"><input type="checkbox" id="dn-ext"><span>Extending table</span></label><label class="chk" for="dn-wall"><input type="checkbox" id="dn-wall" checked><span>Wall-hung units on the wall</span></label><label class="chk" for="dn-up"><input type="checkbox" id="dn-up" checked><span>Wall units above</span></label><label class="chk" for="dn-col"><input type="checkbox" id="dn-col"><span>Tall units at the sides</span></label></div></div></div><div class="ai-actions"><button class="btn btn-red" type="submit" id="dn-go">Design my dining room</button><p class="ai-status" id="dn-status" role="status" aria-live="polite"></p></div></form>
         <div class="ai-out" id="ai-out">
           <div class="ai-head">
             <p class="eyebrow" id="ai-tag">Example</p>
@@ -1267,7 +1271,7 @@ section[id] { scroll-margin-top: 90px; }
 
 <script>
 (function () {
-  /*I18N*/var TX = {"lang": "en", "copied": "Number copied", "selected": "Number selected", "menuOpen": "Open menu", "menuClose": "Close menu", "fName": "your first name", "fSurname": "your surname", "fTel": "a valid phone number", "fMsg": "a description of your request (at least a few words)", "fPrivacy": "your confirmation of the privacy notice", "missing": "Please add {x}.", "waHead": "Hello CataHouse! New request from the website (English).", "waName": "Name", "waTel": "Phone", "waReq": "Request", "wallA": "Wall A", "wallB": "Wall B", "pen": "Peninsula", "isl": "Island", "titleFallback": "Your kitchen", "tipi": {"lavello": "sink", "lavastoviglie": "dishwasher", "piano_cottura": "hob", "forno_sotto": "oven under the hob", "base": "base unit", "cassettiera": "drawer unit", "estraibile": "pull-out", "angolo": "corner unit", "frigo_sottotop": "under-counter fridge", "colonna_frigo": "fridge tower", "colonna_forno": "oven tower", "colonna_dispensa": "larder unit", "raccordo": "filler", "base_sospesa": "wall-hung base unit", "colonna_giorno": "living-room tall unit", "spazio": "free wall"}, "tipiShort": {"lavello": "SINK", "lavastoviglie": "DW", "piano_cottura": "HOB", "forno_sotto": "OVEN", "base": "", "cassettiera": "DRW", "estraibile": "P", "angolo": "CRN", "frigo_sottotop": "FRIDGE", "colonna_frigo": "FRIDGE", "colonna_forno": "OVEN", "colonna_dispensa": "LARD", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "I'd like this plan: {t}. {s}.", "notes": " My notes: {n}", "prefillStart": "I'd like a plan for my kitchen.", "wallLen": "Wall {n} cm.", "needInput": "Write at least the length of the wall or a few lines about your kitchen.", "busy": "The planner is drawing your kitchen", "tagExample": "Example", "tagYours": "Your suggestion", "aiLang": "inglese (britannico)", "err": {"not_granted": "To use the planner you need to allow the use of AI. In the meantime you can request a plan from us with the button below.", "rate_limited": "Too many requests in a short time: try again in a few minutes.", "daily_limit": "You've already used the planner 3 times today. Request the plan with measurements: we'll prepare it for your kitchen.", "invalid_json": "I couldn't read the suggestion: try again, perhaps with a simpler description.", "unavailable": "The AI planner isn't available right now. Tell us about your kitchen with the \"Request the plan with measurements\" button and we'll design it for you."}, "example": {"titolo": "Straight kitchen with tall units", "spiegazione": "An example of a straight kitchen: sink and dishwasher side by side, the hob with the hood, a pull-out for spices and oils, then the oven and fridge towers. Choose the layout, measurements and what you need above, and the planner will prepare your suggestion.", "consigli": ["Between the hob and a tall unit it's worth leaving some free worktop to put pans down", "With a shorter wall the fridge can go under the counter and the oven under the hob"]}, "k3aria": "3D view of the suggested kitchen: ", "hintTouch": "Swipe sideways to rotate", "quizCount": "Question {n} of {t}", "yourStyle": "Your style", "quizWa": "Hello CataHouse! I took the quiz on the website: my style is {s}.", "quizWaEnd": "I'd like to talk about it in the shop.", "startFrom": "Let's start with: {r}. Come and see it in person in Viale Mazzini.", "talk": "Let's talk in the shop", "again": "Take the quiz again", "styles": {"M": {"name": "Modern", "desc": "Clean lines, smooth surfaces and neutral colours with one bold detail. You like a tidy home, where everything has its place.", "tips": ["Handleless kitchen doors", "Low-profile sofas", "Minimal pendant lights"]}, "C": {"name": "Classic", "desc": "You love timeless charm: fine woods, careful details, marble and soft fabrics.", "tips": ["Kitchens with framed doors", "Display cabinets and wall panelling", "Chandeliers and warm lights"]}, "N": {"name": "Natural", "desc": "Light, pale wood, natural fibres and plants: for you, home is a place to breathe.", "tips": ["Oak and ash", "Linen and cotton fabrics", "Straw and paper lamps"]}, "I": {"name": "Industrial", "desc": "Loft character: metal, brick, weathered wood and a touch of the city.", "tips": ["Concrete-effect worktops", "Black metal frames", "Open shelves and cage lights"]}}, "quiz": [{"q": "Which chair would you choose?", "key": "Chair", "opts": ["Clean lines", "Classic elegance", "Natural wood", "Metal and character"]}, {"q": "Which material do you like to touch?", "key": "Material", "opts": ["Matt lacquer", "Veined marble", "Oak and fibres", "Brick and iron"]}, {"q": "Which lamp would you switch on?", "key": "Lamp", "opts": ["Minimal pendant", "Chandelier", "Woven straw", "Caged bulb"]}, {"q": "Which room do you want to start with?", "key": "Room", "opts": ["Kitchen", "Living room", "Bedroom", "The whole house"]}], "fMail": "a valid email (or leave it blank)", "waMail": "Email", "doneOkE": "Request received", "doneOkT": "Thank you, we'll be in touch", "doneOkS": "We've received your request and will call you shortly. For an even faster reply, send the message on WhatsApp too: it's ready to go.", "pcNote": "Modules from the Prima Cucine range", "living": "Living area", "sofa": "Sofa", "needSogg": "For an open-plan layout, also enter the living-room wall length (150 to 1200 cm).", "table": "Table", "seats": "{n} seats", "shelf": "Double-sided room-divider bookcase", "apT": "Type", "apTypes": {"finestra": "Window", "portafinestra": "French window (to the floor)", "porta": "Door"}, "apW": "Wall", "apFrom": "From the left corner (cm)", "apWidth": "Width (cm)", "apRemove": "Remove", "roomT": "Room", "eg": "e.g.", "tight": "With these measurements some passages are tight: we'll check them together in the showroom.", "wallC": "Wall C", "needLen": "Please enter the length of the main wall.", "needLv": "Please enter the length of the TV wall (150 to 900 cm).", "lvTitle": "Your living-room wall", "lvExpl": "A wall unit made with Prima Cucine living-room modules and a Samoa sofa that really fits. You choose colours and finishes with us in the showroom.", "apWalls": {"A": "Main wall", "B": "Right-hand wall", "C": "Left-hand wall"}, "lenBs": {"ang": "Second wall (cm)", "U": "Right-hand wall (cm)", "opt": "Second wall, if any (cm)"}};/*/I18N*/
+  /*I18N*/var TX = {"lang": "en", "copied": "Number copied", "selected": "Number selected", "menuOpen": "Open menu", "menuClose": "Close menu", "fName": "your first name", "fSurname": "your surname", "fTel": "a valid phone number", "fMsg": "a description of your request (at least a few words)", "fPrivacy": "your confirmation of the privacy notice", "missing": "Please add {x}.", "waHead": "Hello CataHouse! New request from the website (English).", "waName": "Name", "waTel": "Phone", "waReq": "Request", "wallA": "Wall A", "wallB": "Wall B", "pen": "Peninsula", "isl": "Island", "titleFallback": "Your kitchen", "tipi": {"lavello": "sink", "lavastoviglie": "dishwasher", "piano_cottura": "hob", "forno_sotto": "oven under the hob", "base": "base unit", "cassettiera": "drawer unit", "estraibile": "pull-out", "angolo": "corner unit", "frigo_sottotop": "under-counter fridge", "colonna_frigo": "fridge tower", "colonna_forno": "oven tower", "colonna_dispensa": "larder unit", "raccordo": "filler", "base_sospesa": "wall-hung base unit", "colonna_giorno": "living-room tall unit", "spazio": "free wall"}, "tipiShort": {"lavello": "SINK", "lavastoviglie": "DW", "piano_cottura": "HOB", "forno_sotto": "OVEN", "base": "", "cassettiera": "DRW", "estraibile": "P", "angolo": "CRN", "frigo_sottotop": "FRIDGE", "colonna_frigo": "FRIDGE", "colonna_forno": "OVEN", "colonna_dispensa": "LARD", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "I'd like this plan: {t}. {s}.", "notes": " My notes: {n}", "prefillStart": "I'd like a plan for my kitchen.", "wallLen": "Wall {n} cm.", "needInput": "Write at least the length of the wall or a few lines about your kitchen.", "busy": "The planner is drawing your kitchen", "tagExample": "Example", "tagYours": "Your suggestion", "aiLang": "inglese (britannico)", "err": {"not_granted": "To use the planner you need to allow the use of AI. In the meantime you can request a plan from us with the button below.", "rate_limited": "Too many requests in a short time: try again in a few minutes.", "daily_limit": "You've already used the planner 3 times today. Request the plan with measurements: we'll prepare it for your kitchen.", "invalid_json": "I couldn't read the suggestion: try again, perhaps with a simpler description.", "unavailable": "The AI planner isn't available right now. Tell us about your kitchen with the \"Request the plan with measurements\" button and we'll design it for you."}, "example": {"titolo": "Straight kitchen with tall units", "spiegazione": "An example of a straight kitchen: sink and dishwasher side by side, the hob with the hood, a pull-out for spices and oils, then the oven and fridge towers. Choose the layout, measurements and what you need above, and the planner will prepare your suggestion.", "consigli": ["Between the hob and a tall unit it's worth leaving some free worktop to put pans down", "With a shorter wall the fridge can go under the counter and the oven under the hob"]}, "k3aria": "3D view of the suggested kitchen: ", "hintTouch": "Swipe sideways to rotate", "quizCount": "Question {n} of {t}", "yourStyle": "Your style", "quizWa": "Hello CataHouse! I took the quiz on the website: my style is {s}.", "quizWaEnd": "I'd like to talk about it in the shop.", "startFrom": "Let's start with: {r}. Come and see it in person in Viale Mazzini.", "talk": "Let's talk in the shop", "again": "Take the quiz again", "styles": {"M": {"name": "Modern", "desc": "Clean lines, smooth surfaces and neutral colours with one bold detail. You like a tidy home, where everything has its place.", "tips": ["Handleless kitchen doors", "Low-profile sofas", "Minimal pendant lights"]}, "C": {"name": "Classic", "desc": "You love timeless charm: fine woods, careful details, marble and soft fabrics.", "tips": ["Kitchens with framed doors", "Display cabinets and wall panelling", "Chandeliers and warm lights"]}, "N": {"name": "Natural", "desc": "Light, pale wood, natural fibres and plants: for you, home is a place to breathe.", "tips": ["Oak and ash", "Linen and cotton fabrics", "Straw and paper lamps"]}, "I": {"name": "Industrial", "desc": "Loft character: metal, brick, weathered wood and a touch of the city.", "tips": ["Concrete-effect worktops", "Black metal frames", "Open shelves and cage lights"]}}, "quiz": [{"q": "Which chair would you choose?", "key": "Chair", "opts": ["Clean lines", "Classic elegance", "Natural wood", "Metal and character"]}, {"q": "Which material do you like to touch?", "key": "Material", "opts": ["Matt lacquer", "Veined marble", "Oak and fibres", "Brick and iron"]}, {"q": "Which lamp would you switch on?", "key": "Lamp", "opts": ["Minimal pendant", "Chandelier", "Woven straw", "Caged bulb"]}, {"q": "Which room do you want to start with?", "key": "Room", "opts": ["Kitchen", "Living room", "Bedroom", "The whole house"]}], "fMail": "a valid email (or leave it blank)", "waMail": "Email", "doneOkE": "Request received", "doneOkT": "Thank you, we'll be in touch", "doneOkS": "We've received your request and will call you shortly. For an even faster reply, send the message on WhatsApp too: it's ready to go.", "pcNote": "Modules from the Prima Cucine range", "living": "Living area", "sofa": "Sofa", "needSogg": "For an open-plan layout, also enter the living-room wall length (150 to 1200 cm).", "table": "Table", "seats": "{n} seats", "shelf": "Double-sided room-divider bookcase", "apT": "Type", "apTypes": {"finestra": "Window", "portafinestra": "French window (to the floor)", "porta": "Door"}, "apW": "Wall", "apFrom": "From the left corner (cm)", "apWidth": "Width (cm)", "apRemove": "Remove", "roomT": "Room", "eg": "e.g.", "tight": "With these measurements some passages are tight: we'll check them together in the showroom.", "wallC": "Wall C", "needLen": "Please enter the length of the main wall.", "needLv": "Please enter the length of the TV wall (150 to 900 cm).", "lvTitle": "Your living-room wall", "lvExpl": "A wall unit made with Prima Cucine living-room modules and a Samoa sofa that really fits. You choose colours and finishes with us in the showroom.", "apWalls": {"A": "Main wall", "B": "Right-hand wall", "C": "Left-hand wall"}, "lenBs": {"ang": "Second wall (cm)", "U": "Right-hand wall (cm)", "opt": "Second wall, if any (cm)"}, "islF": {"sulla": "on the island", "alla": "to the island", "la": "the island"}, "penF": {"sulla": "on the peninsula", "alla": "to the peninsula", "la": "the peninsula"}, "onIsl": "On the island", "onPen": "On the peninsula", "islW": "island", "penW": "peninsula", "eMain": "The main wall must be at least {m} cm: you need {w}. You entered {n} cm.", "eMainW": "60 cm for the sink and 60 for the hob", "eMainW1": "at least 60 cm for the units", "eU": "In a U-shaped kitchen the main wall must be at least 210 cm: the two corners take 60 cm each and you need at least 90 cm in between to move. You entered {n} cm.", "eSide": "The {p} must be at least 100 cm, because the corner unit alone takes 97. You entered {n} cm.", "eIsl": "With {cosa} {sulla} you need at least {m} cm of {i}: you entered {n}.", "cosaLv": "the sink", "cosaLs": "the dishwasher", "cosaPc": "the hob", "cosaAnd": " and ", "eAp": "The {t} on the {p} ends at {e} cm, but the wall is {n} cm long. Check the distance from the corner and the width.", "eDepI": "With a depth of {d} cm the island does not fit: you need at least {m} cm (60 for the units, 90 to walk through and {i} for the island).", "eDepP": "A {p} cm peninsula does not fit: there are {d} cm in front of the wall and the peninsula starts after the 60 cm of units, so it can be at most {m} cm long.", "eCols": "The all-tall-units wall is not possible with a window on the main wall: tall units reach 216 cm.", "eColsLen": "The all-tall-units wall needs a main wall of at least 120 cm. You entered {n} cm.", "wGas": "Hob {sulla}: if it is gas, the gas pipe has to reach {la}; with induction you only need power. The hood can be ceiling-mounted or built into the hob.", "wWater": "Sink {sulla}: you need water and a floor drain under {la}.", "wPass": "The passage between the wall and {la} will be about {r} cm: it works, but at least 100 cm is recommended.", "wPenEnd": "There are {r} cm left at the end of the peninsula: if people walk there, at least 90 cm is recommended.", "warnT": "Please note", "walls": {"A": "main wall", "B": "right-hand wall", "C": "left-hand wall"}, "apNames": {"finestra": "window", "portafinestra": "French window", "porta": "door"}, "dnTitle": "Your dining room", "dnWall": "Dining room wall", "dnExpl": "A Zamagna table sized for the number of people you chose, with room to move the chairs. On the wall, Prima Cucine wall-hung units and wall cabinets instead of a sideboard. You choose finishes and colours with us in the showroom.", "needDn": "Please enter the wall length and the room depth (200 to 1500 cm).", "eDn": "For {n} people you need a table of at least {a} × {p} cm and at least 75 cm around it to move the chairs: the room should be at least {x} × {y} cm. Yours is {l} × {d} cm.", "wDnOpen": "When extended the table reaches {m} cm: there is little room for chairs at the ends.", "extTo": "extends to {n} cm", "chairs": "Chairs", "chairsTxt": "Zamagna, model to choose in the showroom"};/*/I18N*/
   var btn = document.getElementById('copy-tel');
   var toast = document.getElementById('toast');
   var timer;
@@ -2076,12 +2080,12 @@ section[id] { scroll-margin-top: 90px; }
     aiTitle.textContent = plan.titolo;
     wallComp.innerHTML = plan.rows.map(function (r) {
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(TIPI[m.t][1]); }).join(' · ') + '</p>';
-    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + plan.tavolo.L + ' × 90 cm · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
+    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + (plan.tavolo.zam ? 'Zamagna ' + esc(plan.tavolo.zam.m) + ' · ' : '') + plan.tavolo.L + ' × ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' (' + esc(TX.extTo.replace('{n}', plan.tavolo.zam.x)) + ')' : '') + ' · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' + (plan.tavolo.zam ? '<p><b>' + esc(TX.chairs) + '</b>: ' + esc(TX.chairsTxt) + '</p>' : '') : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
       var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + finsTxt(r) + ': ' + r.mods.map(pcLine).join(' + ');
     }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno' && !r.noUp; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
       (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
-      (plan.tavolo ? ' | Zona pranzo' + (plan.tavolo.room ? '' : ' ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm') + ': tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.room ? ' (posizione nella pianta)' : plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
+      (plan.tavolo ? ' | Zona pranzo' + (plan.tavolo.room ? '' : ' ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm') + ': tavolo ' + (plan.tavolo.zam ? 'Zamagna ' + plan.tavolo.zam.m + ' ' + plan.tavolo.zam.c + ' ' : '') + plan.tavolo.L + ' x ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' allungabile a ' + plan.tavolo.zam.x : '') + (plan.tavolo.room ? ' (posizione nella pianta)' : plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
     aiExpl.textContent = plan.spiegazione;
     aiTips.innerHTML = plan.consigli.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
     aiTips.hidden = !plan.consigli.length;
@@ -2096,6 +2100,7 @@ section[id] { scroll-margin-top: 90px; }
       window.__pcProg += ' | Stanza ' + plan.room.L + ' x ' + plan.room.W + ' cm, ' + ({ fila: 'zone in fila', fronte: 'cucina e soggiorno di fronte', L: 'cucina e soggiorno a L' }[plan.room.disp] || '');
     }
     if (plan.warn) wallComp.insertAdjacentHTML('beforeend', '<p class="note">' + esc(TX.tight) + '</p>');
+    (plan.avvisi || []).forEach(function (w) { wallComp.insertAdjacentHTML('beforeend', '<p class="ai-warn"><b>' + esc(TX.warnT) + ':</b> ' + esc(w) + '</p>'); });
   }
 
   function buildPrompt(len, f, desc, sogg, F) {
@@ -2128,6 +2133,7 @@ section[id] { scroll-margin-top: 90px; }
     document.getElementById('ai-lenb-f').hidden = !/^(Ad angolo|A U|Con penisola|Con isola)$/.test(kf);
     document.getElementById('ai-plen-f').hidden = !(kf === 'Con penisola' || kf === 'Con isola');
     document.getElementById('ai-lenc-f').hidden = kf !== 'A U';
+    syncPos(kf);
     document.getElementById('ai-snack-f').hidden = !(kf === 'Con penisola' || kf === 'Con isola');
     var lbs = document.querySelector('#ai-lenb-f span');
     if (lbs) lbs.textContent = kf === 'Ad angolo' ? TX.lenBs.ang : kf === 'A U' ? TX.lenBs.U : TX.lenBs.opt;
@@ -2174,6 +2180,12 @@ section[id] { scroll-margin-top: 90px; }
     F.lenB = /^(Ad angolo|A U|Con penisola|Con isola)$/.test(F.kf) ? numv('ai-lenb', 60, 600) : 0;
     F.lenC = F.kf === 'A U' ? numv('ai-lenc', 60, 600) : 0;
     F.noPens = !document.getElementById('ai-n-pens').checked;
+    var pi = F.kf === 'Con isola' || F.kf === 'Con penisola';
+    F.pcPos = pi ? document.getElementById('ai-pc-pos').value : '';
+    F.lvPos = pi ? document.getElementById('ai-lv-pos').value : '';
+    F.cols = F.kf === 'Con isola' && F.pcPos === 'isola' && F.lvPos === 'isola' && document.getElementById('ai-n-cols').checked;
+    F.kdep = pi ? numv('ai-kdep', 150, 1500) : 0;
+    F.ls = document.getElementById('ai-n-ls').checked; F.snack = document.getElementById('ai-n-snack').checked; F.frigo = document.getElementById('ai-frigo').value; F.forno = document.getElementById('ai-forno').value;
     F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
     F.aps = readAps();
     if (os) {
@@ -2242,6 +2254,9 @@ section[id] { scroll-margin-top: 90px; }
     if (!len && dl.k) { len = dl.k; aiLen.value = len; }
     if (dl.s && forma === 'Consigliami tu') { var osb = formaBox.querySelector('button[data-forma="Open space"]'); if (osb) osb.click(); F = readForm(); }
     if (!len) { fail(TX.needLen); return; }
+    var chk = checkKitchen(len, F);
+    if (chk.err) { fail(chk.err); return; }
+    if (chk.lenP && !F.lenP) F.lenP = chk.lenP;
     var sogg = parseInt(document.getElementById('ai-sogg').value, 10);
     if (!(sogg >= 150 && sogg <= 1200) && dl.s) { sogg = dl.s; document.getElementById('ai-sogg').value = sogg; }
     if (forma === 'Open space' && !(sogg >= 150 && sogg <= 1200)) { fail(TX.needSogg); return; }
@@ -2261,6 +2276,8 @@ section[id] { scroll-margin-top: 90px; }
       }
       var np = normalize(plan);
       fitPlan(np, len, sogg, desc, F);
+      applyPos(np, F);
+      np.avvisi = chk.warn;
       await withSofa(np);
       render(np, TX.tagYours);
       lastPlan.cucina = [np, TX.tagYours];
@@ -2274,7 +2291,7 @@ section[id] { scroll-margin-top: 90px; }
   });
 
   /* ---- Progetta la tua casa: schede degli ambienti e progettista del soggiorno (senza AI, calcolo esatto) ---- */
-  var lastPlan = { cucina: null, soggiorno: null };
+  var lastPlan = { cucina: null, soggiorno: null, pranzo: null };
   function needsText() {
     var on = function (id) { var e = document.getElementById(id); return !!(e && e.checked && !e.closest('[hidden]')); };
     var p = ['Cucina ' + ({ 'Lineare': 'lineare', 'Ad angolo': 'ad angolo', 'A U': 'a U', 'Con penisola': 'con penisola', 'Con isola': 'con isola' }[forma] || '') + '.'];
@@ -2285,6 +2302,12 @@ section[id] { scroll-margin-top: 90px; }
     if (on('ai-n-cass')) p.push('Preferisce le cassettiere alle basi con ante.');
     if (!on('ai-n-pens')) p.push('Senza pensili.');
     if (on('ai-n-snack')) p.push('Piano snack con sgabelli sulla penisola o sull’isola.');
+    var pz = forma === 'Con isola' ? 'sull’isola' : 'sulla penisola';
+    if (/^(Con isola|Con penisola)$/.test(forma)) {
+      p.push(document.getElementById('ai-pc-pos').value === 'isola' ? 'Piano cottura ' + pz + '.' : 'Piano cottura sulla parete, non ' + pz + '.');
+      p.push(document.getElementById('ai-lv-pos').value === 'isola' ? 'Lavello ' + pz + '.' : 'Lavello sulla parete, non ' + pz + '.');
+      if (on('ai-n-cols')) p.push('Parete principale tutta a colonne (frigo, forno, dispense).');
+    }
     return p.join(' ');
   }
   var lvForm = document.getElementById('lv-form'), lvList = document.getElementById('lv-ap-list'), lvStatus = document.getElementById('lv-status'), lvN = 0;
@@ -2331,13 +2354,14 @@ section[id] { scroll-margin-top: 90px; }
   lvForm.addEventListener('submit', function (e) { e.preventDefault(); lvBuild(false); });
   var curRoom = 'cucina';
   function showRoom(r) {
-    if (r === curRoom && r !== 'soggiorno') return;
+    if (r === curRoom && r !== 'soggiorno' && r !== 'pranzo') return;
     curRoom = r;
     document.querySelectorAll('#pl-rooms [role="tab"]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-room') === r ? 'true' : 'false'); b.tabIndex = b.getAttribute('data-room') === r ? 0 : -1; });
-    aiForm.hidden = r !== 'cucina'; lvForm.hidden = r !== 'soggiorno'; aiOut.hidden = r === 'divano';
+    aiForm.hidden = r !== 'cucina'; lvForm.hidden = r !== 'soggiorno'; dnForm.hidden = r !== 'pranzo'; aiOut.hidden = r === 'divano';
     aiForm.parentNode.style.display = r === 'divano' ? 'none' : '';
     document.getElementById('divano').hidden = r !== 'divano';
     if (r === 'soggiorno') { if (lastPlan.soggiorno) render(lastPlan.soggiorno[0], lastPlan.soggiorno[1]); else lvBuild(true); }
+    if (r === 'pranzo') { if (lastPlan.pranzo) render(lastPlan.pranzo[0], lastPlan.pranzo[1]); else dnBuild(true); }
     if (r === 'cucina' && lastPlan.cucina) render(lastPlan.cucina[0], lastPlan.cucina[1]);
   }
   document.querySelectorAll('#pl-rooms [role="tab"]').forEach(function (b) {
@@ -2351,6 +2375,199 @@ section[id] { scroll-margin-top: 90px; }
     if (location.hash === '#divano') { showRoom('divano'); var dv = document.getElementById('divano'); if (dv) setTimeout(function () { dv.scrollIntoView({ block: 'start' }); }, 0); }
   }
   window.addEventListener('hashchange', roomFromHash);
+
+  /* ---- Isola e penisola: dove vanno piano cottura e lavello, parete di colonne, controlli delle misure ---- */
+  function syncPos(kf) {
+    var pi = kf === 'Con isola' || kf === 'Con penisola', on = kf === 'Con isola' ? TX.onIsl : TX.onPen;
+    ['ai-pc-pos-f', 'ai-lv-pos-f', 'ai-kdep-f'].forEach(function (id) { document.getElementById(id).hidden = !pi; });
+    ['ai-pc-pos', 'ai-lv-pos'].forEach(function (id) { var o = document.querySelector('#' + id + ' option[value="isola"]'); if (o) o.textContent = on; });
+    var both = kf === 'Con isola' && document.getElementById('ai-pc-pos').value === 'isola' && document.getElementById('ai-lv-pos').value === 'isola';
+    document.getElementById('ai-cols-f').hidden = !both;
+  }
+  ['ai-pc-pos', 'ai-lv-pos'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () { syncPos(curKf()); }); });
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function checkKitchen(len, F) {
+    var kf = F.kf, isl = kf === 'Con isola', pen = kf === 'Con penisola', iw = isl ? TX.islW : TX.penW, IF = isl ? TX.islF : TX.penF, warn = [];
+    function fmi(s, o) { o = o || {}; o.i = iw; o.sulla = IF.sulla; o.alla = IF.alla; o.la = IF.la; return fmt(s, o); }
+    function raw(id) { var v = parseInt((document.getElementById(id) || {}).value, 10); return v > 0 ? v : 0; }
+    var pcW = !(isl || pen) || F.pcPos !== 'isola', lvW = !(isl || pen) || F.lvPos !== 'isola';
+    var needMain = (pcW ? 60 : 0) + (lvW ? 60 : 0);
+    if (F.cols) needMain = Math.max(needMain, 120);
+    if (kf === 'A U' && len < 210) return { err: fmt(TX.eU, { n: len }) };
+    if (F.cols && len < 120) return { err: fmt(TX.eColsLen, { n: len }) };
+    if (len < Math.max(60, needMain)) return { err: fmt(TX.eMain, { m: Math.max(60, needMain), n: len, w: needMain >= 120 ? TX.eMainW : TX.eMainW1 }) };
+    var lb = raw('ai-lenb'), lc = raw('ai-lenc');
+    if ((kf === 'Ad angolo' || kf === 'A U') && lb && lb < 100) return { err: fmt(TX.eSide, { p: TX.walls.B, n: lb }) };
+    if (kf === 'A U' && lc && lc < 100) return { err: fmt(TX.eSide, { p: TX.walls.C, n: lc }) };
+    var res = {};
+    if (isl || pen) {
+      var need = 0, cosa = [];
+      if (!lvW) { need += 60 + (F.ls ? 45 : 0); cosa.push(TX.cosaLv); if (F.ls) cosa.push(TX.cosaLs); }
+      if (!pcW) { need += 60; cosa.push(TX.cosaPc); }
+      if (!lvW && !pcW) need += 30;
+      var pl = raw('ai-plen');
+      if (need && pl && pl < need) return { err: fmi(TX.eIsl, { cosa: cosa.length > 1 ? cosa.slice(0, -1).join(', ') + TX.cosaAnd + cosa[cosa.length - 1] : cosa[0], i: iw, m: need, n: pl }) };
+      if (need && !pl) res.lenP = Math.max(need, isl ? 180 : 150);
+      var PL = pl || res.lenP || (isl ? 180 : 150);
+      if (F.kdep) {
+        var islD = isl ? (F.snack ? 90 : 60) : 0;
+        if (isl && F.kdep < 60 + 90 + islD) return { err: fmt(TX.eDepI, { d: F.kdep, m: 60 + 90 + islD, i: islD }) };
+        if (pen && 60 + PL > F.kdep) return { err: fmt(TX.eDepP, { p: PL, d: F.kdep, m: F.kdep - 60 }) };
+        if (isl && F.kdep - 60 - islD < 100 + 100) { var r1 = Math.min(110, Math.round((F.kdep - 60 - islD) / 2)); if (r1 < 100) warn.push(fmi(TX.wPass, { i: iw, r: r1 })); }
+        if (pen && F.kdep - 60 - PL < 90) warn.push(fmt(TX.wPenEnd, { r: F.kdep - 60 - PL }));
+      }
+      if (!pcW) warn.push(fmi(TX.wGas, { i: iw }));
+      if (!lvW) warn.push(fmi(TX.wWater, { i: iw }));
+    }
+    // finestre e porte: devono stare dentro la loro parete
+    var WL = { A: len, B: lb || F.lenB || 0, C: lc || F.lenC || 0 }, apErr = '';
+    document.querySelectorAll('#ai-ap-list .ap-row').forEach(function (r) {
+      if (apErr) return;
+      var da = parseInt(r.querySelector('.ap-da').value, 10), w = parseInt(r.querySelector('.ap-w').value, 10), p = (r.querySelector('.ap-p') || {}).value || 'A', t = r.querySelector('.ap-t').value;
+      if (!(w > 0) || !(da >= 0) || !WL[p]) return;
+      if (da + w > WL[p]) apErr = fmt(TX.eAp, { t: TX.apNames[t] || t, p: TX.walls[p] || p, e: da + w, n: WL[p] });
+      if (p === 'A' && F.cols && t === 'finestra') apErr = apErr || TX.eCols;
+    });
+    if (apErr) return { err: apErr };
+    res.warn = warn;
+    return res;
+  }
+  // dopo la proposta dell'AI: piano cottura e lavello dove li ha scelti il cliente
+  function applyPos(np, F) {
+    var isl = np.rows.filter(function (r) { return r.kind === 'isola' || r.kind === 'penisola'; })[0];
+    var walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
+    if (!isl || !walls.length || !(F.pcPos || F.lvPos)) return;
+    var FREE = /^(base|cassettiera|estraibile|raccordo|spazio)$/;
+    function take(row, re) {
+      var out = [], mods = [];
+      row.mods.forEach(function (m) { if (re.test(m.t)) { out.push({ t: m.t, w: m.w }); fillPart(mods, m.w); } else mods.push(m); });
+      row.mods = mods; return out;
+    }
+    function put(row, t, side) {
+      var sizes = (PC[t] || []).map(function (x) { return x[0]; }).sort(function (a, b) { return a - b; });
+      var pref = { lavello: 80, lavastoviglie: 60 }[t] || 60, runs = [], i = 0;
+      while (i < row.mods.length) {
+        if (!FREE.test(row.mods[i].t)) { i++; continue; }
+        var r = { i: i, n: 0, sum: 0 };
+        while (i < row.mods.length && FREE.test(row.mods[i].t)) { r.sum += row.mods[i].w; r.n++; i++; }
+        if (sizes[0] <= r.sum) runs.push(r);
+      }
+      if (!runs.length) return false;
+      var run = side === 'R' ? runs[runs.length - 1] : runs[0];
+      var w = sizes.filter(function (s) { return s <= Math.min(run.sum, pref); }).pop() || sizes.filter(function (s) { return s <= run.sum; }).pop();
+      // si cambiano solo i moduli che servono, partendo dal lato scelto
+      var k0 = run.i, k1 = run.i + run.n - 1, got = 0, from, cnt = 0;
+      if (side === 'R') { from = k1; while (from >= k0 && got < w) { got += row.mods[from].w; from--; cnt++; } from++; }
+      else { from = k0; var q = k0; while (q <= k1 && got < w) { got += row.mods[q].w; q++; cnt++; } }
+      var rep = [];
+      if (side === 'R') { fillPart(rep, got - w); rep.push({ t: t, w: w }); } else { rep.push({ t: t, w: w }); fillPart(rep, got - w); }
+      Array.prototype.splice.apply(row.mods, [from, cnt].concat(rep));
+      return true;
+    }
+    var HOB = /^(piano_cottura|forno_sotto)$/, SINK = /^(lavello|lavastoviglie)$/, lost = [];
+    if (F.lvPos === 'isola') {
+      walls.forEach(function (w) { take(w, SINK); });
+      if (!isl.mods.some(function (m) { return m.t === 'lavello'; })) put(isl, 'lavello', 'L');
+      if (F.ls && !isl.mods.some(function (m) { return m.t === 'lavastoviglie'; })) {
+        var li = isl.mods.findIndex(function (m) { return m.t === 'lavello'; }), nx = isl.mods[li + 1];
+        if (nx && FREE.test(nx.t) && nx.w >= 45) { var dw = nx.w >= 60 ? 60 : 45, rr = []; rr.push({ t: 'lavastoviglie', w: dw }); fillPart(rr, nx.w - dw); Array.prototype.splice.apply(isl.mods, [li + 1, 1].concat(rr)); }
+        else put(isl, 'lavastoviglie', 'L');
+      }
+    } else if (F.lvPos === 'parete') lost = lost.concat(take(isl, SINK));
+    if (F.pcPos === 'isola') {
+      walls.forEach(function (w) { take(w, HOB); });
+      if (!isl.mods.some(function (m) { return HOB.test(m.t); })) put(isl, F.forno === 'sotto' ? 'forno_sotto' : 'piano_cottura', 'R');
+    } else if (F.pcPos === 'parete') lost = lost.concat(take(isl, HOB));
+    if (lost.length) placeLost(walls, lost);
+    if (F.cols) {
+      var A = walls[0], cols = [], rem = A.L;
+      function col(t, w) { if (rem >= w) { cols.push({ t: t, w: w }); rem -= w; } }
+      if (F.frigo !== 'sottotop') col('colonna_frigo', 60);
+      if (F.forno !== 'sotto') col('colonna_forno', 60);
+      while (rem >= 30) { var cd = (PC.colonna_dispensa || []).filter(function (x) { return x[0] <= Math.min(rem, 60); }).pop(); if (!cd) break; col('colonna_dispensa', cd[0]); }
+      if (rem > 0) cols.push({ t: 'raccordo', w: rem });
+      // frigo e forno in mezzo, dispense ai lati
+      var mid = cols.filter(function (m) { return m.t !== 'colonna_dispensa' && m.t !== 'raccordo'; }), side = cols.filter(function (m) { return m.t === 'colonna_dispensa'; }), half = Math.ceil(side.length / 2);
+      A.mods = side.slice(0, half).concat(mid, side.slice(half), cols.filter(function (m) { return m.t === 'raccordo'; }));
+      A.noUp = true;
+      if (F.frigo === 'sottotop' && !isl.mods.some(function (m) { return m.t === 'frigo_sottotop'; })) put(isl, 'frigo_sottotop', 'L');
+    }
+  }
+
+  /* ---- Sala da pranzo: tavolo Zamagna e parete con basi sospese e pensili Prima Cucine (senza AI) ---- */
+  var ZT = [["Alì","T/1548",90,145,90],["Alì","T/1549",120,165,90],["Alì","T/1550",120,210,90],["Alì","T/1551",140,185,90],["Alì","T/1552",140,230,90],["Alì","T/1553",140,275,90],["Alì","T/1554",160,205,90],["Alì","T/1555",160,250,90],["Alì","T/1556",160,295,90],["Alì","T/1557",90,90,90],["Alì","T/1558",120,120,90],["Alì","T/1559",140,140,90],["Alì","T/1560",160,160,90],["Apple","T/1700",120,165,120],["Apple","T/1703",120,165,120],["Circle","T/1500",120,165,90],["Circle","T/1501",120,210,90],["Circle","T/1502",140,185,90],["Circle","T/1503",140,230,90],["Circle","T/1504",140,275,90],["Circle","T/1505",160,205,90],["Circle","T/1506",160,250,90],["Circle","T/1507",160,295,90],["Circle","T/1561",90,145,90],["Circle","T/1562",90,90,90],["Circle","T/1563",120,120,90],["Circle","T/1564",140,140,90],["Circle","T/1565",160,160,90],["Coast","T/1046 FMDFMO",240,240,120],["Coast","T/1333 AL",160,250,90],["Coast","T/1333 AVC",160,250,90],["Coast","T/1333 AVCL",160,250,90],["Coast","T/1334 AVCB",180,270,100],["Coast","T/1334 AVCL",180,270,100],["Coast","T/1334 AVCT",180,270,100],["Coast","T/1335 AVC",200,300,100],["Coast","T/1335 AVCL",200,300,100],["Coast","T/1336 AM",180,280,90],["Coast","T/1337 AM",160,260,90],["Coast","T/1340 FMA",200,200,100],["Coast","T/1404",200,300,100],["Coast","T/1404 FVC",200,200,100],["Coast","T/1404 FVCL",200,200,100],["Coast","T/1404 FVDS",200,200,100],["Coast","T/1405 AVCBL",200,300,100],["Coast","T/1405 AVCBO",200,300,100],["Coast","T/1406 FHPL",240,240,120],["Coast","T/1406 FMDFNO",240,240,120],["Coast","T/1406 FVC",240,240,120],["Coast","T/1406 FVCL",240,240,120],["Coast","T/1406 FVDS",240,240,120],["Diamond","T/1508",120,165,90],["Diamond","T/1509",120,210,90],["Diamond","T/1510",140,185,90],["Diamond","T/1511",140,230,90],["Diamond","T/1512",140,275,90],["Diamond","T/1513",160,205,90],["Diamond","T/1514",160,250,90],["Diamond","T/1515",160,295,90],["Diamond","T/1578",90,145,90],["Diamond","T/1579",90,90,90],["Diamond","T/1580",120,120,90],["Diamond","T/1581",140,140,90],["Diamond","T/1582",160,160,90],["Diamond","T/1603",120,165,80],["Diamond","T/1604",120,210,80],["Diamond","T/1607",120,120,80],["Diapason","T/1532",120,165,90],["Diapason","T/1533",120,210,90],["Diapason","T/1534",140,185,90],["Diapason","T/1535",140,230,90],["Diapason","T/1536",140,275,90],["Diapason","T/1537",160,205,90],["Diapason","T/1538",160,250,90],["Diapason","T/1539",160,295,90],["Diapason","T/1593",90,145,90],["Diapason","T/1594",90,90,90],["Diapason","T/1595",120,120,90],["Diapason","T/1596",140,140,90],["Diapason","T/1597",160,160,90],["Diapason","T/34",140,185,90],["Discovery","T/1540",120,165,90],["Discovery","T/1541",120,210,90],["Discovery","T/1542",140,185,90],["Discovery","T/1543",140,230,90],["Discovery","T/1544",140,275,90],["Discovery","T/1545",160,205,90],["Discovery","T/1546",160,250,90],["Discovery","T/1547",160,295,90],["Discovery","T/1598",90,145,90],["Discovery","T/1599",90,90,90],["Discovery","T/1605",120,165,80],["Discovery","T/1606",120,210,80],["Discovery","T/1608",120,120,80],["Discovery","T/1609",120,120,90],["Discovery","T/1610",140,140,90],["Discovery","T/1611",160,160,90],["Flight","T/1380 AVC",200,300,100],["Flight","T/1380 AVCL",200,300,100],["Flight","T/1381 AVC",180,270,90],["Flight","T/1381 AVCL",180,270,90],["Flight","T/1388 FMA",200,200,100],["Flight","T/1390 AVCBL",180,270,100],["Flight","T/1390 AVCBO",180,270,100],["Flight","T/1392 FVC",200,200,100],["Flight","T/1392 FVCL",200,200,100],["Flight","T/1392 FVDS",200,200,100],["Flight","T/1393 FHPL",240,240,120],["Flight","T/1393 FMDFMO",240,240,120],["Flight","T/1393 FMDFNO",240,240,120],["Flight","T/1393 FVC",240,240,120],["Flight","T/1393 FVC3",240,240,120],["Flight","T/1393FVDS",240,240,120],["Flight","T/1393base",240,240,120],["Flight","T/1394 AVCBL",200,300,100],["Flight","T/1394 AVCBO",200,300,100],["Freccia","T/1516",120,165,90],["Freccia","T/1517",120,210,90],["Freccia","T/1518",140,185,90],["Freccia","T/1519",140,230,90],["Freccia","T/1520",140,275,90],["Freccia","T/1521",160,205,90],["Freccia","T/1522",160,250,90],["Freccia","T/1523",160,295,90],["Freccia","T/1583",90,145,90],["Freccia","T/1584",90,90,90],["Freccia","T/1585",120,120,90],["Freccia","T/1586",140,140,90],["Freccia","T/1587",160,160,90],["Fusion","T/1404 FVDS",200,200,100],["Fusion","T/1424 AVC",200,300,100],["Fusion","T/1424 AVCL",200,300,100],["Fusion","T/1425 AVCL",180,270,90],["Fusion","T/1425A VC",180,270,90],["Fusion","T/1426 AL",160,250,90],["Fusion","T/1426 AVC",160,250,90],["Fusion","T/1426 AVCL",160,250,90],["Fusion","T/1427 AVCBL",200,300,100],["Fusion","T/1427 AVCBO",200,300,100],["Fusion","T/1428 AVCB",180,270,100],["Fusion","T/1428 AVCT",180,270,100],["Fusion","T/1429 FHPL",240,240,120],["Fusion","T/1429 FMDFMO",240,240,120],["Fusion","T/1429 FMDFNO",240,240,120],["Fusion","T/1429 FVC",240,240,120],["Fusion","T/1429 FVCL",240,240,120],["Fusion","T/1429 FVDS",240,240,120],["Fusion","T/1430 FMA",200,200,100],["Fusion","T/1431 FVC",200,200,100],["Fusion","T/1431 FVCL",200,200,100],["Fusion","T/1431base",200,300,100],["Gateway","T/1315 AL",160,250,90],["Gateway","T/1315 AVC",160,250,90],["Gateway","T/1315 AVCL",160,250,90],["Gateway","T/1316 AVC",180,270,90],["Gateway","T/1316 AVCB",180,270,100],["Gateway","T/1316 AVCL",180,270,90],["Gateway","T/1316 AVCT",180,270,100],["Gateway","T/1317 AVC",200,300,100],["Gateway","T/1317 AVCL",200,300,100],["Gateway","T/1318 AM",180,280,90],["Gateway","T/1319 AM",160,260,90],["Gateway","T/1322 FMA",200,200,100],["Gateway","T/1398 FVC",200,200,100],["Gateway","T/1398 FVCL",200,200,100],["Gateway","T/1398 FVDS",200,200,100],["Gateway","T/1398base",200,300,100],["Gateway","T/1399 AVCBL",200,300,100],["Gateway","T/1399 AVCBO",200,300,100],["Gateway","T/1400 FHPL",240,240,120],["Gateway","T/1400 FMDFMO",240,240,120],["Gateway","T/1400 FMDFNO",240,240,120],["Gateway","T/1400 FVC",240,240,120],["Gateway","T/1400 FVCL",240,240,120],["Gateway","T/1400 FVDS",240,240,120],["Jet","T/1377",120,220,120],["Leo","T/1416 AVC",200,300,100],["Leo","T/1416 AVCL",200,300,100],["Leo","T/1417 AVC",180,270,90],["Leo","T/1417 AVCL",180,270,90],["Leo","T/1418 AVCB",160,250,90],["Leo","T/1418 AVCT",160,250,90],["Leo","T/1419 AVCBL",200,300,100],["Leo","T/1419 AVCBO",200,300,100],["Leo","T/1420 AVCB",180,270,100],["Leo","T/1420 AVCT",180,270,100],["Leo","T/1421 FMDFMO",240,240,120],["Leo","T/1421 FMDFNO",240,240,120],["Leo","T/1421 FVC",240,240,120],["Leo","T/1421 FVCL",240,240,120],["Leo","T/1421 FVDS",240,240,120],["Leo","T/1421 HPL",240,240,120],["Leo","T/1422 FM",200,200,100],["Leo","T/1423 FVC",200,200,100],["Leo","T/1423 FVCL",200,200,100],["Leo","T/1423 FVDS",200,200,100],["Leo","T/1423base",200,200,100],["Post","T/1192",180,280,90],["Post","T/1379",160,260,90],["Ship","T/1323 AL",140,220,90],["Ship","T/1323 AVC",140,220,90],["Ship","T/1323 AVCL",140,220,90],["Ship","T/1324 AL",160,250,90],["Ship","T/1324 AVC",160,250,90],["Ship","T/1324 AVCL",160,250,90],["Ship","T/1325 AVC",180,270,90],["Ship","T/1325 AVCB",180,270,100],["Ship","T/1325 AVCL",180,270,90],["Ship","T/1325 AVCT",180,270,100],["Ship","T/1326 AVC",200,300,100],["Ship","T/1326 AVCL",200,300,100],["Ship","T/1327 AM",180,280,90],["Ship","T/1328 AM",160,260,90],["Ship","T/1331 FMA",200,200,100],["Ship","T/1401 FVC",200,200,100],["Ship","T/1401 FVCL",200,200,100],["Ship","T/1401 FVDS",200,200,100],["Ship","T/1401base",200,300,100],["Ship","T/1402 AVCBL",200,300,100],["Ship","T/1402 AVCBO",200,300,100],["Ship","T/1403 FHPL",240,240,120],["Ship","T/1403 FMDFMO",240,240,120],["Ship","T/1403 FMDFNO",240,240,120],["Ship","T/1403 FVC",240,240,120],["Ship","T/1403 FVCL",240,240,120],["Ship","T/1403 FVDS",240,240,120],["Slide","T/11781 FMA",200,200,100],["Slide","T/1200 AVC",180,270,90],["Slide","T/1200 AVCB",180,270,100],["Slide","T/1200 AVCL",180,270,90],["Slide","T/1200 AVCT",180,270,100],["Slide","T/1202 AM",180,280,90],["Slide","T/1223 AVC",200,300,100],["Slide","T/1223 AVCL",200,300,100],["Slide","T/1350 AL",140,220,90],["Slide","T/1350 AVC",140,220,90],["Slide","T/1350 AVCL",140,220,90],["Slide","T/1351 AL",160,250,90],["Slide","T/1351 AVC",160,250,90],["Slide","T/1351 AVCL",160,250,90],["Slide","T/1353 AM",160,260,90],["Slide","T/1410 FVC",200,200,100],["Slide","T/1410 FVCL",200,200,100],["Slide","T/1410 FVDS",200,200,100],["Slide","T/1410base",200,300,100],["Slide","T/1411 AVCBL",200,300,100],["Slide","T/1411 AVCBO",200,300,100],["Slide","T/1412 FHPL",240,240,120],["Slide","T/1412 FMDFMO",240,240,120],["Slide","T/1412 FMDFNO",240,240,120],["Slide","T/1412 FVC",240,240,120],["Slide","T/1412 FVCL",240,240,120],["Slide","T/1412 FVDS",240,240,120],["Twist","T/1210 AVC",180,270,90],["Twist","T/1210 AVCB",180,270,100],["Twist","T/1210 AVCL",180,270,90],["Twist","T/1210 AVCT",180,270,100],["Twist","T/1211 AM",180,280,90],["Twist","T/1212 AL",160,250,90],["Twist","T/1212 AVC",160,250,90],["Twist","T/1212 AVCL",160,250,90],["Twist","T/1213 AM",160,260,90],["Twist","T/1214 AVC",140,220,90],["Twist","T/1214 AVCL",140,220,90],["Twist","T/1216 FMA",200,200,100],["Twist","T/1225 AVC",200,300,100],["Twist","T/1225 AVCL",200,300,100],["Twist","T/1413 FVC",200,200,100],["Twist","T/1413 FVCL",200,200,100],["Twist","T/1413 FVDS",200,200,100],["Twist","T/1413base",200,300,100],["Twist","T/1414 AL",140,220,90],["Twist","T/1414 AVCBL",200,300,100],["Twist","T/1414 AVCBO",200,300,100],["Twist","T/1415 FHPL",240,240,120],["Twist","T/1415 FMDFMO",240,240,120],["Twist","T/1415 FMDFNO",240,240,120],["Twist","T/1415 FVC",240,240,120],["Twist","T/1415 FVCL",240,240,120],["Twist","T/1415 FVDS",240,240,120],["Win","T/1524",120,165,90],["Win","T/1525",120,210,90],["Win","T/1526",140,185,90],["Win","T/1527",140,230,90],["Win","T/1528",140,275,90],["Win","T/1529",160,205,90],["Win","T/1530",160,250,90],["Win","T/1531",160,295,90],["Win","T/1588",90,145,90],["Win","T/1589",90,90,90],["Win","T/1590",120,120,90],["Win","T/1591",140,140,90],["Win","T/1592",160,160,90],["Zenith","T/1566",90,145,90],["Zenith","T/1567",120,165,90],["Zenith","T/1568",120,210,90],["Zenith","T/1569",140,185,90],["Zenith","T/1570",140,230,90],["Zenith","T/1571",140,275,90],["Zenith","T/1572",160,205,90],["Zenith","T/1573",160,250,90],["Zenith","T/1574",160,295,90],["Zenith","T/1575",120,120,90],["Zenith","T/1576",140,140,90],["Zenith","T/1577",160,160,90],["Zenith","T/1612",90,90,90]];
+  var dnForm = document.getElementById('dn-form'), dnList = document.getElementById('dn-ap-list'), dnStatus = document.getElementById('dn-status'), dnN = 0;
+  document.getElementById('dn-ap-add').addEventListener('click', function () {
+    var d = document.createElement('div'), id = 'dn' + (++dnN);
+    d.className = 'ap-row ap-row3';
+    d.innerHTML = '<label class="f" for="' + id + 't"><span>' + esc(TX.apT) + '</span><select id="' + id + 't" class="ap-t">' +
+      ['finestra', 'portafinestra', 'porta'].map(function (k) { return '<option value="' + k + '">' + esc(TX.apTypes[k]) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f" for="' + id + 'd"><span>' + esc(TX.apFrom) + '</span><input id="' + id + 'd" class="ap-da" type="number" inputmode="numeric" min="0" max="1500" placeholder="' + esc(TX.eg) + ' 60"></label>' +
+      '<label class="f" for="' + id + 'w"><span>' + esc(TX.apWidth) + '</span><input id="' + id + 'w" class="ap-w" type="number" inputmode="numeric" min="40" max="400" placeholder="' + esc(TX.eg) + ' 90"></label>' +
+      '<button type="button" class="ap-x" aria-label="' + esc(TX.apRemove) + '">×</button>';
+    d.querySelector('.ap-x').addEventListener('click', function () { d.remove(); });
+    dnList.appendChild(d);
+    d.querySelector('select').focus();
+  });
+  function diningWall(L, bases, cols) {
+    var col = cols ? (L >= 330 ? 45 : L >= 260 ? 30 : 0) : 0, inner = L - 2 * col, out = [];
+    if (col) out.push({ t: 'colonna_giorno', w: col });
+    var run = [], tot = 0, max = bases ? Math.min(240, inner - 60) : 0;
+    while (max - tot >= 60) { var b = [120, 90, 75, 60].filter(function (w) { return w <= max - tot; })[0]; if (!b) break; run.push({ t: 'base_sospesa', w: b }); tot += b; }
+    var g0 = Math.floor((inner - tot) / 2);
+    if (g0 > 0) out.push({ t: 'spazio', w: g0 });
+    out = out.concat(run);
+    if (inner - tot - g0 > 0) out.push({ t: 'spazio', w: inner - tot - g0 });
+    if (col) out.push({ t: 'colonna_giorno', w: col });
+    return out;
+  }
+  async function dnBuild(example) {
+    var L = numv('dn-len', 200, 1500), D = numv('dn-dep', 200, 1500);
+    if (!example && !(L && D)) { dnStatus.className = 'ai-status err'; dnStatus.textContent = TX.needDn; return; }
+    if (example) { L = 420; D = 380; }
+    dnStatus.className = 'ai-status'; dnStatus.textContent = '';
+    var posti = example ? 6 : Number(document.getElementById('dn-posti').value) || 6;
+    var ext = !example && document.getElementById('dn-ext').checked;
+    var bases = example || document.getElementById('dn-wall').checked, up = example || document.getElementById('dn-up').checked, cols = !example && document.getElementById('dn-col').checked;
+    var wd = bases || cols ? 35 : 0;
+    var heads = posti >= 6 ? 2 : 0, n = (posti - heads) / 2, needA = { 4: 120, 6: 160, 8: 200, 10: 240 }[posti] || 160, endC = heads ? 75 : 60;
+    // il tavolo più piccolo che va bene per le persone e che entra nella stanza con 75 cm per le sedie
+    var fits = ZT.filter(function (t) { return (ext ? t[3] > t[2] && t[2] >= needA - 40 : t[3] === t[2]) && t[4] >= 90 && t[4] <= 100 && (ext ? t[3] : t[2]) >= needA; });
+    fits.sort(function (a, b) { return (a[2] - b[2]) || (a[3] - b[3]) || (a[4] - b[4]); });
+    var room = fits.filter(function (t) { return t[2] + 2 * endC <= L && t[4] + 150 <= D - wd; });
+    var t = room[0];
+    if (!t) {
+      var mn = fits[0] || [0, '', needA, needA, 90];
+      dnStatus.className = 'ai-status err';
+      dnStatus.textContent = fmt(TX.eDn, { n: posti, a: Math.max(needA, mn[2]), p: mn[4], x: Math.max(needA, mn[2]) + 2 * endC, y: mn[4] + 150 + wd, l: L, d: D });
+      return;
+    }
+    var warn = [];
+    if (ext && t[3] + 2 * endC > L) warn.push(fmt(TX.wDnOpen, { m: t[3] }));
+    var row = { kind: 'soggiorno', nome: TX.dnWall, L: L, mods: diningWall(L, bases, cols), tv: false, fin: null, noUp: !up, fins: [] };
+    if (!example) dnList.querySelectorAll('.ap-row').forEach(function (r) {
+      var da = parseInt(r.querySelector('.ap-da').value, 10), w = parseInt(r.querySelector('.ap-w').value, 10), ty = r.querySelector('.ap-t').value;
+      if (!(w >= 40 && da >= 0)) return;
+      w = Math.min(w, L); da = Math.max(0, Math.min(da, L - w));
+      row.fins.push({ da: da, w: w, terra: ty !== 'finestra', door: ty === 'porta' });
+    });
+    if (row.fins.length) freeLiving(row);
+    var a = ext && t[3] + 2 * endC <= L ? t[3] : t[2], T = { L: t[2], b: t[4], posti: posti, n: n, heads: heads, room: true, zam: { m: t[0], c: t[1], x: t[3] } };
+    var zc = wd + (D - wd) / 2, cx = L / 2, z0 = zc - t[4] / 2, z1 = z0 + t[4], ch = [], i;
+    var nn = Math.max(1, Math.min(n, Math.floor(a / 55)));
+    for (i = 0; i < nn; i++) { var q = (i + 0.5) / nn; ch.push({ x: cx - a / 2 + a * q, z: z0 - 18, dx: 0, dz: 1 }); ch.push({ x: cx - a / 2 + a * q, z: z1 + 18, dx: 0, dz: -1 }); }
+    if (heads > 0) ch.push({ x: cx + a / 2 + 18, z: zc, dx: -1, dz: 0 });
+    if (heads > 1) ch.push({ x: cx - a / 2 - 18, z: zc, dx: 1, dz: 0 });
+    T.a = a; T.c = cx; T.z0 = z0; T.z1 = z1; T.chairs = ch; T.posti = ch.length;
+    row.tav = T;
+    var np = { titolo: TX.dnTitle, rows: [row], divano: null, spiegazione: TX.dnExpl, consigli: [], tavolo: T, lroom: D, avvisi: warn };
+    var tag = example ? TX.tagExample : TX.tagYours;
+    aiDesc.value = '';
+    render(np, tag);
+    lastPlan.pranzo = [np, tag];
+    if (!example) aiOut.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  dnForm.addEventListener('submit', function (e) { e.preventDefault(); dnBuild(false); });
 
   /* ---- Vista 3D ---- */
   var k3 = document.getElementById('k3d'), k3Wrap = document.getElementById('k3-wrap'), k2Wrap = document.getElementById('k2-wrap');
