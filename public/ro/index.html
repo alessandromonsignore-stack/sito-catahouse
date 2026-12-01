@@ -660,6 +660,38 @@ button.dv-plan { background: none; border: 0; color: inherit; cursor: pointer; w
 .k3f.sofa.l { fill: #47392b; }
 .k3f.sofa.s { fill: #33291f; }
 .k3f.tv { fill: #080808; stroke: var(--ivory-2); }
+.ai-more { display: grid; gap: 16px; padding: 18px; border: 1px solid var(--hair); background: rgba(0, 0, 0, 0.12); }
+.ai-sub { margin: 0; font-family: var(--f-display); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ivory); }
+.ai-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 18px; align-items: end; }
+.f select { font: inherit; color: var(--ivory); background: #1d1915; border: 1px solid var(--hair); border-radius: 0; padding: 12px 14px; width: 100%; box-sizing: border-box; }
+.f select:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(196, 163, 116, 0.18); }
+.chk { display: flex; align-items: center; gap: 10px; color: var(--ivory-2); cursor: pointer; }
+.chk input { width: 18px; height: 18px; accent-color: var(--brass); margin: 0; }
+.seg-ico button { display: inline-flex; align-items: center; gap: 8px; }
+.seg-ico svg { width: 26px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.ap-list { display: grid; gap: 12px; }
+.ap-list:empty { display: none; }
+.ap-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-items: end; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+.ap-row .ap-x { grid-column: 2; justify-self: end; }
+@media (min-width: 760px) { .ap-row { grid-template-columns: repeat(4, minmax(0, 1fr)) 46px; } .ap-row .ap-x { grid-column: auto; } }
+.ap-x { width: 46px; height: 46px; background: none; border: 1px solid var(--hair); color: var(--ivory); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.ap-x:hover, .ap-x:focus-visible { border-color: var(--brass); outline: none; }
+#plan-svg { display: block; width: 100%; height: auto; }
+#plan-svg * { vector-effect: non-scaling-stroke; }
+.pl-room { fill: rgba(237, 230, 218, 0.035); stroke: var(--ivory-2); stroke-width: 3; }
+.pl-wall { fill: none; stroke: var(--ivory-2); stroke-width: 3; }
+.pl-base, .pl-col { fill: #241f19; stroke: var(--ivory); stroke-width: 1; }
+.pl-col { fill: #1b1712; }
+.pl-top { fill: #332a21; stroke: var(--brass); stroke-width: 1; }
+.pl-sofa { fill: #5b4a38; stroke: var(--ivory); stroke-width: 1; }
+.pl-table { fill: #6b5235; stroke: var(--brass); stroke-width: 1; }
+.pl-chair { fill: #3a3129; stroke: var(--ivory-2); stroke-width: 1; }
+.pl-lib { fill: #3a2f25; stroke: var(--ivory); stroke-width: 1; }
+.pl-win { stroke: var(--brass); stroke-width: 6; }
+.pl-door { stroke: var(--brass); stroke-width: 2; fill: none; }
+.pl-arc { fill: none; stroke: var(--brass); stroke-width: 1; stroke-dasharray: 4 4; }
+.pl-dim { fill: none; stroke: var(--brass); stroke-width: 1; }
+.pl-dt { fill: var(--brass); font-family: var(--f-display); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #17130f; stroke-width: 5px; stroke-linejoin: round; }
 .k3f.table { stroke: var(--brass); }
 .k3f.table.t { fill: #6b5235; }
 .k3f.table.l { fill: #563f28; }
@@ -903,7 +935,9 @@ section[id] { scroll-margin-top: 90px; }
             <label class="f" for="ai-len"><span>Peretele principal (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="ex. 320"></label>
             <div class="f"><span id="ai-forma-l">Formă</span><div class="seg seg-wide" id="ai-forma" role="group" aria-labelledby="ai-forma-l"><button type="button" data-forma="Consigliami tu" aria-pressed="true">Recomandă-mi</button><button type="button" data-forma="Lineare" aria-pressed="false">Liniară</button><button type="button" data-forma="Ad angolo" aria-pressed="false">În colț</button><button type="button" data-forma="Con penisola" aria-pressed="false">Cu peninsulă</button><button type="button" data-forma="Con isola" aria-pressed="false">Cu insulă</button><button type="button" data-forma="Open space" aria-pressed="false">Open space</button></div></div>
           </div>
-          <div class="ai-row" id="ai-sogg-row" hidden><label class="f" for="ai-sogg"><span>Peretele livingului (cm)</span><input id="ai-sogg" type="number" inputmode="numeric" min="150" max="1200" placeholder="ex. 350"></label></div>
+          <div class="ai-more" id="ai-os" hidden><p class="ai-sub">Camera</p><div class="ai-grid"><label class="f" for="ai-rl"><span>Lungimea camerei (cm)</span><input id="ai-rl" type="number" inputmode="numeric" min="200" max="3000" placeholder="ex. 800"></label><label class="f" for="ai-rw"><span>Lățimea camerei (cm)</span><input id="ai-rw" type="number" inputmode="numeric" min="200" max="2000" placeholder="ex. 500"></label></div><div class="f"><span id="ai-disp-l">Cum aranjăm zonele</span><div class="seg seg-wide seg-ico" id="ai-disp" role="group" aria-labelledby="ai-disp-l"><button type="button" data-disp="fila" aria-pressed="true"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="8" height="5"/><rect x="11" y="1" width="8" height="5"/><rect x="21" y="1" width="8" height="5"/></svg>Toate în linie</button><button type="button" data-disp="fronte" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="28" height="4"/><rect x="8" y="9" width="14" height="4"/></svg>Bucătărie și living față în față</button><button type="button" data-disp="L" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="18" height="4"/><rect x="25" y="1" width="4" height="12"/></svg>În L</button></div></div><div class="f"><span id="ai-kf-l">Forma bucătăriei</span><div class="seg seg-wide" id="ai-kf" role="group" aria-labelledby="ai-kf-l"><button type="button" data-kf="" aria-pressed="true">Recomandă-mi</button><button type="button" data-kf="Lineare" aria-pressed="false">Liniară</button><button type="button" data-kf="Ad angolo" aria-pressed="false">În colț</button><button type="button" data-kf="Con penisola" aria-pressed="false">Cu peninsulă</button><button type="button" data-kf="Con isola" aria-pressed="false">Cu insulă</button></div></div><div class="ai-grid"><label class="f" for="ai-sogg"><span>Peretele livingului (cm)</span><input id="ai-sogg" type="number" inputmode="numeric" min="150" max="1200" placeholder="ex. 350"></label><label class="f" for="ai-posti"><span>Zona de luat masa</span><select id="ai-posti"><option value="">Ca în descriere</option><option value="0">Fără zonă de masă</option><option value="4">4 locuri</option><option value="6">6 locuri</option><option value="8">8 locuri</option><option value="10">10 locuri</option></select></label><label class="f" for="ai-dvf"><span>Canapea</span><select id="ai-dvf"><option value="">Recomandă-mi</option><option value="lineare">Liniară</option><option value="penisola-sx">Șezlong la stânga</option><option value="penisola-dx">Șezlong la dreapta</option></select></label></div><label class="chk" for="ai-lib"><input type="checkbox" id="ai-lib"><span>Bibliotecă despărțitoare cu două fețe</span></label></div>
+          <div class="ai-grid" id="ai-kx" hidden><label class="f" id="ai-lenb-f" for="ai-lenb"><span>Al doilea perete (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="ex. 220"></label><label class="f" id="ai-plen-f" for="ai-plen"><span>Peninsulă sau insulă (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="300" placeholder="ex. 180"></label></div>
+          <div class="ai-more" id="ai-ap" hidden><p class="ai-sub">Ferestre și uși</p><p class="note">Măsurați distanța de la colțul din stânga, privind peretele.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Adaugă o fereastră sau o ușă</button></div></div>
           <label class="f" for="ai-desc"><span>Povestește-ne despre bucătăria ta</span><textarea id="ai-desc" rows="3" placeholder="ex. Perete de 3,20 m cu fereastra în dreapta. Ne-ar plăcea un frigider mare, mașină de spălat vase și o peninsulă pentru micul dejun."></textarea></label>
           <div class="ai-actions">
             <button class="btn btn-red" type="submit" id="ai-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M19 16v4M17 18h4"/></svg>Proiectează cu AI</button>
@@ -917,7 +951,7 @@ section[id] { scroll-margin-top: 90px; }
             <h3 class="ai-title" id="ai-title"></h3>
           </div>
           <div class="k3-bar">
-            <div class="seg" id="ai-view" role="group" aria-label="Tipul desenului"><button type="button" data-view="3d" aria-pressed="true">Vedere 3D</button><button type="button" data-view="2d" aria-pressed="false">Elevații</button></div>
+            <div class="seg" id="ai-view" role="group" aria-label="Tipul desenului"><button type="button" data-view="3d" aria-pressed="true">Vedere 3D</button><button type="button" data-view="2d" aria-pressed="false">Elevații</button><button type="button" data-view="plan" aria-pressed="false">Plan</button></div>
             <div class="k3-ctrl" id="k3-ctrl">
               <button type="button" class="k3-btn" data-rot="-1" aria-label="Rotește la stânga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5v5h5"/><path d="M4.2 9.5A8.5 8.5 0 1 1 5 16.8"/></svg></button>
               <button type="button" class="k3-btn" data-rot="1" aria-label="Rotește la dreapta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5v5h-5"/><path d="M19.8 9.5A8.5 8.5 0 1 0 19 16.8"/></svg></button>
@@ -931,6 +965,9 @@ section[id] { scroll-margin-top: 90px; }
           </div>
           <div class="k2-wrap" id="k2-wrap" hidden>
             <svg id="wall-svg" viewBox="0 0 1000 350" role="img" aria-label="Elevațiile compoziției de bucătărie propuse"></svg>
+          </div>
+          <div class="k2-wrap" id="plan-wrap" hidden>
+            <svg id="plan-svg" role="img" aria-label="Planul văzut de sus, cu dimensiuni"></svg>
           </div>
           <div class="wall-comp" id="wall-comp"></div>
           <p class="ai-expl" id="ai-expl"></p>
@@ -1222,7 +1259,7 @@ section[id] { scroll-margin-top: 90px; }
 
 <script>
 (function () {
-  /*I18N*/var TX = {"lang": "ro", "copied": "Număr copiat", "selected": "Număr selectat", "menuOpen": "Deschide meniul", "menuClose": "Închide meniul", "fName": "prenumele", "fSurname": "numele", "fTel": "un număr de telefon valid", "fMsg": "descrierea cererii (măcar câteva cuvinte)", "fPrivacy": "confirmarea politicii de confidențialitate", "missing": "Lipsește: {x}.", "waHead": "Bună, CataHouse! Cerere nouă de pe site (română).", "waName": "Nume", "waTel": "Telefon", "waReq": "Cerere", "wallA": "Peretele A", "wallB": "Peretele B", "pen": "Peninsulă", "isl": "Insulă", "titleFallback": "Bucătăria ta", "tipi": {"lavello": "chiuvetă", "lavastoviglie": "mașină de spălat vase", "piano_cottura": "plită", "forno_sotto": "cuptor sub plită", "base": "corp jos", "cassettiera": "corp cu sertare", "estraibile": "corp extractibil", "angolo": "corp de colț", "frigo_sottotop": "frigider sub blat", "colonna_frigo": "coloană frigider", "colonna_forno": "coloană cuptor", "colonna_dispensa": "coloană cămară", "raccordo": "completare", "base_sospesa": "bază suspendată", "colonna_giorno": "coloană living", "spazio": "perete liber"}, "tipiShort": {"lavello": "CHIUV", "lavastoviglie": "MSV", "piano_cottura": "PLITĂ", "forno_sotto": "CUPT", "base": "", "cassettiera": "SERT", "estraibile": "EXT", "angolo": "COLȚ", "frigo_sottotop": "FRIG", "colonna_frigo": "FRIG", "colonna_forno": "CUPT", "colonna_dispensa": "CĂM", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "Aș vrea acest proiect: {t}. {s}.", "notes": " Notițele mele: {n}", "prefillStart": "Aș vrea un proiect pentru bucătăria mea.", "wallLen": "Perete de {n} cm.", "needInput": "Scrie măcar lungimea peretelui sau câteva rânduri despre bucătăria ta.", "busy": "Proiectantul îți desenează bucătăria", "tagExample": "Exemplu", "tagYours": "Propunerea ta", "aiLang": "rumeno, dando del tu al cliente", "err": {"not_granted": "Ca să folosești proiectantul trebuie să permiți folosirea AI. Între timp ne poți cere un proiect cu butonul de mai jos.", "rate_limited": "Prea multe cereri într-un timp scurt: încearcă din nou peste câteva minute.", "daily_limit": "Azi ai folosit deja proiectantul de 3 ori. Cere proiectul cu măsurile: îl pregătim noi pentru bucătăria ta.", "invalid_json": "Nu am reușit să citesc propunerea: încearcă din nou, poate cu o descriere mai simplă.", "unavailable": "Proiectantul AI nu este disponibil acum. Povestește-ne despre bucătăria ta cu butonul „Cere proiectul cu măsurile” și o proiectăm noi."}, "example": {"titolo": "Bucătărie liniară cu coloane", "spiegazione": "Un exemplu de bucătărie liniară: chiuveta și mașina de spălat vase alături, plita cu hota, un corp extractibil pentru condimente și uleiuri, apoi coloanele pentru cuptor și frigider. Scrie mai sus peretele și dorințele tale, iar proiectantul îți pregătește propunerea.", "consigli": ["Între plită și coloană e bine să lași puțin blat liber pentru a pune oalele", "Cu un perete mai scurt, frigiderul poate fi sub blat, iar cuptorul sub plită"]}, "k3aria": "Vedere 3D a bucătăriei propuse: ", "hintTouch": "Glisează lateral pentru a roti", "quizCount": "Întrebarea {n} din {t}", "yourStyle": "Stilul tău", "quizWa": "Bună, CataHouse! Am făcut testul de pe site: stilul meu este {s}.", "quizWaEnd": "Aș vrea să vorbim despre asta în magazin.", "startFrom": "Începem cu: {r}. Vino să vezi pe viu în Viale Mazzini.", "talk": "Hai să vorbim în magazin", "again": "Reia testul", "styles": {"M": {"name": "Modern", "desc": "Linii simple, suprafețe netede și culori neutre, cu un detaliu îndrăzneț. Îți place o casă ordonată, în care fiecare lucru își are locul.", "tips": ["Bucătării cu uși fără mânere", "Canapele joase", "Lustre suspendate simple"]}, "C": {"name": "Clasic", "desc": "Iubești farmecul care nu se demodează: lemn prețios, detalii îngrijite, marmură și țesături moi.", "tips": ["Bucătării cu uși cu ramă", "Vitrine și lambriuri", "Candelabre și lumini calde"]}, "N": {"name": "Natural", "desc": "Lumină, lemn deschis, fibre naturale și plante: pentru tine casa este un loc în care respiri.", "tips": ["Stejar și frasin", "Țesături din in și bumbac", "Lămpi din paie și hârtie"]}, "I": {"name": "Industrial", "desc": "Caracter de loft: metal, cărămidă, lemn vechi și o notă de oraș.", "tips": ["Blaturi cu efect de beton", "Structuri din metal negru", "Rafturi deschise și lămpi cu cușcă"]}}, "quiz": [{"q": "Ce scaun ai alege?", "key": "Scaun", "opts": ["Linii simple", "Eleganță clasică", "Lemn natural", "Metal cu caracter"]}, {"q": "Ce material îți place să atingi?", "key": "Material", "opts": ["Lăcuit mat", "Marmură cu vinișoare", "Stejar și fibre", "Cărămidă și fier"]}, {"q": "Ce lampă ai aprinde?", "key": "Lampă", "opts": ["Suspendată simplă", "Candelabru", "Paie împletite", "Bec cu cușcă"]}, {"q": "Cu ce cameră vrei să începi?", "key": "Cameră", "opts": ["Bucătărie", "Living", "Dormitor", "Toată casa"]}], "fMail": "un email valid (sau lasă câmpul gol)", "waMail": "Email", "doneOkE": "Cerere primită", "doneOkT": "Mulțumim, te contactăm noi", "doneOkS": "Am primit cererea ta și te sunăm în scurt timp. Dacă vrei un răspuns și mai rapid, trimite și mesajul pe WhatsApp: este deja pregătit.", "pcNote": "Module din gama Prima Cucine", "living": "Living", "sofa": "Canapea", "needSogg": "Pentru open space scrie și lungimea peretelui de living (între 150 și 1200 cm).", "table": "Masă", "seats": "{n} locuri", "shelf": "Bibliotecă despărțitoare cu două fețe"};/*/I18N*/
+  /*I18N*/var TX = {"lang": "ro", "copied": "Număr copiat", "selected": "Număr selectat", "menuOpen": "Deschide meniul", "menuClose": "Închide meniul", "fName": "prenumele", "fSurname": "numele", "fTel": "un număr de telefon valid", "fMsg": "descrierea cererii (măcar câteva cuvinte)", "fPrivacy": "confirmarea politicii de confidențialitate", "missing": "Lipsește: {x}.", "waHead": "Bună, CataHouse! Cerere nouă de pe site (română).", "waName": "Nume", "waTel": "Telefon", "waReq": "Cerere", "wallA": "Peretele A", "wallB": "Peretele B", "pen": "Peninsulă", "isl": "Insulă", "titleFallback": "Bucătăria ta", "tipi": {"lavello": "chiuvetă", "lavastoviglie": "mașină de spălat vase", "piano_cottura": "plită", "forno_sotto": "cuptor sub plită", "base": "corp jos", "cassettiera": "corp cu sertare", "estraibile": "corp extractibil", "angolo": "corp de colț", "frigo_sottotop": "frigider sub blat", "colonna_frigo": "coloană frigider", "colonna_forno": "coloană cuptor", "colonna_dispensa": "coloană cămară", "raccordo": "completare", "base_sospesa": "bază suspendată", "colonna_giorno": "coloană living", "spazio": "perete liber"}, "tipiShort": {"lavello": "CHIUV", "lavastoviglie": "MSV", "piano_cottura": "PLITĂ", "forno_sotto": "CUPT", "base": "", "cassettiera": "SERT", "estraibile": "EXT", "angolo": "COLȚ", "frigo_sottotop": "FRIG", "colonna_frigo": "FRIG", "colonna_forno": "CUPT", "colonna_dispensa": "CĂM", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "Aș vrea acest proiect: {t}. {s}.", "notes": " Notițele mele: {n}", "prefillStart": "Aș vrea un proiect pentru bucătăria mea.", "wallLen": "Perete de {n} cm.", "needInput": "Scrie măcar lungimea peretelui sau câteva rânduri despre bucătăria ta.", "busy": "Proiectantul îți desenează bucătăria", "tagExample": "Exemplu", "tagYours": "Propunerea ta", "aiLang": "rumeno, dando del tu al cliente", "err": {"not_granted": "Ca să folosești proiectantul trebuie să permiți folosirea AI. Între timp ne poți cere un proiect cu butonul de mai jos.", "rate_limited": "Prea multe cereri într-un timp scurt: încearcă din nou peste câteva minute.", "daily_limit": "Azi ai folosit deja proiectantul de 3 ori. Cere proiectul cu măsurile: îl pregătim noi pentru bucătăria ta.", "invalid_json": "Nu am reușit să citesc propunerea: încearcă din nou, poate cu o descriere mai simplă.", "unavailable": "Proiectantul AI nu este disponibil acum. Povestește-ne despre bucătăria ta cu butonul „Cere proiectul cu măsurile” și o proiectăm noi."}, "example": {"titolo": "Bucătărie liniară cu coloane", "spiegazione": "Un exemplu de bucătărie liniară: chiuveta și mașina de spălat vase alături, plita cu hota, un corp extractibil pentru condimente și uleiuri, apoi coloanele pentru cuptor și frigider. Scrie mai sus peretele și dorințele tale, iar proiectantul îți pregătește propunerea.", "consigli": ["Între plită și coloană e bine să lași puțin blat liber pentru a pune oalele", "Cu un perete mai scurt, frigiderul poate fi sub blat, iar cuptorul sub plită"]}, "k3aria": "Vedere 3D a bucătăriei propuse: ", "hintTouch": "Glisează lateral pentru a roti", "quizCount": "Întrebarea {n} din {t}", "yourStyle": "Stilul tău", "quizWa": "Bună, CataHouse! Am făcut testul de pe site: stilul meu este {s}.", "quizWaEnd": "Aș vrea să vorbim despre asta în magazin.", "startFrom": "Începem cu: {r}. Vino să vezi pe viu în Viale Mazzini.", "talk": "Hai să vorbim în magazin", "again": "Reia testul", "styles": {"M": {"name": "Modern", "desc": "Linii simple, suprafețe netede și culori neutre, cu un detaliu îndrăzneț. Îți place o casă ordonată, în care fiecare lucru își are locul.", "tips": ["Bucătării cu uși fără mânere", "Canapele joase", "Lustre suspendate simple"]}, "C": {"name": "Clasic", "desc": "Iubești farmecul care nu se demodează: lemn prețios, detalii îngrijite, marmură și țesături moi.", "tips": ["Bucătării cu uși cu ramă", "Vitrine și lambriuri", "Candelabre și lumini calde"]}, "N": {"name": "Natural", "desc": "Lumină, lemn deschis, fibre naturale și plante: pentru tine casa este un loc în care respiri.", "tips": ["Stejar și frasin", "Țesături din in și bumbac", "Lămpi din paie și hârtie"]}, "I": {"name": "Industrial", "desc": "Caracter de loft: metal, cărămidă, lemn vechi și o notă de oraș.", "tips": ["Blaturi cu efect de beton", "Structuri din metal negru", "Rafturi deschise și lămpi cu cușcă"]}}, "quiz": [{"q": "Ce scaun ai alege?", "key": "Scaun", "opts": ["Linii simple", "Eleganță clasică", "Lemn natural", "Metal cu caracter"]}, {"q": "Ce material îți place să atingi?", "key": "Material", "opts": ["Lăcuit mat", "Marmură cu vinișoare", "Stejar și fibre", "Cărămidă și fier"]}, {"q": "Ce lampă ai aprinde?", "key": "Lampă", "opts": ["Suspendată simplă", "Candelabru", "Paie împletite", "Bec cu cușcă"]}, {"q": "Cu ce cameră vrei să începi?", "key": "Cameră", "opts": ["Bucătărie", "Living", "Dormitor", "Toată casa"]}], "fMail": "un email valid (sau lasă câmpul gol)", "waMail": "Email", "doneOkE": "Cerere primită", "doneOkT": "Mulțumim, te contactăm noi", "doneOkS": "Am primit cererea ta și te sunăm în scurt timp. Dacă vrei un răspuns și mai rapid, trimite și mesajul pe WhatsApp: este deja pregătit.", "pcNote": "Module din gama Prima Cucine", "living": "Living", "sofa": "Canapea", "needSogg": "Pentru open space scrie și lungimea peretelui de living (între 150 și 1200 cm).", "table": "Masă", "seats": "{n} locuri", "shelf": "Bibliotecă despărțitoare cu două fețe", "apT": "Tip", "apTypes": {"finestra": "Fereastră", "portafinestra": "Ușă-fereastră (până la podea)", "porta": "Ușă"}, "apW": "Perete", "apWalls": {"A": "Peretele bucătăriei", "B": "Al doilea perete", "S": "Peretele livingului"}, "apFrom": "De la colțul din stânga (cm)", "apWidth": "Lățime (cm)", "apRemove": "Elimină", "roomT": "Cameră", "eg": "ex.", "tight": "Cu aceste dimensiuni unele treceri sunt înguste: le verificăm împreună în showroom."};/*/I18N*/
   var btn = document.getElementById('copy-tel');
   var toast = document.getElementById('toast');
   var timer;
@@ -1375,7 +1412,7 @@ section[id] { scroll-margin-top: 90px; }
   var aiExpl = document.getElementById('ai-expl'), aiTips = document.getElementById('ai-tips');
   var formaBox = document.getElementById('ai-forma');
   var forma = 'Consigliami tu';
-  var PROMPT = "Sei il progettista di cucine dello showroom CataHouse group Arredamenti ad Alba Adriatica (Teramo). Proponi UNA composizione di cucina realistica per questo cliente, usando moduli di misure commerciali italiane.\n\nDati del cliente:\n- Lunghezza della parete principale: {LEN}\n- Forma desiderata: {FORMA}\n- Parete del soggiorno (solo per Open space): {SOGG}\n- Descrizione del cliente: {DESC}\n\nRegole del mestiere (indicative, non rigide; adattale al caso):\n- Usa SOLO i moduli del listino Prima Cucine (basi H. 72 profonde 59 cm, colonne H. 216), con queste larghezze in cm: base 30, 40, 45, 60, 80, 90, 120; cassettiera 30, 40, 45, 60, 75, 90, 120; estraibile 15 o 30; lavello 45, 60, 80, 90, 120; lavastoviglie 45 o 60; piano_cottura (base sotto il piano cottura) 60, 75, 90, 120; forno_sotto 60 o 90; frigo_sottotop 60; angolo 97, 107, 112 o 127 (misura della base angolo sulla parete); colonna_frigo 60 o 75; colonna_forno 60, 75 o 90; colonna_dispensa 30, 45, 60, 75 o 90; raccordo da 3 a 15.\n- Negli spazi piccoli: frigo sottotop da 60, forno sotto il piano cottura, lavastoviglie da 45, meno colonne. Non esiste una lunghezza minima: anche con 120-200 cm proponi una soluzione compatta sensata.\n- Lavello su base da 60 a 120 cm, con la lavastoviglie accanto. Piano cottura su base da 60 o 90 con la cappa sopra, possibilmente a 30-40 cm da colonne e pareti.\n- In una cucina ad angolo usa un modulo \"angolo\" (97, 107, 112 o 127 cm) all'inizio della seconda parete o alla fine della prima.\n- La \"Parete A\" deve essere lunga esattamente quanto la parete principale indicata dal cliente, e la parete del soggiorno esattamente quanto indicato: non cambiare queste misure. Se il cliente scrive anche altre misure (seconda parete, penisola, isola), rispettale.\n- Per ogni parete la somma delle larghezze dei moduli deve essere uguale alla lunghezza della parete; se avanzano meno di 15 cm usa un modulo \"raccordo\".\n- Se il cliente nomina l'isola o la penisola, la proposta deve averla.\n- Penisola o isola: da 90 a 240 cm, con basi o cassettiere; possono avere il lavello o il piano cottura. Se il cliente dice che un lato della cucina dà (o si affaccia) sulla zona giorno o sul soggiorno, quel lato è la penisola, lunga quanto dice lui.\n- Finestra: se il cliente dice che su una parete c'è una finestra, indicala nel JSON di quella parete con \"finestra\": {\"da\": distanza in cm dal bordo sinistro della parete, \"larghezza\": larghezza in cm}; se non dà le misure, stimale, rispettando il lato che indica (a destra: \"da\" vicino alla fine della parete; a sinistra: \"da\" vicino a 0). Davanti alla finestra non mettere colonne (di solito ci va il lavello): i pensili davanti alla finestra vengono tolti in automatico nel disegno. Se la finestra arriva fino a terra (portafinestra, finestra a tutta altezza, uscita sul balcone o sul terrazzo) aggiungi \"a_terra\": true e davanti lascia la parete libera con il tipo \"spazio\", largo almeno quanto la finestra: lì non va nessun modulo, né basi né pensili, e il lavello va in un'altra parte della cucina. Se non c'è una finestra metti \"finestra\": null, e nella spiegazione nomina la finestra solo se l'hai indicata nel JSON.\n- Open space: se la forma è \"Open space\", proponi la cucina sulle pareti come al solito e in più la parete attrezzata del soggiorno in \"soggiorno\": {\"lunghezza\": misura della parete del soggiorno, \"tv\": true, \"moduli\": [...]}, usando solo i tipi base_sospesa (basi sospese H. 36 profonde 35 cm, larghezze 60, 75, 90, 120), colonna_giorno (colonne H. 204 profonde 35 cm, larghezze 30, 45, 60, 75, 90) e spazio (parete libera, qualsiasi larghezza); la somma delle larghezze deve essere uguale alla lunghezza della parete; metti le basi sospese al centro, la TV va sopra di loro, e le colonne ai lati. Indica anche il divano in \"divano\": {\"forma\": \"lineare\" oppure \"penisola-dx\" oppure \"penisola-sx\", \"lunghezza\": cm}, di solito lungo quanto la parete attrezzata meno 40-80 cm, al massimo 340. Se il cliente vuole anche la zona pranzo o il tavolo, indica \"tavolo\": {\"zona\": larghezza in cm della parete del soggiorno da lasciare alla zona pranzo, \"lunghezza\": lunghezza del tavolo da 120 a 240, \"posti\": da 4 a 10}: la parete attrezzata con la TV e il divano vanno nel resto della parete; altrimenti \"tavolo\": null. Se la forma non è Open space metti \"soggiorno\": null, \"divano\": null e \"tavolo\": null.\n- Se il cliente non indica la forma, scegli tu la più adatta. Se non indica misure, proponi misure plausibili.\n- Nel titolo, nella spiegazione e nei consigli non scrivere misure né numeri in centimetri: le misure il cliente le riceve con il progetto completo.\n- Scrivi titolo, spiegazione e consigli in {LINGUA}.\n\nRispondi solo con un oggetto JSON in questo formato, senza altro testo:\n{\"titolo\": \"titolo breve della proposta\", \"pareti\": [{\"nome\": \"Parete A\", \"lunghezza\": 360, \"finestra\": null, \"moduli\": [{\"tipo\": \"lavello\", \"larghezza\": 80}]}], \"penisola\": null, \"isola\": null, \"soggiorno\": null, \"divano\": null, \"tavolo\": null, \"spiegazione\": \"2-3 frasi, tono cordiale\", \"consigli\": [\"al massimo 3 consigli brevi\"]}\n\nRegole del JSON:\n- \"tipo\" è sempre uno di: lavello, lavastoviglie, piano_cottura, forno_sotto, base, cassettiera, estraibile, angolo, frigo_sottotop, colonna_frigo, colonna_forno, colonna_dispensa, raccordo, spazio (parete libera, per esempio davanti a una portafinestra).\n- Nel \"soggiorno\" il \"tipo\" è uno di: base_sospesa, colonna_giorno, spazio.\n- I moduli di ogni parete vanno elencati da sinistra a destra. Al massimo 2 pareti.\n- \"penisola\" e \"isola\", se presenti, hanno la forma {\"lunghezza\": 150, \"moduli\": [...]}, altrimenti null.\n- Le larghezze sono numeri interi in centimetri.";
+  var PROMPT = "Sei il progettista di cucine dello showroom CataHouse group Arredamenti ad Alba Adriatica (Teramo). Proponi UNA composizione di cucina realistica per questo cliente, usando moduli di misure commerciali italiane.\n\nDati del cliente:\n- Lunghezza della parete principale: {LEN}\n- Forma desiderata: {FORMA}\n- Parete del soggiorno (solo per Open space): {SOGG}\n- Descrizione del cliente: {DESC}\n- Dati dal modulo (misure esatte del cliente, rispettale): {EXTRA}\n\nRegole del mestiere (indicative, non rigide; adattale al caso):\n- Usa SOLO i moduli del listino Prima Cucine (basi H. 72 profonde 59 cm, colonne H. 216), con queste larghezze in cm: base 30, 40, 45, 60, 80, 90, 120; cassettiera 30, 40, 45, 60, 75, 90, 120; estraibile 15 o 30; lavello 45, 60, 80, 90, 120; lavastoviglie 45 o 60; piano_cottura (base sotto il piano cottura) 60, 75, 90, 120; forno_sotto 60 o 90; frigo_sottotop 60; angolo 97, 107, 112 o 127 (misura della base angolo sulla parete); colonna_frigo 60 o 75; colonna_forno 60, 75 o 90; colonna_dispensa 30, 45, 60, 75 o 90; raccordo da 3 a 15.\n- Negli spazi piccoli: frigo sottotop da 60, forno sotto il piano cottura, lavastoviglie da 45, meno colonne. Non esiste una lunghezza minima: anche con 120-200 cm proponi una soluzione compatta sensata.\n- Lavello su base da 60 a 120 cm, con la lavastoviglie accanto. Piano cottura su base da 60 o 90 con la cappa sopra, possibilmente a 30-40 cm da colonne e pareti.\n- In una cucina ad angolo usa un modulo \"angolo\" (97, 107, 112 o 127 cm) all'inizio della seconda parete o alla fine della prima.\n- La \"Parete A\" deve essere lunga esattamente quanto la parete principale indicata dal cliente, e la parete del soggiorno esattamente quanto indicato: non cambiare queste misure. Se il cliente scrive anche altre misure (seconda parete, penisola, isola), rispettale.\n- Per ogni parete la somma delle larghezze dei moduli deve essere uguale alla lunghezza della parete; se avanzano meno di 15 cm usa un modulo \"raccordo\".\n- Se il cliente nomina l'isola o la penisola, la proposta deve averla.\n- Penisola o isola: da 90 a 240 cm, con basi o cassettiere; possono avere il lavello o il piano cottura. Se il cliente dice che un lato della cucina dà (o si affaccia) sulla zona giorno o sul soggiorno, quel lato è la penisola, lunga quanto dice lui.\n- Finestra: se il cliente dice che su una parete c'è una finestra, indicala nel JSON di quella parete con \"finestra\": {\"da\": distanza in cm dal bordo sinistro della parete, \"larghezza\": larghezza in cm}; se non dà le misure, stimale, rispettando il lato che indica (a destra: \"da\" vicino alla fine della parete; a sinistra: \"da\" vicino a 0). Davanti alla finestra non mettere colonne (di solito ci va il lavello): i pensili davanti alla finestra vengono tolti in automatico nel disegno. Le finestre e le porte scritte nei dati del modulo sono esatte: davanti a porte e portafinestre lascia la parete libera con il tipo \"spazio\". Se la finestra arriva fino a terra (portafinestra, finestra a tutta altezza, uscita sul balcone o sul terrazzo) aggiungi \"a_terra\": true e davanti lascia la parete libera con il tipo \"spazio\", largo almeno quanto la finestra: lì non va nessun modulo, né basi né pensili, e il lavello va in un'altra parte della cucina. Se non c'è una finestra metti \"finestra\": null, e nella spiegazione nomina la finestra solo se l'hai indicata nel JSON.\n- Open space: se la forma è \"Open space\", proponi la cucina sulle pareti come al solito e in più la parete attrezzata del soggiorno in \"soggiorno\": {\"lunghezza\": misura della parete del soggiorno, \"tv\": true, \"moduli\": [...]}, usando solo i tipi base_sospesa (basi sospese H. 36 profonde 35 cm, larghezze 60, 75, 90, 120), colonna_giorno (colonne H. 204 profonde 35 cm, larghezze 30, 45, 60, 75, 90) e spazio (parete libera, qualsiasi larghezza); la somma delle larghezze deve essere uguale alla lunghezza della parete; metti le basi sospese al centro, la TV va sopra di loro, e le colonne ai lati. Indica anche il divano in \"divano\": {\"forma\": \"lineare\" oppure \"penisola-dx\" oppure \"penisola-sx\", \"lunghezza\": cm}, di solito lungo quanto la parete attrezzata meno 40-80 cm, al massimo 340. Se il cliente vuole anche la zona pranzo o il tavolo, indica \"tavolo\": {\"zona\": larghezza in cm della parete del soggiorno da lasciare alla zona pranzo, \"lunghezza\": lunghezza del tavolo da 120 a 240, \"posti\": da 4 a 10}: la parete attrezzata con la TV e il divano vanno nel resto della parete; altrimenti \"tavolo\": null. Se la forma non è Open space metti \"soggiorno\": null, \"divano\": null e \"tavolo\": null.\n- Se il cliente non indica la forma, scegli tu la più adatta. Se non indica misure, proponi misure plausibili.\n- Nel titolo, nella spiegazione e nei consigli non scrivere misure né numeri in centimetri: le misure il cliente le riceve con il progetto completo.\n- Scrivi titolo, spiegazione e consigli in {LINGUA}.\n\nRispondi solo con un oggetto JSON in questo formato, senza altro testo:\n{\"titolo\": \"titolo breve della proposta\", \"pareti\": [{\"nome\": \"Parete A\", \"lunghezza\": 360, \"finestra\": null, \"moduli\": [{\"tipo\": \"lavello\", \"larghezza\": 80}]}], \"penisola\": null, \"isola\": null, \"soggiorno\": null, \"divano\": null, \"tavolo\": null, \"spiegazione\": \"2-3 frasi, tono cordiale\", \"consigli\": [\"al massimo 3 consigli brevi\"]}\n\nRegole del JSON:\n- \"tipo\" è sempre uno di: lavello, lavastoviglie, piano_cottura, forno_sotto, base, cassettiera, estraibile, angolo, frigo_sottotop, colonna_frigo, colonna_forno, colonna_dispensa, raccordo, spazio (parete libera, per esempio davanti a una portafinestra).\n- Nel \"soggiorno\" il \"tipo\" è uno di: base_sospesa, colonna_giorno, spazio.\n- I moduli di ogni parete vanno elencati da sinistra a destra. Al massimo 2 pareti.\n- \"penisola\" e \"isola\", se presenti, hanno la forma {\"lunghezza\": 150, \"moduli\": [...]}, altrimenti null.\n- Le larghezze sono numeri interi in centimetri.";
   var EXAMPLE = {"titolo": "Cucina lineare con colonne", "pareti": [{"nome": "Parete A", "lunghezza": 360, "moduli": [{"tipo": "lavello", "larghezza": 90}, {"tipo": "lavastoviglie", "larghezza": 60}, {"tipo": "piano_cottura", "larghezza": 60}, {"tipo": "estraibile", "larghezza": 30}, {"tipo": "colonna_forno", "larghezza": 60}, {"tipo": "colonna_frigo", "larghezza": 60}]}], "penisola": null, "isola": null, "spiegazione": "Un esempio di cucina lineare: lavello e lavastoviglie vicini, il piano cottura con la cappa e un estraibile per spezie e oli, poi le colonne di forno e frigo. Scrivi la tua parete e i tuoi desideri qui sopra e il progettista prepara la tua proposta.", "consigli": ["Tra piano cottura e colonna conviene lasciare un po' di piano libero per appoggiare le pentole", "Con una parete più corta il frigo può diventare sottotop e il forno andare sotto il piano"]};
   EXAMPLE.titolo = TX.example.titolo; EXAMPLE.spiegazione = TX.example.spiegazione; EXAMPLE.consigli = TX.example.consigli;
   var TIPI = { lavello: ['LAV', 'lavello'], lavastoviglie: ['LS', 'lavastoviglie'], piano_cottura: ['PC', 'piano cottura'], forno_sotto: ['FORNO', 'forno sotto il piano'], base: ['', 'base'], cassettiera: ['CASS', 'cassettiera'], estraibile: ['E', 'estraibile'], angolo: ['ANG', 'angolo'], frigo_sottotop: ['FRIGO', 'frigo sottotop'], colonna_frigo: ['FRIGO', 'colonna frigo'], colonna_forno: ['FORNO', 'colonna forno'], colonna_dispensa: ['DISP', 'colonna dispensa'], raccordo: ['', 'raccordo'], base_sospesa: ['', 'base sospesa'], colonna_giorno: ['COL', 'colonna soggiorno'], spazio: ['', 'parete libera'] };
@@ -1464,7 +1501,7 @@ section[id] { scroll-margin-top: 90px; }
   // ---- open space: parete del soggiorno e divano ----
   function livingParts(row) {
     var s = 0, mods = row.mods.map(function (m) { var o = { t: m.t, w: m.w, s: s }; s += m.w; return o; });
-    var tv = null;
+    var tv = null, fins = finsOf(row);
     if (row.tv) {
       var dz = row.dz || { s0: 0, s1: row.L };
       var bases = mods.filter(function (m) { return m.t === 'base_sospesa' && m.s >= dz.s0 - 1 && m.s + m.w <= dz.s1 + 1; });
@@ -1473,17 +1510,24 @@ section[id] { scroll-margin-top: 90px; }
         if (w >= 60) tv = { s0: mid - w / 2, s1: mid + w / 2 };
       }
     }
-    return { mods: mods, tv: tv };
+    if (tv && finHit(fins, tv.s0, tv.s1 - tv.s0, 0)) tv = null;
+    return { mods: mods, tv: tv, fins: fins };
   }
   function drawLiving(row, y, k) {
     var W = row.L * k, x0 = (1000 - W) / 2, v = 0.9, yF = y + 16 + 216 * v, P = livingParts(row);
     function Y(h) { return yF - h * v; }
+    P.fins.forEach(function (f) {
+      var fx = x0 + f.da * k, fw = f.w * k, ft = Y(f.door ? 210 : f.terra ? 225 : 215), fb = f.terra ? yF : Y(105);
+      rect(fx, ft, fw, fb - ft, 'kl win');
+      if (f.door) line('M' + (fx + fw - 10) + ' ' + Y(110) + ' L' + (fx + fw - 10) + ' ' + Y(96), 'kl win');
+      else line('M' + (fx + fw / 2) + ' ' + ft + ' L' + (fx + fw / 2) + ' ' + fb, 'kl win thin');
+    });
     P.mods.forEach(function (m) {
       var x = x0 + m.s * k, w = m.w * k;
       if (m.t === 'base_sospesa') {
         rect(x, Y(66), w, 36 * v, 'kl');
         line('M' + (x + w / 2 - 10) + ' ' + (Y(66) + 8) + ' L' + (x + w / 2 + 10) + ' ' + (Y(66) + 8), 'kl');
-        if (!(P.tv && Math.min(m.s + m.w, P.tv.s1) - Math.max(m.s, P.tv.s0) > 5)) rect(x, Y(196), w, 36 * v, 'kl thin');
+        if (!(P.tv && Math.min(m.s + m.w, P.tv.s1) - Math.max(m.s, P.tv.s0) > 5) && !finHit(P.fins, m.s, m.w, 5)) rect(x, Y(196), w, 36 * v, 'kl thin');
       } else if (m.t === 'colonna_giorno') {
         rect(x, Y(204), w, 204 * v, 'kl col');
         line('M' + (x + w - 10) + ' ' + Y(120) + ' L' + (x + w - 10) + ' ' + Y(96), 'kl');
@@ -1512,14 +1556,20 @@ section[id] { scroll-margin-top: 90px; }
   }
   function living3(S, xs, row) {
     var P = livingParts(row);
-    function bx(s0, s1, y0, y1, z0, z1, kind) { var b = { x0: xs + s0, x1: xs + s1, y0: y0, y1: y1, z0: z0, z1: z1, kind: kind, deco: [] }; S.boxes.push(b); return b; }
+    function bx(s0, s1, y0, y1, z0, z1, kind) { var b = { x0: xs + s0, x1: xs + s1, y0: y0, y1: y1, z0: z0, z1: z1, kind: kind, deco: [], fr: [0, 0, 1] }; S.boxes.push(b); return b; }
     P.mods.forEach(function (m) {
       if (m.t === 'base_sospesa') {
         bx(m.s, m.s + m.w, 30, 66, 0, 35, 'base');
-        if (!(P.tv && Math.min(m.s + m.w, P.tv.s1) - Math.max(m.s, P.tv.s0) > 5)) bx(m.s, m.s + m.w, 160, 196, 0, 35, 'up');
+        if (!(P.tv && Math.min(m.s + m.w, P.tv.s1) - Math.max(m.s, P.tv.s0) > 5) && !finHit(P.fins, m.s, m.w, 5)) bx(m.s, m.s + m.w, 160, 196, 0, 35, 'up');
       } else if (m.t === 'colonna_giorno') bx(m.s, m.s + m.w, 0, 204, 0, 35, 'col');
     });
     if (P.tv) bx(P.tv.s0, P.tv.s1, 95, 165, 0, 5, 'tv');
+    P.fins.forEach(function (f) {
+      var f0 = xs + f.da, f1 = f0 + f.w, fy0 = f.terra ? 0 : 105, fy1 = f.door ? 210 : f.terra ? 225 : 215;
+      S.wins.push([[f0, fy0, 0], [f1, fy0, 0], [f1, fy1, 0], [f0, fy1, 0], [f0, fy0, 0]]);
+      if (!f.door) S.wins.push([[(f0 + f1) / 2, fy0, 0], [(f0 + f1) / 2, fy1, 0]]);
+      if (S.pw) S.pw.push({ a: [f0, 0, 0], b: [f1, 0, 0], t: f.door ? 'door' : f.terra ? 'terra' : 'win', n: [0, 0, 1] });
+    });
     if (row.tav) table3(S, xs, row.tav);
   }
   // zona pranzo: tavolo (piano e 4 gambe) e sedie rivolte verso il tavolo
@@ -1543,15 +1593,26 @@ section[id] { scroll-margin-top: 90px; }
     if (T.heads > 1) ch.push({ x: cx - a / 2 - 18, z: (z0 + z1) / 2, dx: 1, dz: 0 });
     T.a = a; T.b = b; T.c = cx; T.z0 = z0; T.z1 = z1; T.chairs = ch; T.lz0 = (z0 + z1) / 2 - 90; T.lz1 = T.lz0 + 180;
   }
+  // zona pranzo libera nella stanza: tavolo parallelo alla parete della cucina, sedie sui lati lunghi e in testa
+  function placeTable(T, cx, z0) {
+    var a = T.L, b = 90, z1 = z0 + b, ch = [], i;
+    for (i = 0; i < T.n; i++) { var q = (i + 0.5) / T.n; ch.push({ x: cx - a / 2 + a * q, z: z0 - 18, dx: 0, dz: 1 }); ch.push({ x: cx - a / 2 + a * q, z: z1 + 18, dx: 0, dz: -1 }); }
+    if (T.heads > 0) ch.push({ x: cx + a / 2 + 18, z: (z0 + z1) / 2, dx: -1, dz: 0 });
+    if (T.heads > 1) ch.push({ x: cx - a / 2 - 18, z: (z0 + z1) / 2, dx: 1, dz: 0 });
+    T.a = a; T.b = b; T.c = cx; T.z0 = z0; T.z1 = z1; T.chairs = ch;
+  }
   function table3(S, xs, T) {
     function bx(x0, x1, y0, y1, z0, z1, kind) { S.boxes.push({ x0: x0, x1: x1, y0: y0, y1: y1, z0: z0, z1: z1, kind: kind, deco: [] }); }
     var X0 = xs + T.c - T.a / 2, X1 = xs + T.c + T.a / 2;
     if (T.lib) {
-      var lx = xs + T.lb, lb = { x0: lx - 17, x1: lx + 18, y0: 0, y1: 200, z0: T.lz0 != null ? T.lz0 : 40, z1: T.lz1 != null ? T.lz1 : 220, kind: 'lib', deco: [] };
-      ['+x', '-x'].forEach(function (f) {
-        var x = f === '+x' ? lb.x1 : lb.x0;
-        [40, 80, 120, 160].forEach(function (y) { lb.deco.push({ f: f, p: [[x, y, lb.z0], [x, y, lb.z1]], c: '', z: false }); });
-        [lb.z0 + 60, lb.z0 + 120].forEach(function (z) { lb.deco.push({ f: f, p: [[x, 0, z], [x, 200, z]], c: 'thin', z: false }); });
+      var lb = T.libBox ? { x0: T.libBox.x0, x1: T.libBox.x1, z0: T.libBox.z0, z1: T.libBox.z1 } : { x0: xs + T.lb - 17, x1: xs + T.lb + 18, z0: T.lz0 != null ? T.lz0 : 40, z1: T.lz1 != null ? T.lz1 : 220 };
+      lb.y0 = 0; lb.y1 = 200; lb.kind = 'lib'; lb.deco = [];
+      var alongZ = (lb.z1 - lb.z0) >= (lb.x1 - lb.x0);
+      (alongZ ? ['+x', '-x'] : ['+z', '-z']).forEach(function (f) {
+        var c = f === '+x' ? lb.x1 : f === '-x' ? lb.x0 : f === '+z' ? lb.z1 : lb.z0, a0 = alongZ ? lb.z0 : lb.x0, a1 = alongZ ? lb.z1 : lb.x1;
+        function P(u, y) { return alongZ ? [c, y, u] : [u, y, c]; }
+        [40, 80, 120, 160].forEach(function (y) { lb.deco.push({ f: f, p: [P(a0, y), P(a1, y)], c: '', z: false }); });
+        [a0 + (a1 - a0) / 3, a0 + 2 * (a1 - a0) / 3].forEach(function (u) { lb.deco.push({ f: f, p: [P(u, 0), P(u, 200)], c: 'thin', z: false }); });
       });
       S.boxes.push(lb);
     }
@@ -1565,7 +1626,6 @@ section[id] { scroll-margin-top: 90px; }
       else { var xb = c.dx > 0 ? x - 21 : x + 17; bx(xb, xb + 4, 47, 90, c.z - 21, c.z + 21, 'chair'); }
     });
   }
-
   // le misure del cliente comandano: accorcia o completa la parete senza toccare lavello, cottura e lavastoviglie
   function fitRow(row, target, living) {
     if (!row || !(target > 0) || row.L === target) return;
@@ -1597,46 +1657,86 @@ section[id] { scroll-margin-top: 90px; }
     row.L = target;
     if (row.fin && row.fin.da + row.fin.w > target) row.fin = null;
   }
-  function fitPlan(np, len, sogg, desc) {
+  function fitPlan(np, len, sogg, desc, F) {
+    F = F || {};
     var walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
     if (len && walls[0]) fitRow(walls[0], len, false);
     var sg = np.rows.filter(function (r) { return r.kind === 'soggiorno'; })[0];
     if (sg && sogg) fitRow(sg, sogg, true);
-    if (walls[0] && /\bisol[ae]\b|kitchen island|\binsul[aă]\b|[îi]lot\b|kochinsel/i.test(desc || '') && !np.rows.some(function (r) { return r.kind === 'isola' || r.kind === 'penisola'; })) {
-      var IL = Math.max(120, Math.min(240, Math.round(walls[0].L * 0.055) * 10)), im = [], irem = IL;
-      while (irem >= 30) { var cw = (PC.cassettiera || []).filter(function (x) { return x[0] <= irem; }).pop(); if (!cw) break; im.push({ t: 'cassettiera', w: cw[0] }); irem -= cw[0]; }
-      if (irem > 0) im.push({ t: 'raccordo', w: irem });
-      var at = np.rows.indexOf(sg); if (at < 0) at = np.rows.length;
-      np.rows.splice(at, 0, { kind: 'isola', nome: TX.isl, L: IL, mods: im, fin: null });
+    if (!sg && sogg >= 150) {
+      // open space senza parete del soggiorno nella proposta: la prepariamo noi con le misure del cliente
+      sg = { kind: 'soggiorno', nome: TX.living, L: sogg, mods: livingWall(0, sogg, false), tv: true, fin: null };
+      np.rows.push(sg);
+      if (!np.divano) np.divano = { forma: 'lineare', L: sogg - 60 };
     }
-    var hasWin = /finestr|window|fereastr|fen[eê]tre|fenster/i.test(desc || '');
-    var onR = /destr|right|dreapt|droit|recht/i.test(desc || ''), onL = /sinistr|left|st[aâ]ng|gauche|link/i.test(desc || ''), side = onR && !onL ? 1 : onL && !onR ? -1 : 0;
-    var terra = /\ba\s+terra|fino\s+a\s+terra|tutta\s+altezza|tutt.?\s*altezza|porta[\s-]?finestr|floor[\s-]?to[\s-]?ceiling|full[\s-]?height|french\s+window|p[aâ]n[aă]\s+la\s+podea|porte[\s-]fen[eê]tre|bodentief|balkont[üu]r|terrassent[üu]r/i.test(desc || '');
-    if (!hasWin) walls.forEach(function (w) { w.fin = null; });
-    else if (walls[0] && !walls.some(function (w) { return w.fin; })) {
-      // il cliente ha scritto della finestra ma la proposta non la indica: la mettiamo dove dice lui
-      var A = walls[0], fw = terra ? 100 : 90;
-      if (A.L >= fw + 60) A.fin = { da: side > 0 ? A.L - fw - 20 : side < 0 ? 20 : Math.round((A.L - fw) / 2), w: fw };
+    var kf = F.kf || '';
+    // cucina ad angolo scelta nel modulo: la Parete B c'è sempre
+    if (kf === 'Ad angolo' && walls[0] && !walls[1]) {
+      var BL = F.lenB || 180, bm = [{ t: 'angolo', w: 97 }], brem = BL - 97;
+      while (brem > 15) { var bb0 = (PC.base || []).filter(function (x) { return x[0] <= brem; }).pop(); if (!bb0) break; bm.push({ t: 'base', w: bb0[0] }); brem -= bb0[0]; }
+      if (brem > 0) bm.push({ t: 'raccordo', w: brem });
+      np.rows.splice(np.rows.indexOf(walls[0]) + 1, 0, { kind: 'parete', nome: TX.wallB, L: BL, mods: bm, fin: null });
+      walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
     }
-    // la finestra va dal lato che ha scritto il cliente: se la proposta la mette dall'altra parte, giriamo la parete
-    if (side && hasWin) walls.forEach(function (w) {
-      if (!w.fin || w.L < Math.max.apply(null, walls.map(function (x) { return x.L; }))) return;
-      var mods = w.mods, end = mods.length && mods[mods.length - 1].t === 'angolo' ? mods[mods.length - 1].w : 0, span = w.L - end;
-      if ((side > 0) === (w.fin.da + w.fin.w / 2 > span / 2)) return;
-      w.mods = mods.slice(0, end ? -1 : mods.length).reverse().concat(end ? [mods[mods.length - 1]] : []);
-      w.fin.da = Math.max(0, span - w.fin.da - w.fin.w);
-    });
+    if (walls[1] && F.lenB) fitRow(walls[1], F.lenB, false);
+    // penisola o isola: se il cliente la chiede c'è sempre, con la sua misura se l'ha scritta
+    var want = kf === 'Con penisola' ? 'penisola' : kf === 'Con isola' ? 'isola' : (/\bisol[ae]\b|kitchen island|\binsul[aă]\b|[îi]lot\b|kochinsel/i.test(desc || '') ? 'isola' : '');
+    var pi = np.rows.filter(function (r) { return r.kind === 'isola' || r.kind === 'penisola'; })[0];
+    if (want && walls[0]) {
+      if (pi && pi.kind !== want && kf) { pi.kind = want; pi.nome = want === 'isola' ? TX.isl : TX.pen; }
+      if (!pi) {
+        var IL = F.lenP || Math.max(120, Math.min(240, Math.round(walls[0].L * 0.055) * 10)), im = [], irem = IL;
+        while (irem >= 30) { var cw = (PC.cassettiera || []).filter(function (x) { return x[0] <= irem; }).pop(); if (!cw) break; im.push({ t: 'cassettiera', w: cw[0] }); irem -= cw[0]; }
+        if (irem > 0) im.push({ t: 'raccordo', w: irem });
+        var at = np.rows.indexOf(sg); if (at < 0) at = np.rows.length;
+        pi = { kind: want, nome: want === 'isola' ? TX.isl : TX.pen, L: IL, mods: im, fin: null };
+        np.rows.splice(at, 0, pi);
+      }
+    }
+    if (pi && F.lenP) fitRow(pi, F.lenP, false);
     var lost = [];
-    walls.forEach(function (w) {
-      if (w.fin && terra) w.fin.terra = true;
-      if (!(w.fin && w.fin.terra)) return;
-      if (w.fin.w < 80) { var gr = 80 - w.fin.w; w.fin.w = 80; w.fin.da = Math.max(0, Math.min(w.fin.da - Math.round(gr / 2), w.L - 80)); }
-      // se la proposta ha lasciato la parete libera vicino alla portafinestra, la portafinestra va proprio lì
-      var s = 0, best = null;
-      w.mods.forEach(function (m) { var ov = Math.min(s + m.w, w.fin.da + w.fin.w) - Math.max(s, w.fin.da); if (m.t === 'spazio' && m.w >= w.fin.w && ov > 0 && (!best || ov > best.ov)) best = { s: s, w: m.w, ov: ov }; s += m.w; });
-      if (best) w.fin.da = best.s + Math.round((best.w - w.fin.w) / 2);
-      lost = lost.concat(freeWin(w));
-    });
+    if (F.aps && F.aps.length) {
+      // finestre e porte scritte nel modulo: sono le misure vere, comandano loro
+      walls.forEach(function (w) { w.fins = []; });
+      if (sg) sg.fins = [];
+      F.aps.forEach(function (a) {
+        var row = a.p === 'B' ? walls[1] : a.p === 'S' ? sg : walls[0];
+        if (!row) return;
+        var fw = Math.min(a.w, row.L), da = Math.max(0, Math.min(a.da, row.L - fw));
+        row.fins.push({ da: da, w: fw, terra: a.t !== 'finestra', door: a.t === 'porta' });
+      });
+      walls.forEach(function (w) { w.fin = w.fins[0] || null; if (w.fins.length) lost = lost.concat(freeWin(w)); });
+    } else {
+      var hasWin = /finestr|window|fereastr|fen[eê]tre|fenster/i.test(desc || '');
+      var onR = /destr|right|dreapt|droit|recht/i.test(desc || ''), onL = /sinistr|left|st[aâ]ng|gauche|link/i.test(desc || ''), side = onR && !onL ? 1 : onL && !onR ? -1 : 0;
+      var terra = /\ba\s+terra|fino\s+a\s+terra|tutta\s+altezza|tutt.?\s*altezza|porta[\s-]?finestr|floor[\s-]?to[\s-]?ceiling|full[\s-]?height|french\s+window|p[aâ]n[aă]\s+la\s+podea|porte[\s-]fen[eê]tre|bodentief|balkont[üu]r|terrassent[üu]r/i.test(desc || '');
+      if (!hasWin) walls.forEach(function (w) { w.fin = null; });
+      else if (walls[0] && !walls.some(function (w) { return w.fin; })) {
+        // il cliente ha scritto della finestra ma la proposta non la indica: la mettiamo dove dice lui
+        var A = walls[0], fw0 = terra ? 100 : 90;
+        if (A.L >= fw0 + 60) A.fin = { da: side > 0 ? A.L - fw0 - 20 : side < 0 ? 20 : Math.round((A.L - fw0) / 2), w: fw0 };
+      }
+      // la finestra va dal lato che ha scritto il cliente: se la proposta la mette dall'altra parte, giriamo la parete
+      if (side && hasWin) walls.forEach(function (w) {
+        if (!w.fin || w.L < Math.max.apply(null, walls.map(function (x) { return x.L; }))) return;
+        var mods = w.mods, end = mods.length && mods[mods.length - 1].t === 'angolo' ? mods[mods.length - 1].w : 0, span = w.L - end;
+        if ((side > 0) === (w.fin.da + w.fin.w / 2 > span / 2)) return;
+        w.mods = mods.slice(0, end ? -1 : mods.length).reverse().concat(end ? [mods[mods.length - 1]] : []);
+        w.fin.da = Math.max(0, span - w.fin.da - w.fin.w);
+      });
+      walls.forEach(function (w) {
+        if (w.fin && terra) w.fin.terra = true;
+        if (!(w.fin && w.fin.terra)) return;
+        if (w.fin.w < 80) { var gr = 80 - w.fin.w; w.fin.w = 80; w.fin.da = Math.max(0, Math.min(w.fin.da - Math.round(gr / 2), w.L - 80)); }
+        // se la proposta ha lasciato la parete libera vicino alla portafinestra, la portafinestra va proprio lì
+        var s = 0, best = null;
+        w.mods.forEach(function (m) { var ov = Math.min(s + m.w, w.fin.da + w.fin.w) - Math.max(s, w.fin.da); if (m.t === 'spazio' && m.w >= w.fin.w && ov > 0 && (!best || ov > best.ov)) best = { s: s, w: m.w, ov: ov }; s += m.w; });
+        if (best) w.fin.da = best.s + Math.round((best.w - w.fin.w) / 2);
+        w.fins = [w.fin];
+        lost = lost.concat(freeWin(w));
+      });
+      walls.forEach(function (w) { if (!w.fins) w.fins = w.fin ? [w.fin] : []; });
+    }
     // riempitivi troppo larghi: diventano una base del listino più un riempitivo piccolo
     np.rows.forEach(function (r) {
       if (r.kind === 'soggiorno') return;
@@ -1649,54 +1749,74 @@ section[id] { scroll-margin-top: 90px; }
       });
       r.mods = out;
     });
+    placeLost(np.rows.filter(function (r) { return r.kind !== 'soggiorno'; }), lost);
+    lost = [];
     // la penisola si attacca alla Parete A (a sinistra, o a destra se a sinistra ci sono le colonne e non c'è la Parete B):
     // lì serve una base angolo, perché davanti al primo tratto di parete c'è la penisola
     var penR = np.rows.filter(function (r) { return r.kind === 'penisola'; })[0];
     if (penR && walls[0]) {
       var A0 = walls[0], am = A0.mods, lead = 0;
       while (lead < am.length && /^colonna_/.test(am[lead].t)) lead++;
-      var fromEnd = lead > 0 && !walls[1] && !/^colonna_/.test(am[am.length - 1].t);
+      var fromEnd = lead > 0 && !walls[1] && !/^colonna_/.test(am[am.length - 1].t) && !finsOf(A0).some(function (f) { return f.terra && f.da + f.w > A0.L - 100; });
       var arr = fromEnd ? am.slice().reverse() : am.slice(), i = fromEnd ? 0 : lead;
       if (arr[i] && arr[i].t !== 'angolo') {
         var sum = 0, j = i;
         while (j < arr.length && sum < 97 && !/^colonna_|^spazio$|^angolo$/.test(arr[j].t)) { sum += arr[j].w; j++; }
         if (sum >= 97) {
           arr.splice(i, j - i).forEach(function (m) { if (/^(lavello|lavastoviglie|piano_cottura|forno_sotto|frigo_sottotop)$/.test(m.t)) lost.push({ t: m.t, w: m.w }); });
-          var fill = [{ t: 'angolo', w: 97 }], rem = sum - 97;
-          while (rem > 15) { var b2 = (PC.base || []).filter(function (x) { return x[0] <= rem; }).pop(); if (!b2) break; fill.push({ t: 'base', w: b2[0] }); rem -= b2[0]; }
-          if (rem > 0) fill.push({ t: 'raccordo', w: rem });
+          var fill = [{ t: 'angolo', w: 97 }], rem2 = sum - 97;
+          while (rem2 > 15) { var b2 = (PC.base || []).filter(function (x) { return x[0] <= rem2; }).pop(); if (!b2) break; fill.push({ t: 'base', w: b2[0] }); rem2 -= b2[0]; }
+          if (rem2 > 0) fill.push({ t: 'raccordo', w: rem2 });
           Array.prototype.splice.apply(arr, [i, 0].concat(fromEnd ? fill.reverse() : fill));
           A0.mods = fromEnd ? arr.reverse() : arr;
         }
       }
     }
     placeLost(np.rows.filter(function (r) { return r.kind !== 'soggiorno'; }), lost);
-    if (sg && !np.tavolo && /tavol|\btables?\b|\bmas[aă](?![a-z])|tisch|pranzo|dining|repas|essbereich|essplatz/i.test(desc || '')) np.tavolo = { zona: 0, L: 160, posti: 6 };
+    var LIBRE = /librer|divisori|bifacc|dupleface|double[- ]face|bookcase|divider|bibliotec|bibliot|raumteiler|b[üu]cherregal|s[ée]parat/i;
+    var POSTI = /(\d{1,2})\s*(sedie|posti|persone|chairs|seats|scaune|locuri|persoane|chaises|places|personnes|st[üu]hle|pl[äa]tze|personen)/i;
+    if (F.posti === 0) np.tavolo = null;
+    else if (F.posti > 0 && sg) { np.tavolo = np.tavolo || { zona: 0, L: 160, posti: F.posti }; np.tavolo.posti = F.posti; }
+    else if (sg && !np.tavolo && /tavol|\btables?\b|\bmas[aă](?![a-z])|tisch|pranzo|dining|repas|essbereich|essplatz/i.test(desc || '')) np.tavolo = { zona: 0, L: 160, posti: 6 };
+    if (sg && F.dvf) { if (np.divano) np.divano.forma = F.dvf; else np.divano = { forma: F.dvf, L: sg.L - 60 }; }
+    if (sg && F.lib && !np.tavolo) np.tavolo = { zona: 0, L: 160, posti: 6 };
     var seqT = sg && np.tavolo && /davanti\s+(?:all?['’]\s*|alla\s+|al\s+|a\s+)?(?:isola|penisola|cucina)|in front of the (?:island|kitchen)|(?:poi|successivamente|dopo)[^.]{0,80}(?:librer|divisori)/i.test(desc || '');
-    if (seqT) {
+    if (sg && F.rl && F.rw) {
+      // open space con le misure della stanza: le posizioni le calcola il disegno (roomLayout)
+      np.room = { L: F.rl, W: F.rw, disp: F.disp || 'fila' };
+      sg.mods = livingWall(0, sg.L, false);
+      if (np.tavolo) {
+        var TR = np.tavolo, pr = POSTI.exec(desc || '');
+        if (pr && !(F.posti > 0)) TR.posti = Number(pr[1]);
+        var pp = Math.max(2, Math.min(TR.posti || 6, 10));
+        TR.heads = pp >= 6 ? 2 : 0; TR.n = Math.max(1, Math.min(4, Math.floor((pp - TR.heads) / 2)));
+        TR.L = Math.max(120, Math.min(240, TR.n * 60)); TR.posti = 2 * TR.n + TR.heads;
+        TR.lib = !!F.lib || LIBRE.test(desc || ''); TR.room = true; TR.zw = TR.L + (TR.heads ? 120 : 0);
+      }
+    } else if (seqT) {
       var T2 = np.tavolo, cmv = function (v, u) { v = parseFloat(String(v).replace(',', '.')); return /^c/i.test(u || '') ? v : (/^m/i.test(u || '') || v < 20 ? v * 100 : v); };
       var zm = /(?:pranzo|tavol|dining|mas[aă]|tisch|repas)[^.]{0,50}?(\d+(?:[.,]\d+)?)\s*(m|mt|metri|cm)?\s*(?:x|×|per|by)\s*(\d+(?:[.,]\d+)?)\s*(m|mt|metri|cm)?/i.exec(desc || '');
       T2.zw = zm ? Math.round(cmv(zm[1], zm[2] || zm[4])) : 0;
       if (T2.zw >= 230) T2.L = T2.zw - 110;
       T2.L = Math.max(120, Math.min(T2.L || 160, 240));
       if (!(T2.zw >= 230)) T2.zw = T2.L + 110;
-      var pm2 = /(\d{1,2})\s*(sedie|posti|persone|chairs|seats|scaune|locuri|persoane|chaises|places|personnes|st[üu]hle|pl[äa]tze|personen)/i.exec(desc || '');
-      if (pm2) T2.posti = Number(pm2[1]);
+      var pm2 = POSTI.exec(desc || '');
+      if (pm2 && !(F.posti > 0)) T2.posti = Number(pm2[1]);
       T2.posti = Math.max(2, Math.min(T2.posti || 6, 10));
       T2.n = Math.max(1, Math.min(Math.floor(T2.L / 60), Math.floor(T2.posti / 2)));
       T2.heads = T2.zw >= T2.L + 110 ? Math.max(0, Math.min(2, T2.posti - 2 * T2.n)) : 0;
       T2.posti = 2 * T2.n + T2.heads;
-      T2.lib = /librer|divisori|bifacc|dupleface|double[- ]face|bookcase|divider|bibliotec|bibliot|raumteiler|b[üu]cherregal|s[ée]parat/i.test(desc || '');
+      T2.lib = !!F.lib || LIBRE.test(desc || '');
       T2.seq = true;
       sg.mods = livingWall(0, sg.L, false);
     } else if (sg && np.tavolo && sg.L >= 390) {
       var T = np.tavolo;
       T.zona = Math.max(190, Math.min(T.zona || Math.round(sg.L * 0.045) * 10, sg.L - 200));
       T.L = Math.max(120, Math.min(T.L, 240));
-      var pm = /(\d{1,2})\s*(sedie|posti|persone|chairs|seats|scaune|locuri|persoane|chaises|places|personnes|st[üu]hle|pl[äa]tze|personen)/i.exec(desc || '');
-      if (pm) T.posti = Number(pm[1]);
+      var pm = POSTI.exec(desc || '');
+      if (pm && !(F.posti > 0)) T.posti = Number(pm[1]);
       T.posti = Math.max(2, Math.min(T.posti, 10));
-      T.lib = /librer|divisori|bifacc|dupleface|double[- ]face|bookcase|divider|bibliotec|bibliot|raumteiler|b[üu]cherregal|s[ée]parat/i.test(desc || '');
+      T.lib = !!F.lib || LIBRE.test(desc || '');
       T.perp = T.zona < T.L + 110;
       if (T.perp) T.L = Math.max(T.L, Math.min(240, Math.ceil(T.posti / 2) * 60 - (T.posti % 2 ? 0 : 60)));
       // con la Parete B il soggiorno sta a sinistra della cucina: la zona pranzo va dalla parte della cucina
@@ -1707,21 +1827,59 @@ section[id] { scroll-margin-top: 90px; }
       T.lb = right ? T.s0 : T.s1;
       sg.tav = T; tableLay(sg);
     } else np.tavolo = null;
+    if (sg && sg.fins && sg.fins.length) freeLiving(sg);
     var dzw = sg ? (sg.dz ? sg.dz.s1 - sg.dz.s0 : sg.L) : 0;
     if (np.divano && sg) np.divano.L = Math.max(160, Math.min(np.divano.L, dzw - 20, 360));
   }
   // davanti alla portafinestra non va nessun modulo: lì la parete resta libera
+  function finsOf(r) { return r ? (r.fins || (r.fin ? [r.fin] : [])) : []; }
+  function finHit(fins, s, w, tol) {
+    var list = Array.isArray(fins) ? fins : (fins ? [fins] : []);
+    return list.some(function (f) { return Math.min(s + w, f.da + f.w) - Math.max(s, f.da) > (tol || 0); });
+  }
+  function finsTxt(r) {
+    var f = finsOf(r);
+    return f.length ? ' [' + f.map(function (x) { return (x.door ? 'porta' : x.terra ? 'portafinestra' : 'finestra') + ' da ' + x.da + ' cm, larga ' + x.w + ' cm'; }).join('; ') + ']' : '';
+  }
+  // pezzo di parete accanto a una porta: basi del listino se ci stanno, altrimenti parete libera
+  function fillPart(out, w) {
+    if (w <= 0) return;
+    if (w < 30) { out.push({ t: w <= 15 ? 'raccordo' : 'spazio', w: w }); return; }
+    while (w >= 30) { var bb = (PC.base || []).filter(function (x) { return x[0] <= w; }).pop(); if (!bb) break; out.push({ t: 'base', w: bb[0] }); w -= bb[0]; }
+    if (w > 0) out.push({ t: 'raccordo', w: w });
+  }
+  // davanti a porte e portafinestre la parete resta libera; sotto una finestra niente colonne
   function freeWin(row) {
-    var f0 = row.fin.da, f1 = row.fin.da + row.fin.w, s = 0, out = [], lost = [];
+    var fins = finsOf(row), s = 0, out = [], lost = [];
+    var full = fins.filter(function (f) { return f.terra; }), win = fins.filter(function (f) { return !f.terra; });
     row.mods.forEach(function (m) {
-      var a = s, b = s + m.w; s = b;
-      if (Math.min(b, f1) - Math.max(a, f0) > 2) { if (/^(lavello|lavastoviglie|piano_cottura|forno_sotto|frigo_sottotop|colonna_frigo|colonna_forno)$/.test(m.t)) lost.push({ t: m.t, w: m.w }); var last = out[out.length - 1]; if (last && last.t === 'spazio') last.w += m.w; else out.push({ t: 'spazio', w: m.w }); }
-      else out.push(m);
+      var a = s; s += m.w;
+      if (finHit(full, a, m.w, 2)) {
+        if (/^(lavello|lavastoviglie|piano_cottura|forno_sotto|frigo_sottotop|colonna_frigo|colonna_forno)$/.test(m.t)) lost.push({ t: m.t, w: m.w });
+        var c0 = a + m.w, c1 = a;
+        full.forEach(function (f) { if (Math.min(a + m.w, f.da + f.w) - Math.max(a, f.da) > 2) { c0 = Math.min(c0, Math.max(a, f.da)); c1 = Math.max(c1, Math.min(a + m.w, f.da + f.w)); } });
+        fillPart(out, c0 - a); out.push({ t: 'spazio', w: c1 - c0 }); fillPart(out, a + m.w - c1);
+      } else if (/^colonna_/.test(m.t) && finHit(win, a, m.w, 2)) {
+        if (/^colonna_(frigo|forno)$/.test(m.t)) lost.push({ t: m.t, w: m.w });
+        var rem = m.w;
+        while (rem > 15) { var bb = (PC.base || []).filter(function (x) { return x[0] <= rem; }).pop(); if (!bb) break; out.push({ t: 'base', w: bb[0] }); rem -= bb[0]; }
+        if (rem > 0) out.push({ t: 'raccordo', w: rem });
+      } else out.push(m);
     });
     // un riempitivo rimasto attaccato alla parete libera diventa parete libera
     for (var i = 0; i < out.length; i++) if (out[i].t === 'raccordo' && ((out[i - 1] && out[i - 1].t === 'spazio') || (out[i + 1] && out[i + 1].t === 'spazio'))) out[i].t = 'spazio';
     row.mods = mergeFree(out);
     return lost;
+  }
+  // parete del soggiorno: niente davanti a porte e portafinestre, niente colonne sotto le finestre
+  function freeLiving(row) {
+    var fins = finsOf(row), s = 0, out = [];
+    row.mods.forEach(function (m) {
+      var a = s; s += m.w;
+      var full = finHit(fins.filter(function (f) { return f.terra; }), a, m.w, 2), win = finHit(fins.filter(function (f) { return !f.terra; }), a, m.w, 2);
+      out.push(full || (win && m.t === 'colonna_giorno') ? { t: 'spazio', w: m.w } : m);
+    });
+    row.mods = mergeFree(out);
   }
   function mergeFree(mods) { return mods.reduce(function (acc, m) { var l = acc[acc.length - 1]; if (l && l.t === m.t && (m.t === 'spazio' || m.t === 'raccordo')) l.w += m.w; else acc.push({ t: m.t, w: m.w }); return acc; }, []); }
   // rimette lavello, cottura e lavastoviglie al posto di basi semplici (anche sulla penisola), senza cambiare le misure
@@ -1732,7 +1890,7 @@ section[id] { scroll-margin-top: 90px; }
       rows.forEach(function (r) {
         if (col && r.kind !== 'parete') return;
         var st = [], s0 = 0; r.mods.forEach(function (x) { st.push(s0); s0 += x.w; });
-        function free(k) { var x = r.mods[k]; if (!OK.test(x.t)) return false; return !(col && r.fin && Math.min(st[k] + x.w, r.fin.da + r.fin.w) - Math.max(st[k], r.fin.da) > 2); }
+        function free(k) { var x = r.mods[k]; if (!OK.test(x.t)) return false; return !(col && finHit(finsOf(r), st[k], x.w, 2)); }
         for (var i = 0; i < r.mods.length; i++) {
           var sum = 0;
           for (var j = i; j < r.mods.length && free(j); j++) {
@@ -1741,8 +1899,13 @@ section[id] { scroll-margin-top: 90px; }
           }
         }
       });
-      if (!best) return;
-      var rem = best.ex, fill = [m];
+      if (!best) {
+        // non c'è posto con questa larghezza: si prova la misura più piccola del listino
+        var smaller = (PC[m.t] || []).map(function (x) { return x[0]; }).filter(function (w) { return w < m.w; }).sort(function (a, b) { return b - a; });
+        if (smaller.length && !m.tried) placeLost(rows, [{ t: m.t, w: smaller[0], tried: smaller.length === 1 }]);
+        return;
+      }
+      var rem = best.ex, fill = [{ t: m.t, w: m.w }];
       while (rem > 0) { var bb = rem > 15 ? (PC.base || []).filter(function (x) { return x[0] <= rem; }).pop() : null; if (bb) { fill.push({ t: 'base', w: bb[0] }); rem -= bb[0]; } else { fill.push({ t: 'raccordo', w: rem }); rem = 0; } }
       Array.prototype.splice.apply(best.r.mods, [best.i, best.n].concat(fill));
       best.r.mods = mergeFree(best.r.mods);
@@ -1789,14 +1952,15 @@ section[id] { scroll-margin-top: 90px; }
     var W = row.L * k, x0 = (1000 - W) / 2, x = x0;
     var wall = row.kind === 'parete';
     var wt = y + 16, wb = wt + 84, top = wall ? wt + 156 : y + 24, bot = top + 90;
-    var runStart = null, fin = wall ? row.fin : null;
-    function underWin(s, w) { return fin && Math.min(s + w, fin.da + fin.w) - Math.max(s, fin.da) > 5; }
-    if (fin) {
-      var fx = x0 + fin.da * k, fwp = fin.w * k, fy0 = wt + 4, fy1 = fin.terra ? bot : top - 30;
+    var runStart = null, fins = wall ? finsOf(row) : [];
+    function underWin(s, w) { return finHit(fins, s, w, 5); }
+    fins.forEach(function (fin) {
+      var fx = x0 + fin.da * k, fwp = fin.w * k, fy0 = fin.door ? wt + 20 : wt + 4, fy1 = fin.terra ? bot : top - 30;
       rect(fx, fy0, fwp, fy1 - fy0, 'kl win');
-      line('M' + (fx + fwp / 2) + ' ' + fy0 + ' L' + (fx + fwp / 2) + ' ' + fy1, 'kl win thin');
+      if (fin.door) line('M' + (fx + fwp - 10) + ' ' + (fy0 + (fy1 - fy0) * 0.5) + ' L' + (fx + fwp - 10) + ' ' + (fy0 + (fy1 - fy0) * 0.5 + 16), 'kl win');
+      else line('M' + (fx + fwp / 2) + ' ' + fy0 + ' L' + (fx + fwp / 2) + ' ' + fy1, 'kl win thin');
       if (!fin.terra) line('M' + (fx - 6) + ' ' + (fy1 + 4) + ' L' + (fx + fwp + 6) + ' ' + (fy1 + 4), 'kl win');
-    }
+    });
     function closeRun(xe) { if (runStart !== null) { line('M' + (runStart - (runStart === x0 ? 6 : 0)) + ' ' + (top - 4) + ' L' + (xe + (row.kind === 'parete' ? 0 : 0)) + ' ' + (top - 4), 'kl'); runStart = null; } }
     row.mods.forEach(function (m) {
       var w = m.w * k, col = m.t.indexOf('colonna_') === 0;
@@ -1862,7 +2026,7 @@ section[id] { scroll-margin-top: 90px; }
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(TIPI[m.t][1]); }).join(' · ') + '</p>';
     }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + plan.tavolo.L + ' × 90 cm · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
-      var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + (r.fin ? ' [finestra da ' + r.fin.da + ' cm, larga ' + r.fin.w + ' cm]' : '') + ': ' + r.mods.map(pcLine).join(' + ');
+      var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + finsTxt(r) + ': ' + r.mods.map(pcLine).join(' + ');
     }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno'; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
       (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
       (plan.tavolo ? ' | Zona pranzo ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm: tavolo ' + plan.tavolo.L + ' x 90 cm' + (plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
@@ -1875,19 +2039,115 @@ section[id] { scroll-margin-top: 90px; }
     var note = aiDesc.value.trim();
     wallCta.setAttribute('data-prefill', TX.prefillPlan.replace('{t}', function () { return plan.titolo; }).replace('{s}', function () { return summary; }) + (note ? TX.notes.replace('{n}', function () { return note; }) : ''));
     show3d(plan);
+    if (plan.room) {
+      wallComp.insertAdjacentHTML('afterbegin', '<p><b>' + esc(TX.roomT) + '</b>: ' + plan.room.L + ' × ' + plan.room.W + ' cm</p>');
+      window.__pcProg += ' | Stanza ' + plan.room.L + ' x ' + plan.room.W + ' cm, ' + ({ fila: 'zone in fila', fronte: 'cucina e soggiorno di fronte', L: 'cucina e soggiorno a L' }[plan.room.disp] || '');
+    }
+    if (plan.warn) wallComp.insertAdjacentHTML('beforeend', '<p class="note">' + esc(TX.tight) + '</p>');
   }
 
-  function buildPrompt(len, f, desc, sogg) {
-    return PROMPT.replace('{LEN}', len ? len + ' cm' : 'non indicata').replace('{SOGG}', sogg ? sogg + ' cm' : 'non indicata').replace('{FORMA}', f).replace('{LINGUA}', TX.aiLang).replace('{DESC}', function () { return desc || 'nessuna descrizione'; });
+  function buildPrompt(len, f, desc, sogg, F) {
+    return PROMPT.replace('{EXTRA}', extraText(F)).replace('{LEN}', len ? len + ' cm' : 'non indicata').replace('{SOGG}', sogg ? sogg + ' cm' : 'non indicata').replace('{FORMA}', f).replace('{LINGUA}', TX.aiLang).replace('{DESC}', function () { return desc || 'nessuna descrizione'; });
   }
 
   formaBox.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () {
       forma = b.getAttribute('data-forma');
       formaBox.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      document.getElementById('ai-sogg-row').hidden = forma !== 'Open space';
+      syncMore();
     });
   });
+  var osKf = '', osDisp = 'fila', apList = document.getElementById('ai-ap-list');
+  function segPick(id, attr, cb) {
+    var box = document.getElementById(id);
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        box.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        cb(b.getAttribute(attr));
+      });
+    });
+  }
+  segPick('ai-kf', 'data-kf', function (v) { osKf = v; syncMore(); });
+  segPick('ai-disp', 'data-disp', function (v) { osDisp = v; });
+  function curKf() { return forma === 'Open space' ? osKf : forma; }
+  function syncMore() {
+    var os = forma === 'Open space', kf = curKf();
+    document.getElementById('ai-os').hidden = !os;
+    document.getElementById('ai-lenb-f').hidden = kf !== 'Ad angolo';
+    document.getElementById('ai-plen-f').hidden = !(kf === 'Con penisola' || kf === 'Con isola');
+    document.getElementById('ai-kx').hidden = !/^(Ad angolo|Con penisola|Con isola)$/.test(kf);
+    document.getElementById('ai-ap').hidden = !(os || /^(Ad angolo|Con penisola|Con isola)$/.test(forma));
+    syncWalls();
+  }
+  function syncWalls() {
+    var kf = curKf(), opts = [['A', TX.apWalls.A]];
+    if (kf === 'Ad angolo') opts.push(['B', TX.apWalls.B]);
+    if (forma === 'Open space') opts.push(['S', TX.apWalls.S]);
+    apList.querySelectorAll('.ap-p').forEach(function (sel) {
+      var v = sel.value;
+      sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('');
+      if (opts.some(function (o) { return o[0] === v; })) sel.value = v;
+    });
+  }
+  var apN = 0;
+  function addAp() {
+    var d = document.createElement('div'), id = 'ap' + (++apN);
+    d.className = 'ap-row';
+    d.innerHTML = '<label class="f" for="' + id + 't"><span>' + esc(TX.apT) + '</span><select id="' + id + 't" class="ap-t">' +
+      ['finestra', 'portafinestra', 'porta'].map(function (k) { return '<option value="' + k + '">' + esc(TX.apTypes[k]) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f" for="' + id + 'p"><span>' + esc(TX.apW) + '</span><select id="' + id + 'p" class="ap-p"></select></label>' +
+      '<label class="f" for="' + id + 'd"><span>' + esc(TX.apFrom) + '</span><input id="' + id + 'd" class="ap-da" type="number" inputmode="numeric" min="0" max="1500" placeholder="' + esc(TX.eg) + ' 120"></label>' +
+      '<label class="f" for="' + id + 'w"><span>' + esc(TX.apWidth) + '</span><input id="' + id + 'w" class="ap-w" type="number" inputmode="numeric" min="40" max="400" placeholder="' + esc(TX.eg) + ' 90"></label>' +
+      '<button type="button" class="ap-x" aria-label="' + esc(TX.apRemove) + '">×</button>';
+    d.querySelector('.ap-x').addEventListener('click', function () { d.remove(); });
+    apList.appendChild(d);
+    syncWalls();
+    return d;
+  }
+  document.getElementById('ai-ap-add').addEventListener('click', function () { addAp().querySelector('select').focus(); });
+  function readAps() {
+    var out = [];
+    apList.querySelectorAll('.ap-row').forEach(function (r) {
+      var da = parseInt(r.querySelector('.ap-da').value, 10), w = parseInt(r.querySelector('.ap-w').value, 10);
+      if (w >= 40 && w <= 400 && da >= 0 && da <= 1500) out.push({ t: r.querySelector('.ap-t').value, p: r.querySelector('.ap-p').value || 'A', da: da, w: w });
+    });
+    return out;
+  }
+  function numv(id, a, b) { var v = parseInt((document.getElementById(id) || {}).value, 10); return v >= a && v <= b ? v : 0; }
+  function readForm() {
+    var os = forma === 'Open space', kf = curKf(), F = { kf: /^(Lineare|Ad angolo|Con penisola|Con isola)$/.test(kf) ? kf : '' };
+    F.lenB = F.kf === 'Ad angolo' ? numv('ai-lenb', 60, 600) : 0;
+    F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
+    F.aps = document.getElementById('ai-ap').hidden ? [] : readAps();
+    if (os) {
+      F.rl = numv('ai-rl', 200, 3000); F.rw = numv('ai-rw', 200, 2000);
+      if (!(F.rl && F.rw)) { F.rl = 0; F.rw = 0; }
+      F.disp = osDisp;
+      var pv = document.getElementById('ai-posti').value;
+      F.posti = pv === '' ? null : Number(pv);
+      F.dvf = document.getElementById('ai-dvf').value;
+      F.lib = document.getElementById('ai-lib').checked;
+    }
+    return F;
+  }
+
+  function extraText(x) {
+    if (!x || typeof x !== 'object') return 'nessuno';
+    var n = function (v, a, b) { v = Math.round(Number(v)); return v >= a && v <= b ? v : 0; }, p = [];
+    var KF = { 'Lineare': 'lineare', 'Ad angolo': 'ad angolo', 'Con penisola': 'con penisola', 'Con isola': 'con isola' };
+    if (KF[x.kf]) p.push('cucina ' + KF[x.kf]);
+    if (n(x.lenB, 60, 600)) p.push('seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
+    if (n(x.lenP, 90, 300)) p.push((x.kf === 'Con isola' ? 'isola' : 'penisola') + ' lunga ' + n(x.lenP, 90, 300) + ' cm');
+    if (n(x.rl, 200, 3000) && n(x.rw, 200, 2000)) p.push('stanza ' + n(x.rl, 200, 3000) + ' x ' + n(x.rw, 200, 2000) + ' cm, ' + ({ fila: 'zone tutte in fila', fronte: "cucina e soggiorno uno di fronte all'altro", L: 'cucina e soggiorno a L' }[x.disp] || 'zone tutte in fila'));
+    if (x.posti === 0) p.push('senza zona pranzo'); else if (n(x.posti, 2, 12)) p.push('zona pranzo con tavolo da ' + n(x.posti, 2, 12) + ' posti');
+    if (/^(lineare|penisola-dx|penisola-sx)$/.test(String(x.dvf || ''))) p.push('divano ' + x.dvf);
+    if (x.lib) p.push('libreria divisoria bifacciale tra pranzo e soggiorno');
+    (Array.isArray(x.aps) ? x.aps.slice(0, 8) : []).forEach(function (a) {
+      var w = n(a && a.w, 40, 400); if (!w) return;
+      p.push(({ finestra: 'finestra', portafinestra: 'portafinestra a terra', porta: 'porta' }[a.t] || 'finestra') + ' sulla ' + ({ A: 'Parete A', B: 'Parete B', S: 'parete del soggiorno' }[a.p] || 'Parete A') + ', a ' + n(a.da, 0, 1500) + " cm dall'angolo sinistro, larga " + w + ' cm');
+    });
+    return p.length ? p.join('; ') : 'nessuno';
+  }
 
   var ctl = null;
   function setBusy(on, msg) {
@@ -1918,9 +2178,9 @@ section[id] { scroll-margin-top: 90px; }
     e.preventDefault();
     var len = parseInt(aiLen.value, 10);
     if (!(len >= 60 && len <= 1500)) len = 0;
-    var desc = aiDesc.value.trim().slice(0, 1500), dl = descLens(desc);
+    var desc = aiDesc.value.trim().slice(0, 1500), dl = descLens(desc), F = readForm();
     if (!len && dl.k) { len = dl.k; aiLen.value = len; }
-    if (dl.s && forma === 'Consigliami tu') { var osb = formaBox.querySelector('button[data-forma="Open space"]'); if (osb) osb.click(); }
+    if (dl.s && forma === 'Consigliami tu') { var osb = formaBox.querySelector('button[data-forma="Open space"]'); if (osb) osb.click(); F = readForm(); }
     if (!len && desc.length < 8) { fail(TX.needInput); return; }
     var sogg = parseInt(document.getElementById('ai-sogg').value, 10);
     if (!(sogg >= 150 && sogg <= 1200) && dl.s) { sogg = dl.s; document.getElementById('ai-sogg').value = sogg; }
@@ -1932,15 +2192,15 @@ section[id] { scroll-margin-top: 90px; }
     try {
       var sample = await samplePromise, plan;
       if (sample) {
-        plan = await sample.json(buildPrompt(len, forma, desc, sogg), { signal: ctl.signal, cache: false });
+        plan = await sample.json(buildPrompt(len, forma, desc, sogg, F), { signal: ctl.signal, cache: false });
       } else {
         if (!useAiQuota()) throw { code: 'daily_limit' };
-        var r = await fetch('/api/progetta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lunghezza: len, forma: forma, soggiorno: sogg, descrizione: desc, lingua: TX.lang }), signal: ctl.signal });
+        var r = await fetch('/api/progetta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lunghezza: len, forma: forma, soggiorno: sogg, descrizione: desc, lingua: TX.lang, extra: F }), signal: ctl.signal });
         if (!r.ok) throw { code: r.status === 429 ? 'rate_limited' : 'unavailable' };
         plan = await r.json();
       }
       var np = normalize(plan);
-      fitPlan(np, len, sogg, desc);
+      fitPlan(np, len, sogg, desc, F);
       await withSofa(np);
       render(np, TX.tagYours);
       setBusy(false, '');
@@ -1954,6 +2214,7 @@ section[id] { scroll-margin-top: 90px; }
 
   /* ---- Vista 3D ---- */
   var k3 = document.getElementById('k3d'), k3Wrap = document.getElementById('k3-wrap'), k2Wrap = document.getElementById('k2-wrap');
+  var planWrap = document.getElementById('plan-wrap'), planSvg = document.getElementById('plan-svg');
   var k3Ctrl = document.getElementById('k3-ctrl'), k3WireBtn = document.getElementById('k3-wire'), k3View = document.getElementById('ai-view');
   var YAW0 = 0.5, PITCH0 = 0.42, YMIN = -1.15, YMAX = 1.15, PMIN = 0.08, PMAX = 1.15;
   var HP = 12, HB = 86, HT = 90, HW = 144, HH = 216, WALLH = 250;
@@ -1977,12 +2238,13 @@ section[id] { scroll-margin-top: 90px; }
   function mkRun(O, u, n) {
     return {
       P: function (s, y, d) { return [O[0] + u[0] * s + n[0] * d, y, O[2] + u[2] * s + n[2] * d]; },
-      F: n[0] > 0 ? '+x' : n[0] < 0 ? '-x' : n[2] > 0 ? '+z' : '-z'
+      F: n[0] > 0 ? '+x' : n[0] < 0 ? '-x' : n[2] > 0 ? '+z' : '-z',
+      n: n
     };
   }
   function box3(S, R, s0, s1, d0, d1, y0, y1, kind) {
     var a = R.P(s0, y0, d0), b = R.P(s1, y1, d1);
-    var bx = { x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), y0: y0, y1: y1, z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), kind: kind, deco: [] };
+    var bx = { x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), y0: y0, y1: y1, z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), kind: kind, deco: [], fr: R.n };
     S.boxes.push(bx); return bx;
   }
   function dec(bx, f, pts, cls, closed) { bx.deco.push({ f: f, p: pts, c: cls || '', z: !!closed }); }
@@ -2044,7 +2306,7 @@ section[id] { scroll-margin-top: 90px; }
         box3(S, R, mid - 14, mid + 14, 0, 26, HW + 6, HH, 'hood');
         return;
       }
-      if (m.w < 30 || m.t === 'raccordo' || (fin && Math.min(m.s + m.w, fin.da + fin.w) - Math.max(m.s, fin.da) > 5)) { flush(); return; }
+      if (m.w < 30 || m.t === 'raccordo' || finHit(fin, m.s, m.w, 5)) { flush(); return; }
       if (!grp) grp = { s0: m.s, mods: [] };
       grp.mods.push(m); grp.s1 = m.s + m.w;
     });
@@ -2100,21 +2362,169 @@ section[id] { scroll-margin-top: 90px; }
         var t = box3(S, R, g.s0, g.s1, wall ? 0 : -30, 60, HB, HT, 'top');
         dec(b, R.F, [R.P(g.s0, HP, 60), R.P(g.s1, HP, 60)], 'thin');
         g.mods.forEach(function (m, i) { if (i) dec(b, R.F, [R.P(m.s, HP, 60), R.P(m.s, HB, 60)]); baseDet(b, t, R, m); });
-        if (wall) { var n0 = S.boxes.length; upper3(S, R, g, row.fin); if (S.boxes.length > n0) tall = true; }
+        if (wall) { var n0 = S.boxes.length; upper3(S, R, g, finsOf(row)); if (S.boxes.length > n0) tall = true; }
       }
     });
-    if (wall && row.fin) {
-      var f0 = row.fin.da, f1 = row.fin.da + row.fin.w, fm = (f0 + f1) / 2, WY0 = row.fin.terra ? 0 : 105, WY1 = row.fin.terra ? 225 : 215;
+    if (wall) finsOf(row).forEach(function (f) {
+      var f0 = f.da, f1 = f.da + f.w, fm = (f0 + f1) / 2, WY0 = f.terra ? 0 : 105, WY1 = f.door ? 210 : f.terra ? 225 : 215;
       S.wins.push([R.P(f0, WY0, 0), R.P(f1, WY0, 0), R.P(f1, WY1, 0), R.P(f0, WY1, 0), R.P(f0, WY0, 0)]);
-      S.wins.push([R.P(fm, WY0, 0), R.P(fm, WY1, 0)]);
-      if (!row.fin.terra) S.wins.push([R.P(f0 - 4, WY0 - 2, 0), R.P(f0 - 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 0)]);
-    }
+      if (f.door) S.wins.push([R.P(f1 - 8, 96, 0), R.P(f1 - 8, 112, 0)]);
+      else S.wins.push([R.P(fm, WY0, 0), R.P(fm, WY1, 0)]);
+      if (!f.terra) S.wins.push([R.P(f0 - 4, WY0 - 2, 0), R.P(f0 - 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 0)]);
+      if (S.pw) S.pw.push({ a: R.P(f0, 0, 0), b: R.P(f1, 0, 0), t: f.door ? 'door' : f.terra ? 'terra' : 'win', n: R.n });
+    });
+    if (S.dims) { var off = wall ? -35 : -55, d0 = R.P(0, 0, off), d1 = R.P(row.L, 0, off); S.dims.push({ a: [d0[0], d0[2]], b: [d1[0], d1[2]], t: String(row.L) }); }
     if (QUOTE) runDims(S, R, row, kind, tall ? HH : HT);
     return tall;
   }
 
+
+  // open space con le misure della stanza: cucina in un angolo, soggiorno sulla parete scelta, pranzo dove c'è spazio
+  function roomLayout(S, plan, sog, K) {
+    var R = plan.room, T = plan.tavolo, right = !!K.B, warn = false;
+    var kx1 = K.B ? K.cornerX : K.LA, kz1 = K.isl ? K.zF + 200 : K.pen ? K.zF + K.pen.L : K.zF;
+    if (K.B) kz1 = Math.max(kz1, K.bStart + K.B.L);
+    var RL = R.L, RW = R.W;
+    if (RL < kx1 + 60) { RL = kx1 + 60; warn = true; }
+    if (RW < kz1 + 100) { RW = kz1 + 100; warn = true; }
+    var X0 = right ? kx1 - RL : 0, X1 = X0 + RL, L = sog.L, disp = R.disp, map;
+    var tmp = { boxes: [], wins: [], pw: [] };
+    living3(tmp, 0, sog);
+    var sw = plan.sofa && window.CHSofa ? window.CHSofa.boxes(plan.sofa, { flip: true }) : null, D = sw ? sw.D : 0;
+    if (L > (disp === 'L' ? RW : RL) - 40) warn = true;
+    var depth = disp === 'L' ? RL - kx1 : disp === 'fronte' ? RW - kz1 : RW;
+    var dist = Math.max(180, Math.min(285, depth - D - 60));
+    if (depth - D - 60 < 180) warn = true;
+    if (sw) window.CHSofa.boxes(plan.sofa, { flip: true, x: L / 2 - sw.W / 2, z: dist + D }).boxes.forEach(function (b) { b.fr = [0, 0, -1]; tmp.boxes.push(b); });
+    if (disp === 'L') {
+      var zL0 = Math.max(20, (RW - L) / 2);
+      map = right ? function (p) { return [X0 + p[2], p[1], zL0 + (L - p[0])]; } : function (p) { return [X1 - p[2], p[1], zL0 + p[0]]; };
+    } else if (disp === 'fronte') {
+      var xF = Math.max(X0 + 20, Math.min((X0 + X1) / 2 - L / 2, X1 - 20 - L));
+      map = function (p) { return [xF + (L - p[0]), p[1], RW - p[2]]; };
+    } else {
+      var xB = right ? X0 + 40 : X1 - 40 - L;
+      if (!right && xB < kx1 + 60) { warn = true; xB = kx1 + 60; }
+      if (right && xB + L > -60) { warn = true; xB = -60 - L; }
+      map = function (p) { return [xB + p[0], p[1], p[2]]; };
+    }
+    function mapDir(d) { var o0 = map([0, 0, 0]), o1 = map(d); return [o1[0] - o0[0], 0, o1[2] - o0[2]]; }
+    var lb = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 };
+    tmp.boxes.forEach(function (b) {
+      var c0 = map([b.x0, b.y0, b.z0]), c1 = map([b.x1, b.y1, b.z1]);
+      var o = { x0: Math.min(c0[0], c1[0]), x1: Math.max(c0[0], c1[0]), y0: b.y0, y1: b.y1, z0: Math.min(c0[2], c1[2]), z1: Math.max(c0[2], c1[2]), kind: b.kind, deco: [] };
+      if (b.fr) o.fr = mapDir(b.fr);
+      S.boxes.push(o);
+      lb.x0 = Math.min(lb.x0, o.x0); lb.x1 = Math.max(lb.x1, o.x1); lb.z0 = Math.min(lb.z0, o.z0); lb.z1 = Math.max(lb.z1, o.z1);
+    });
+    tmp.wins.forEach(function (w) { S.wins.push(w.map(map)); });
+    tmp.pw.forEach(function (w) { S.pw.push({ a: map(w.a), b: map(w.b), t: w.t, n: mapDir(w.n) }); });
+    var pTV = map([L / 2, 0, 5]), pSofa = map([L / 2, 0, dist]);
+    if (sw) S.dims.push({ a: [pTV[0], pTV[2]], b: [pSofa[0], pSofa[2]], t: String(Math.round(dist - 5)) });
+    if (K.isl) S.dims.push({ a: [K.LA / 2 + K.isl.L / 2 + 30, 60], b: [K.LA / 2 + K.isl.L / 2 + 30, K.zF + 110], t: String(K.zF + 50) });
+    // zona pranzo: davanti all'isola o alla cucina, oppure tra cucina e soggiorno, oppure al centro
+    if (T) {
+      var ext = 39, hx = T.L / 2 + (T.heads ? ext : 0);
+      var kitchen = { x0: Math.min(0, K.B ? kx1 - 60 : 0) - 5, x1: kx1 + 5, z0: 0, z1: kz1 + 70 };
+      var inside = function (r) { return r.x0 >= X0 + 10 && r.x1 <= X1 - 10 && r.z0 >= 10 && r.z1 <= RW - 10; };
+      var clash = function (r, o, m) { return !(r.x1 + m <= o.x0 || o.x1 + m <= r.x0 || r.z1 + m <= o.z0 || o.z1 + m <= r.z0); };
+      var foot = function (cx, z0) { return { x0: cx - hx, x1: cx + hx, z0: z0 - ext, z1: z0 + 90 + ext }; };
+      var kcx = (K.LA || kx1) / 2, first = [kcx, kz1 + 110], pick = null;
+      var ok = function (c) { var f = foot(c[0], c[1]); return inside(f) && !clash(f, lb, 50) && !clash(f, kitchen, 0); };
+      if (ok(first)) pick = first;
+      else {
+        var bd = 1e18;
+        for (var gx = X0 + 20; gx <= X1 - 20; gx += 20) for (var gz = 40; gz <= RW - 100; gz += 20) {
+          if (!ok([gx, gz])) continue;
+          var dd = (gx - kcx) * (gx - kcx) + (gz - kz1 - 150) * (gz - kz1 - 150);
+          if (dd < bd) { bd = dd; pick = [gx, gz]; }
+        }
+      }
+      if (!pick) { pick = first; warn = true; }
+      placeTable(T, pick[0], pick[1]);
+      if (pick[1] - ext >= kz1 && Math.abs(pick[0] - kcx) < kx1 / 2 + 60) S.dims.push({ a: [pick[0] - T.L / 2 - (T.heads ? ext : 0) - 25, kz1], b: [pick[0] - T.L / 2 - (T.heads ? ext : 0) - 25, pick[1]], t: String(Math.round(pick[1] - kz1)) });
+      if (T.lib) {
+        var tf = foot(pick[0], pick[1]), tcx = pick[0], tcz = pick[1] + 45, lcx = (lb.x0 + lb.x1) / 2, lcz = (lb.z0 + lb.z1) / 2;
+        if (Math.abs(lcx - tcx) >= Math.abs(lcz - tcz)) {
+          var dxv = lcx > tcx ? (tf.x1 + lb.x0) / 2 : (tf.x0 + lb.x1) / 2;
+          T.libBox = { x0: dxv - 17, x1: dxv + 18, z0: tcz - 90, z1: tcz + 90 };
+        } else {
+          var dzv = lcz > tcz ? (tf.z1 + lb.z0) / 2 : (tf.z0 + lb.z1) / 2;
+          T.libBox = { x0: tcx - 90, x1: tcx + 90, z0: dzv - 17, z1: dzv + 18 };
+        }
+      }
+      table3(S, 0, T);
+    }
+    // i muri della stanza
+    S.walls = [
+      [[X0, 0, 0], [X1, 0, 0]], [[X1, 0, 0], [X1, 0, RW]], [[X1, 0, RW], [X0, 0, RW]], [[X0, 0, RW], [X0, 0, 0]],
+      [[X0, 0, 0], [X0, WALLH, 0]], [[X1, 0, 0], [X1, WALLH, 0]], [[X0, WALLH, 0], [X1, WALLH, 0]]
+    ];
+    if (disp === 'L') { var xw = right ? X0 : X1; S.walls.push([[xw, WALLH, 0], [xw, WALLH, RW]], [[xw, 0, RW], [xw, WALLH, RW]]); }
+    if (disp === 'fronte') S.walls.push([[X0, WALLH, RW], [X1, WALLH, RW]], [[X0, 0, RW], [X0, WALLH, RW]], [[X1, 0, RW], [X1, WALLH, RW]]);
+    if (K.B) S.walls.push([[X1, WALLH, 0], [X1, WALLH, RW]]);
+    S.room = { X0: X0, X1: X1, L: RL, W: RW };
+    plan.warn = warn;
+  }
+  function bestYaw(S) {
+    var best = 0.5, bs = -1, cb = Math.cos(PITCH0), sb = Math.sin(PITCH0);
+    [0.5, -0.5, 1.1, -1.1, 1.8, -1.8, 2.5, -2.5, Math.PI].forEach(function (y, i) {
+      var cam = [-Math.sin(y) * cb, sb, Math.cos(y) * cb], sc = 0;
+      S.boxes.forEach(function (b) {
+        if (!b.fr) return;
+        var d = b.fr[0] * cam[0] + b.fr[2] * cam[2];
+        if (d <= 0) return;
+        sc += d * (Math.abs(b.fr[0]) > 0.5 ? b.z1 - b.z0 : b.x1 - b.x0) * (b.y1 - b.y0);
+      });
+      if (i === 0) sc *= 1.08;
+      if (sc > bs) { bs = sc; best = y; }
+    });
+    return best;
+  }
+  // pianta dall'alto: ingombri a terra, porte e finestre, quote
+  function drawPlan() {
+    var S = K3.scene;
+    if (!S || K3.mode !== 'plan') return;
+    var items = S.boxes.filter(function (b) { return !/^(up|hood|tv)$/.test(b.kind) && !(b.kind === 'chair' && b.y1 <= 43.5) && !(b.kind === 'table' && b.y1 <= 72.5); });
+    items.sort(function (a, b) { return a.y1 - b.y1; });
+    var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    function grow(x, z) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+    if (S.room) { grow(S.room.X0, 0); grow(S.room.X1, S.room.W); }
+    else {
+      items.forEach(function (b) { grow(b.x0, b.z0); grow(b.x1, b.z1); });
+      S.walls.forEach(function (w) { if (!w[0][1] && !w[1][1]) { grow(w[0][0], w[0][2]); grow(w[1][0], w[1][2]); } });
+    }
+    var pad = Math.max(80, Math.max(x1 - x0, z1 - z0) * 0.11), fs = Math.max(x1 - x0, z1 - z0) / 30, out = [];
+    function n1(v) { return Math.round(v * 10) / 10; }
+    if (S.room) out.push('<rect class="pl-room" x="' + n1(x0) + '" y="' + n1(z0) + '" width="' + n1(x1 - x0) + '" height="' + n1(z1 - z0) + '"/>');
+    else S.walls.forEach(function (w) { if (!w[0][1] && !w[1][1]) out.push('<path class="pl-wall" d="M' + n1(w[0][0]) + ' ' + n1(w[0][2]) + ' L' + n1(w[1][0]) + ' ' + n1(w[1][2]) + '"/>'); });
+    items.forEach(function (b) {
+      var k = String(b.kind).split(' ')[0], cl = /^(base|top|col|sofa|table|chair|lib)$/.test(k) ? k : 'base';
+      out.push('<rect class="pl-' + cl + '" x="' + n1(b.x0) + '" y="' + n1(b.z0) + '" width="' + n1(b.x1 - b.x0) + '" height="' + n1(b.z1 - b.z0) + '"/>');
+    });
+    (S.pw || []).forEach(function (w) {
+      var a = [w.a[0], w.a[2]], b = [w.b[0], w.b[2]];
+      if (w.t !== 'door') { out.push('<path class="pl-win" d="M' + n1(a[0]) + ' ' + n1(a[1]) + ' L' + n1(b[0]) + ' ' + n1(b[1]) + '"/>'); return; }
+      var r = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = w.n[0], nz = w.n[2], o = [a[0] + nx * r, a[1] + nz * r];
+      var cr = (b[0] - a[0]) * nz - (b[1] - a[1]) * nx;
+      out.push('<path class="pl-door" d="M' + n1(a[0]) + ' ' + n1(a[1]) + ' L' + n1(o[0]) + ' ' + n1(o[1]) + '"/>');
+      out.push('<path class="pl-arc" d="M' + n1(o[0]) + ' ' + n1(o[1]) + ' A' + n1(r) + ' ' + n1(r) + ' 0 0 ' + (cr < 0 ? 1 : 0) + ' ' + n1(b[0]) + ' ' + n1(b[1]) + '"/>');
+    });
+    function dim(a, b, t) {
+      var dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, px = -dz / l * fs * 0.3, pz = dx / l * fs * 0.3;
+      out.push('<path class="pl-dim" d="M' + n1(a[0]) + ' ' + n1(a[1]) + ' L' + n1(b[0]) + ' ' + n1(b[1]) + ' M' + n1(a[0] - px) + ' ' + n1(a[1] - pz) + ' L' + n1(a[0] + px) + ' ' + n1(a[1] + pz) + ' M' + n1(b[0] - px) + ' ' + n1(b[1] - pz) + ' L' + n1(b[0] + px) + ' ' + n1(b[1] + pz) + '"/>');
+      var mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, ang = Math.atan2(dz, dx) * 180 / Math.PI;
+      if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
+      out.push('<text class="pl-dt" font-size="' + n1(fs) + '" x="' + n1(mx) + '" y="' + n1(mz) + '" transform="rotate(' + n1(ang) + ' ' + n1(mx) + ' ' + n1(mz) + ')">' + esc(t) + '</text>');
+    }
+    if (S.room) { dim([x0, z0 - pad * 0.72], [x1, z0 - pad * 0.72], String(Math.round(S.room.L))); dim([x0 - pad * 0.72, z0], [x0 - pad * 0.72, z1], String(Math.round(S.room.W))); }
+    (S.dims || []).forEach(function (d) { dim(d.a, d.b, d.t); });
+    planSvg.setAttribute('viewBox', n1(x0 - pad) + ' ' + n1(z0 - pad) + ' ' + n1(x1 - x0 + 2 * pad) + ' ' + n1(z1 - z0 + 2 * pad));
+    planSvg.innerHTML = out.join('');
+  }
+
   function build3d(plan) {
-    var S = { boxes: [], lines: [], labels: [], walls: [], wins: [] };
+    var S = { boxes: [], lines: [], labels: [], walls: [], wins: [], pw: [], dims: [] };
     function pick(k) { for (var i = 0; i < plan.rows.length; i++) if (plan.rows[i].kind === k) return plan.rows[i]; return null; }
     var walls = plan.rows.filter(function (r) { return r.kind === 'parete'; });
     var A = walls[0] || null, B = walls[1] || null, pen = pick('penisola'), isl = pick('isola');
@@ -2124,7 +2534,7 @@ section[id] { scroll-margin-top: 90px; }
     if (pen && A) {
       var lead = 0;
       for (var i = 0; i < A.mods.length && isCol(A.mods[i].t); i++) lead += A.mods[i].w;
-      if (lead && !B && !isCol(A.mods[A.mods.length - 1].t)) { penLeft = false; xa = LA; } else xa = Math.min(lead, LA);
+      if (lead && !B && !isCol(A.mods[A.mods.length - 1].t) && !finsOf(A).some(function (f) { return f.terra && f.da + f.w > LA - 100; })) { penLeft = false; xa = LA; } else xa = Math.min(lead, LA);
     }
     if (A) {
       var tallA = addRun3(S, mkRun([0, 0, 0], [1, 0, 0], [0, 0, 1]), A, 'wall');
@@ -2153,7 +2563,8 @@ section[id] { scroll-margin-top: 90px; }
     if (pen) { var sg = penLeft ? 1 : -1; addRun3(S, mkRun([xa + sg * 30, 0, zF], [0, 0, 1], [sg, 0, 0]), pen, 'pen'); }
     if (isl) { var xc = A ? LA / 2 : isl.L / 2; addRun3(S, mkRun([xc - isl.L / 2, 0, A ? zF + 170 : 60], [1, 0, 0], [0, 0, -1]), isl, 'isl'); }
     var sog = pick('soggiorno'), sq = plan.tavolo && plan.tavolo.seq ? plan.tavolo : null;
-    if (sog) {
+    if (sog && plan.room) roomLayout(S, plan, sog, { A: A, B: B, LA: LA, cornerX: cornerX, isl: isl, pen: pen, zF: zF, bStart: bStart });
+    else if (sog) {
       var xs = B ? -(140 + sog.L) : (A ? LA + 140 : 0);
       if (sq) {
         var kEnd = isl ? zF + 200 : pen ? zF + pen.L : zF, sLeft = !!B;
@@ -2179,6 +2590,7 @@ section[id] { scroll-margin-top: 90px; }
     var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
     pts.forEach(function (p) { for (var k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } });
     S.pts = pts; S.pivot = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+    if (S.room) S.yaw0 = bestYaw(S);
     return S;
   }
 
@@ -2284,6 +2696,9 @@ section[id] { scroll-margin-top: 90px; }
   }
   function show3d(plan) {
     K3.scene = build3d(plan);
+    YAW0 = K3.scene.yaw0 != null ? K3.scene.yaw0 : 0.5;
+    YMIN = K3.scene.room ? YAW0 - Math.PI : -1.15; YMAX = K3.scene.room ? YAW0 + Math.PI : 1.15;
+    if (K3.mode === 'plan') setTimeout(drawPlan, 0);
     K3.yaw = YAW0; K3.pitch = PITCH0; K3.fresh = true; stop3();
     k3.setAttribute('aria-label', TX.k3aria + plan.rows.map(function (r) { return r.nome; }).join(', '));
     if (K3.inView && K3.mode === '3d') intro3(); else draw3d();
@@ -2328,8 +2743,9 @@ section[id] { scroll-margin-top: 90px; }
       K3.mode = btn.getAttribute('data-view');
       k3View.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
       var is3 = K3.mode === '3d';
-      k3Wrap.hidden = !is3; k3Ctrl.hidden = !is3; k2Wrap.hidden = is3;
+      k3Wrap.hidden = !is3; k3Ctrl.hidden = !is3; k2Wrap.hidden = K3.mode !== '2d'; planWrap.hidden = K3.mode !== 'plan';
       if (is3) { if (K3.fresh) intro3(); else draw3d(); }
+      if (K3.mode === 'plan') drawPlan();
     });
   });
   if ('ResizeObserver' in window) new ResizeObserver(sched3).observe(k3Wrap); else window.addEventListener('resize', sched3);
