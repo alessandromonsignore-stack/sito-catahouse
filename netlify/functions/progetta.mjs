@@ -46,7 +46,7 @@ function requestBody(model, prompt) {
   var n = function (v, a, b) { v = Math.round(Number(v)); return v >= a && v <= b ? v : 0; }, p = [];
   var KF = { 'Lineare': 'lineare', 'Ad angolo': 'ad angolo', 'Con penisola': 'con penisola', 'Con isola': 'con isola' };
   if (KF[x.kf]) p.push('cucina ' + KF[x.kf]);
-  if (n(x.lenB, 60, 600)) p.push('seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
+  if (n(x.lenB, 60, 600)) p.push((x.kf === 'Con penisola' ? 'cucina a U: Parete A, Parete B e penisola; ' : x.kf === 'Con isola' ? 'cucina ad angolo con isola; ' : '') + 'seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
   if (n(x.lenP, 90, 300)) p.push((x.kf === 'Con isola' ? 'isola' : 'penisola') + ' lunga ' + n(x.lenP, 90, 300) + ' cm');
   if (n(x.rl, 200, 3000) && n(x.rw, 200, 2000)) p.push('stanza ' + n(x.rl, 200, 3000) + ' x ' + n(x.rw, 200, 2000) + ' cm, ' + ({ fila: 'zone tutte in fila', fronte: "cucina e soggiorno uno di fronte all'altro", L: 'cucina e soggiorno a L' }[x.disp] || 'zone tutte in fila'));
   if (x.posti === 0) p.push('senza zona pranzo'); else if (n(x.posti, 2, 12)) p.push('zona pranzo con tavolo da ' + n(x.posti, 2, 12) + ' posti');
