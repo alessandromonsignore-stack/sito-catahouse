@@ -640,6 +640,29 @@ html:has(dialog[open]) { overflow: hidden; }
 #k3d.wire .k3f.bk { stroke-opacity: 0.32; }
 .k3d { fill: none; stroke: var(--ivory-2); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
 .k3d.thin { stroke-opacity: 0.5; }
+.dv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.dv-card { border: 1px solid var(--hair); padding: 18px; display: grid; gap: 10px; align-content: start; background: rgba(0, 0, 0, 0.18); }
+.dv-card h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; color: var(--ivory); }
+.dv-card .eyebrow { margin: 0; }
+.dv-plan { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: 6px; }
+.dv-plan svg { width: 100%; height: 100%; }
+.dv-plan rect { fill: none; }
+.dv-meta { margin: 0; color: var(--ivory-2); font-size: 0.95rem; }
+.dv-note { grid-column: 1 / -1; }
+.dv-card .btn { width: 100%; max-width: 100%; box-sizing: border-box; justify-content: center; padding-left: 12px; padding-right: 12px; white-space: normal; text-align: center; }
+.dv-card.on { border-color: var(--brass); }
+button.dv-plan { background: none; border: 0; color: inherit; cursor: pointer; width: 100%; }
+.dv-3d { display: grid; gap: 10px; }
+.dv-3d[hidden] { display: none; }
+#dv-k3 { display: block; width: 100%; height: auto; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.k3f.sofa { stroke: var(--ivory); }
+.k3f.sofa.t { fill: #5b4a38; }
+.k3f.sofa.l { fill: #47392b; }
+.k3f.sofa.s { fill: #33291f; }
+.k3f.tv { fill: #080808; stroke: var(--ivory-2); }
+.k3win { fill: none; stroke: var(--brass); stroke-width: 1.4; stroke-linejoin: round; opacity: 0.9; }
+.kl.win { stroke: var(--brass); }
+.hp { display: none !important; }
 .k3w { fill: none; stroke: var(--ivory-3); stroke-width: 1; stroke-dasharray: 3 5; opacity: 0.55; }
 .k3q { fill: none; stroke: var(--brass); stroke-width: 1; stroke-linecap: round; }
 .k3q.ext { stroke-opacity: 0.45; }
@@ -697,6 +720,7 @@ section[id] { scroll-margin-top: 90px; }
     <nav class="nav" id="menu-sezioni" aria-label="Sections">
       <a class="link" href="#negozio">Le magasin</a>
       <a class="link link-ai" href="#misura"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Concepteur</a>
+      <a class="link" href="#divano">Canapés</a>
       <a class="link" href="#come-lavoriamo">Notre méthode</a>
       <a class="link" href="#chi-siamo">Qui sommes-nous</a>
       <a class="link" href="#contatti">Contact</a>
@@ -865,8 +889,9 @@ section[id] { scroll-margin-top: 90px; }
         <form class="ai-form" id="ai-form" novalidate>
           <div class="ai-row">
             <label class="f" for="ai-len"><span>Mur principal (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="ex. 320"></label>
-            <div class="f"><span id="ai-forma-l">Forme</span><div class="seg seg-wide" id="ai-forma" role="group" aria-labelledby="ai-forma-l"><button type="button" data-forma="Consigliami tu" aria-pressed="true">Conseillez-moi</button><button type="button" data-forma="Lineare" aria-pressed="false">Linéaire</button><button type="button" data-forma="Ad angolo" aria-pressed="false">En angle</button><button type="button" data-forma="Con penisola" aria-pressed="false">Avec péninsule</button><button type="button" data-forma="Con isola" aria-pressed="false">Avec îlot</button></div></div>
+            <div class="f"><span id="ai-forma-l">Forme</span><div class="seg seg-wide" id="ai-forma" role="group" aria-labelledby="ai-forma-l"><button type="button" data-forma="Consigliami tu" aria-pressed="true">Conseillez-moi</button><button type="button" data-forma="Lineare" aria-pressed="false">Linéaire</button><button type="button" data-forma="Ad angolo" aria-pressed="false">En angle</button><button type="button" data-forma="Con penisola" aria-pressed="false">Avec péninsule</button><button type="button" data-forma="Con isola" aria-pressed="false">Avec îlot</button><button type="button" data-forma="Open space" aria-pressed="false">Espace ouvert</button></div></div>
           </div>
+          <div class="ai-row" id="ai-sogg-row" hidden><label class="f" for="ai-sogg"><span>Mur du séjour (cm)</span><input id="ai-sogg" type="number" inputmode="numeric" min="150" max="1200" placeholder="ex. 350"></label></div>
           <label class="f" for="ai-desc"><span>Parlez-nous de votre cuisine</span><textarea id="ai-desc" rows="3" placeholder="ex. Mur de 3,20 m avec la fenêtre à droite. Nous aimerions un grand réfrigérateur, un lave-vaisselle et une péninsule pour le petit-déjeuner."></textarea></label>
           <div class="ai-actions">
             <button class="btn btn-red" type="submit" id="ai-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M19 16v4M17 18h4"/></svg>Concevoir avec l'IA</button>
@@ -903,6 +928,39 @@ section[id] { scroll-margin-top: 90px; }
             <button class="btn btn-red" type="button" id="wall-cta" data-open-form data-prefill=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></svg>Demander le projet avec les mesures</button>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="divano" aria-labelledby="divano-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t">
+          <p class="eyebrow">Concepteur canapés</p>
+          <h2 id="divano-t">Trouvez le canapé adapté à votre espace</h2>
+        </div>
+        <p>Dites-nous de combien d'espace vous disposez : nous vous montrons les compositions de canapés Samoa qui y entrent vraiment. Tissu, couleur et devis, nous les choisissons ensemble.</p>
+      </div>
+      <div class="wall">
+        <form class="ai-form" id="dv-form" novalidate>
+          <div class="ai-row">
+            <label class="f" for="dv-len"><span>Espace disponible (cm)</span><input id="dv-len" type="number" inputmode="numeric" min="150" max="800" placeholder="ex. 280"></label>
+            <div class="f"><span id="dv-forma-l">Forme</span><div class="seg seg-wide" id="dv-forma" role="group" aria-labelledby="dv-forma-l"><button type="button" data-forma="lineare" aria-pressed="true">Droit</button><button type="button" data-forma="angolo" aria-pressed="false">D'angle</button><button type="button" data-forma="penisola-sx" aria-pressed="false">Méridienne à gauche</button><button type="button" data-forma="penisola-dx" aria-pressed="false">Méridienne à droite</button></div></div>
+          </div>
+          <div class="ai-row" id="dv-b" hidden>
+            <label class="f" for="dv-lenb"><span>Deuxième côté (cm)</span><input id="dv-lenb" type="number" inputmode="numeric" min="150" max="800" placeholder="ex. 220"></label>
+          </div>
+          <div class="ai-actions">
+            <button class="btn btn-red" type="submit">Montrez-moi les canapés</button>
+            <p class="ai-status" id="dv-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="dv-3d" id="dv-3d" hidden>
+          <p class="eyebrow" id="dv-3d-t"></p>
+          <div class="k3-wrap"><svg id="dv-k3" role="img" aria-hidden="true"></svg><p class="k3-hint">Faites glisser pour tourner</p></div>
+        </div>
+        <div class="dv-list" id="dv-out"></div>
+        <button type="button" id="dv-open" data-open-form data-prefill="" hidden></button>
       </div>
     </div>
   </section>
@@ -1087,7 +1145,11 @@ section[id] { scroll-margin-top: 90px; }
 </nav>
 
 <dialog class="modal" id="richiesta" aria-labelledby="richiesta-t">
-  <form class="modal-in" id="richiesta-form" novalidate>
+  <form class="modal-in" id="richiesta-form" name="richiesta" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="richiesta">
+    <input type="hidden" name="lingua" value="fr">
+    <input type="hidden" name="progetto" id="f-prog" value="">
+    <p class="hp" hidden><label>Ne remplissez pas ce champ <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     <button type="button" class="x" data-close aria-label="Fermer">&times;</button>
     <div class="mstep" id="step-form">
       <p class="eyebrow">Demande d'informations</p>
@@ -1097,17 +1159,20 @@ section[id] { scroll-margin-top: 90px; }
         <label class="f" for="f-nome"><span>Prénom</span><input id="f-nome" name="nome" autocomplete="given-name" required></label>
         <label class="f" for="f-cognome"><span>Nom</span><input id="f-cognome" name="cognome" autocomplete="family-name" required></label>
       </div>
-      <label class="f" for="f-tel"><span>Téléphone</span><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="ex. 333 123 4567" required></label>
+      <div class="grid2">
+        <label class="f" for="f-tel"><span>Téléphone</span><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="ex. 333 123 4567" required></label>
+        <label class="f" for="f-mail"><span>E-mail (facultatif)</span><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ex. nom@email.fr"></label>
+      </div>
       <label class="f" for="f-msg"><span>Votre demande</span><textarea id="f-msg" name="richiesta" rows="4" placeholder="ex. Je voudrais un devis pour une cuisine de 3 mètres" required></textarea></label>
-      <label class="check" for="f-privacy"><input id="f-privacy" type="checkbox" required><span>J'ai lu la <button type="button" class="linkish" data-open-privacy>politique de confidentialité</button> et j'accepte d'être recontacté.</span></label>
+      <label class="check" for="f-privacy"><input id="f-privacy" name="privacy" value="si" type="checkbox" required><span>J'ai lu la <button type="button" class="linkish" data-open-privacy>politique de confidentialité</button> et j'accepte d'être recontacté.</span></label>
       <p class="err" id="f-err" role="alert" hidden></p>
       <button class="btn btn-red" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></svg>Envoyer la demande</button>
-      <p class="note">WhatsApp s'ouvre avec le message déjà prêt : appuyez sur <b>Envoyer</b> pour nous l'envoyer.</p>
+      <p class="note">Votre demande nous parvient immédiatement. WhatsApp s'ouvre aussi avec le message prêt, si vous souhaitez nous écrire directement.</p>
     </div>
     <div class="mstep" id="step-done" hidden>
-      <p class="eyebrow">Presque terminé</p>
-      <h2>Appuyez sur Envoyer dans WhatsApp</h2>
-      <p class="sub">Le message avec votre demande est prêt. Dès que vous l'envoyez, vous recevez notre confirmation et nous vous recontactons rapidement.</p>
+      <p class="eyebrow" id="done-e">Presque terminé</p>
+      <h2 id="done-t">Appuyez sur Envoyer dans WhatsApp</h2>
+      <p class="sub" id="done-s">Le message avec votre demande est prêt. Dès que vous l'envoyez, vous recevez notre confirmation et nous vous recontactons rapidement.</p>
       <div class="actions">
         <a class="btn btn-red" id="wa-go" href="https://wa.me/393281804285" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></svg>Ouvrir WhatsApp</a>
         <button type="button" class="btn btn-ghost" data-close>Fermer</button>
@@ -1125,9 +1190,9 @@ section[id] { scroll-margin-top: 90px; }
       <h3>Qui traite vos données</h3>
       <p>CATA HOUSE GROUP S.r.l.s., Via Cavour 2, 64011 Alba Adriatica (TE), n° de TVA (P.IVA) 02205190677. Contact : catahousegroupsrls@gmail.com, PEC catahousegroupsrls@pec.it, téléphone 328 180 4285.</p>
       <h3>Quelles données et pourquoi</h3>
-      <p>Prénom, nom, numéro de téléphone et le texte de la demande que vous nous envoyez avec le formulaire. Nous les utilisons uniquement pour vous répondre et, si vous le demandez, pour vous préparer un devis. La base juridique est l'exécution de mesures précontractuelles prises à votre demande (art. 6, par. 1, point b).</p>
+      <p>Prénom, nom, numéro de téléphone, e-mail (si vous l'indiquez) et le texte de la demande que vous nous envoyez avec le formulaire. Nous les utilisons uniquement pour vous répondre et, si vous le demandez, pour vous préparer un devis. La base juridique est l'exécution de mesures précontractuelles prises à votre demande (art. 6, par. 1, point b).</p>
       <h3>Comment fonctionne le formulaire</h3>
-      <p>Le formulaire n'enregistre pas vos données sur le site : il prépare un message que vous nous envoyez vous-même via WhatsApp. Le message est donc également traité par WhatsApp (Meta), selon sa propre politique de confidentialité.</p>
+      <p>Lorsque vous envoyez le formulaire, vos données sont enregistrées par le service de formulaires de Netlify, qui héberge le site, et nous parviennent par e-mail. WhatsApp s'ouvre aussi avec un message prêt : si vous choisissez de l'envoyer, il est également traité par WhatsApp (Meta), selon sa propre politique de confidentialité.</p>
       <h3>Combien de temps</h3>
       <p>Le temps nécessaire au traitement de votre demande et en tout cas pas plus de 12 mois, sauf si un contrat est conclu. Nous ne cédons pas vos données à des tiers à des fins commerciales.</p>
       <h3>Vos droits</h3>
@@ -1135,8 +1200,8 @@ section[id] { scroll-margin-top: 90px; }
       <h3>Concepteur IA</h3>
       <p>Ce que vous écrivez dans le concepteur (mesures et description de la cuisine) est envoyé à un service d'intelligence artificielle, Anthropic via Netlify, uniquement pour préparer la proposition, et nous ne le conservons pas. N'indiquez pas de données personnelles dans la description.</p>
       <h3>Navigation et cookies</h3>
-      <p>Le site n'utilise ni cookies de profilage ni outils de statistiques tiers, et les polices sont hébergées sur le site lui-même. Il utilise seulement une mémoire technique du navigateur pour ne pas vous reproposer le formulaire à chaque visite et pour compter les propositions du concepteur. Le site est hébergé par Netlify, qui peut enregistrer des données techniques de navigation, comme l'adresse IP, pour des raisons de sécurité.</p>
-      <p class="note">Dernière mise à jour : octobre 2026. Ceci est une traduction ; en cas de doute, la version italienne fait foi.</p>
+      <p>Le site n'utilise pas de cookies de profilage. Il utilise Google Analytics, pour compter les visites de façon agrégée, uniquement si vous l'acceptez dans la bannière des cookies (voir la politique de cookies). Les polices sont hébergées sur le site lui-même. Le site utilise aussi une mémoire technique du navigateur pour ne pas vous reproposer le formulaire à chaque visite et pour compter les propositions du concepteur. Le site est hébergé par Netlify, qui peut enregistrer des données techniques de navigation, comme l'adresse IP, pour des raisons de sécurité. Netlify, Anthropic et Google ont leur siège aux États-Unis : les données qui les concernent peuvent être transférées hors de l'Union européenne, avec les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne ou EU-U.S. Data Privacy Framework).</p>
+      <p class="note">Dernière mise à jour : décembre 2026. Ceci est une traduction ; en cas de doute, la version italienne fait foi.</p>
     </div>
   </div>
 </dialog>
@@ -1145,7 +1210,7 @@ section[id] { scroll-margin-top: 90px; }
 
 <script>
 (function () {
-  /*I18N*/var TX = {"lang": "fr", "copied": "Numéro copié", "selected": "Numéro sélectionné", "menuOpen": "Ouvrir le menu", "menuClose": "Fermer le menu", "fName": "votre prénom", "fSurname": "votre nom", "fTel": "un numéro de téléphone valide", "fMsg": "la description de votre demande (au moins quelques mots)", "fPrivacy": "la confirmation de la politique de confidentialité", "missing": "Il manque {x}.", "waHead": "Bonjour CataHouse ! Nouvelle demande depuis le site (français).", "waName": "Nom", "waTel": "Téléphone", "waReq": "Demande", "wallA": "Mur A", "wallB": "Mur B", "pen": "Péninsule", "isl": "Îlot", "titleFallback": "Votre cuisine", "tipi": {"lavello": "évier", "lavastoviglie": "lave-vaisselle", "piano_cottura": "plaque de cuisson", "forno_sotto": "four sous la plaque", "base": "meuble bas", "cassettiera": "meuble à tiroirs", "estraibile": "coulissant", "angolo": "meuble d'angle", "frigo_sottotop": "réfrigérateur sous plan", "colonna_frigo": "colonne frigo", "colonna_forno": "colonne four", "colonna_dispensa": "colonne garde-manger", "raccordo": "fileur"}, "tipiShort": {"lavello": "ÉVIER", "lavastoviglie": "LV", "piano_cottura": "PLAQ", "forno_sotto": "FOUR", "base": "", "cassettiera": "TIR", "estraibile": "COUL", "angolo": "ANG", "frigo_sottotop": "FRIGO", "colonna_frigo": "FRIGO", "colonna_forno": "FOUR", "colonna_dispensa": "GM", "raccordo": ""}, "prefillPlan": "J'aimerais ce projet : {t}. {s}.", "notes": " Mes remarques : {n}", "prefillStart": "J'aimerais un projet pour ma cuisine.", "wallLen": "Mur de {n} cm.", "needInput": "Indiquez au moins la longueur du mur ou quelques lignes sur votre cuisine.", "busy": "Le concepteur dessine votre cuisine", "tagExample": "Exemple", "tagYours": "Votre proposition", "aiLang": "francese, dando del voi (vous) al cliente", "err": {"not_granted": "Pour utiliser le concepteur, vous devez autoriser l'utilisation de l'IA. En attendant, vous pouvez nous demander un projet avec le bouton ci-dessous.", "rate_limited": "Trop de demandes en peu de temps : réessayez dans quelques minutes.", "daily_limit": "Vous avez déjà utilisé le concepteur 3 fois aujourd'hui. Demandez le projet avec les mesures : nous le préparons pour votre cuisine.", "invalid_json": "Je n'ai pas réussi à lire la proposition : réessayez, peut-être avec une description plus simple.", "unavailable": "Le concepteur IA n'est pas disponible pour le moment. Parlez-nous de votre cuisine avec le bouton « Demander le projet avec les mesures » et nous la concevrons pour vous."}, "example": {"titolo": "Cuisine linéaire avec colonnes", "spiegazione": "Un exemple de cuisine linéaire : évier et lave-vaisselle côte à côte, la plaque de cuisson avec la hotte, un coulissant pour les épices et les huiles, puis les colonnes four et frigo. Indiquez votre mur et vos envies ci-dessus et le concepteur prépare votre proposition.", "consigli": ["Entre la plaque et une colonne, mieux vaut laisser un peu de plan libre pour poser les casseroles", "Avec un mur plus court, le réfrigérateur peut passer sous le plan et le four sous la plaque"]}, "k3aria": "Vue 3D de la cuisine proposée : ", "hintTouch": "Faites glisser sur le côté pour tourner", "quizCount": "Question {n} sur {t}", "yourStyle": "Votre style", "quizWa": "Bonjour CataHouse ! J'ai fait le quiz sur le site : mon style est {s}.", "quizWaEnd": "J'aimerais en parler au magasin.", "startFrom": "Commençons par : {r}. Venez le voir en vrai Viale Mazzini.", "talk": "Parlons-en au magasin", "again": "Refaire le quiz", "styles": {"M": {"name": "Moderne", "desc": "Des lignes épurées, des surfaces lisses et des couleurs neutres avec un détail affirmé. Vous aimez une maison ordonnée, où chaque chose a sa place.", "tips": ["Cuisines à portes sans poignées", "Canapés aux lignes basses", "Suspensions épurées"]}, "C": {"name": "Classique", "desc": "Vous aimez le charme intemporel : bois nobles, détails soignés, marbre et tissus doux.", "tips": ["Cuisines à portes encadrées", "Vitrines et boiseries", "Lustres et lumières chaudes"]}, "N": {"name": "Naturel", "desc": "Lumière, bois clair, fibres naturelles et plantes : pour vous, la maison est un endroit où l'on respire.", "tips": ["Chêne et frêne", "Tissus en lin et coton", "Lampes en paille et papier"]}, "I": {"name": "Industriel", "desc": "Un caractère de loft : métal, briques, bois vieilli et une touche urbaine.", "tips": ["Plans effet béton", "Structures en métal noir", "Étagères ouvertes et lampes cage"]}}, "quiz": [{"q": "Quelle chaise choisiriez-vous ?", "key": "Chaise", "opts": ["Lignes épurées", "Élégance classique", "Bois naturel", "Métal et caractère"]}, {"q": "Quelle matière aimez-vous toucher ?", "key": "Matière", "opts": ["Laqué mat", "Marbre veiné", "Chêne et fibres", "Brique et fer"]}, {"q": "Quelle lampe allumeriez-vous ?", "key": "Lampe", "opts": ["Suspension épurée", "Lustre", "Paille tressée", "Ampoule en cage"]}, {"q": "Par quelle pièce voulez-vous commencer ?", "key": "Pièce", "opts": ["Cuisine", "Salon", "Chambre", "Toute la maison"]}]};/*/I18N*/
+  /*I18N*/var TX = {"lang": "fr", "copied": "Numéro copié", "selected": "Numéro sélectionné", "menuOpen": "Ouvrir le menu", "menuClose": "Fermer le menu", "fName": "votre prénom", "fSurname": "votre nom", "fTel": "un numéro de téléphone valide", "fMsg": "la description de votre demande (au moins quelques mots)", "fPrivacy": "la confirmation de la politique de confidentialité", "missing": "Il manque {x}.", "waHead": "Bonjour CataHouse ! Nouvelle demande depuis le site (français).", "waName": "Nom", "waTel": "Téléphone", "waReq": "Demande", "wallA": "Mur A", "wallB": "Mur B", "pen": "Péninsule", "isl": "Îlot", "titleFallback": "Votre cuisine", "tipi": {"lavello": "évier", "lavastoviglie": "lave-vaisselle", "piano_cottura": "plaque de cuisson", "forno_sotto": "four sous la plaque", "base": "meuble bas", "cassettiera": "meuble à tiroirs", "estraibile": "coulissant", "angolo": "meuble d'angle", "frigo_sottotop": "réfrigérateur sous plan", "colonna_frigo": "colonne frigo", "colonna_forno": "colonne four", "colonna_dispensa": "colonne garde-manger", "raccordo": "fileur", "base_sospesa": "élément bas suspendu", "colonna_giorno": "colonne séjour", "spazio": "mur libre"}, "tipiShort": {"lavello": "ÉVIER", "lavastoviglie": "LV", "piano_cottura": "PLAQ", "forno_sotto": "FOUR", "base": "", "cassettiera": "TIR", "estraibile": "COUL", "angolo": "ANG", "frigo_sottotop": "FRIGO", "colonna_frigo": "FRIGO", "colonna_forno": "FOUR", "colonna_dispensa": "GM", "raccordo": "", "base_sospesa": "", "colonna_giorno": "COL", "spazio": ""}, "prefillPlan": "J'aimerais ce projet : {t}. {s}.", "notes": " Mes remarques : {n}", "prefillStart": "J'aimerais un projet pour ma cuisine.", "wallLen": "Mur de {n} cm.", "needInput": "Indiquez au moins la longueur du mur ou quelques lignes sur votre cuisine.", "busy": "Le concepteur dessine votre cuisine", "tagExample": "Exemple", "tagYours": "Votre proposition", "aiLang": "francese, dando del voi (vous) al cliente", "err": {"not_granted": "Pour utiliser le concepteur, vous devez autoriser l'utilisation de l'IA. En attendant, vous pouvez nous demander un projet avec le bouton ci-dessous.", "rate_limited": "Trop de demandes en peu de temps : réessayez dans quelques minutes.", "daily_limit": "Vous avez déjà utilisé le concepteur 3 fois aujourd'hui. Demandez le projet avec les mesures : nous le préparons pour votre cuisine.", "invalid_json": "Je n'ai pas réussi à lire la proposition : réessayez, peut-être avec une description plus simple.", "unavailable": "Le concepteur IA n'est pas disponible pour le moment. Parlez-nous de votre cuisine avec le bouton « Demander le projet avec les mesures » et nous la concevrons pour vous."}, "example": {"titolo": "Cuisine linéaire avec colonnes", "spiegazione": "Un exemple de cuisine linéaire : évier et lave-vaisselle côte à côte, la plaque de cuisson avec la hotte, un coulissant pour les épices et les huiles, puis les colonnes four et frigo. Indiquez votre mur et vos envies ci-dessus et le concepteur prépare votre proposition.", "consigli": ["Entre la plaque et une colonne, mieux vaut laisser un peu de plan libre pour poser les casseroles", "Avec un mur plus court, le réfrigérateur peut passer sous le plan et le four sous la plaque"]}, "k3aria": "Vue 3D de la cuisine proposée : ", "hintTouch": "Faites glisser sur le côté pour tourner", "quizCount": "Question {n} sur {t}", "yourStyle": "Votre style", "quizWa": "Bonjour CataHouse ! J'ai fait le quiz sur le site : mon style est {s}.", "quizWaEnd": "J'aimerais en parler au magasin.", "startFrom": "Commençons par : {r}. Venez le voir en vrai Viale Mazzini.", "talk": "Parlons-en au magasin", "again": "Refaire le quiz", "styles": {"M": {"name": "Moderne", "desc": "Des lignes épurées, des surfaces lisses et des couleurs neutres avec un détail affirmé. Vous aimez une maison ordonnée, où chaque chose a sa place.", "tips": ["Cuisines à portes sans poignées", "Canapés aux lignes basses", "Suspensions épurées"]}, "C": {"name": "Classique", "desc": "Vous aimez le charme intemporel : bois nobles, détails soignés, marbre et tissus doux.", "tips": ["Cuisines à portes encadrées", "Vitrines et boiseries", "Lustres et lumières chaudes"]}, "N": {"name": "Naturel", "desc": "Lumière, bois clair, fibres naturelles et plantes : pour vous, la maison est un endroit où l'on respire.", "tips": ["Chêne et frêne", "Tissus en lin et coton", "Lampes en paille et papier"]}, "I": {"name": "Industriel", "desc": "Un caractère de loft : métal, briques, bois vieilli et une touche urbaine.", "tips": ["Plans effet béton", "Structures en métal noir", "Étagères ouvertes et lampes cage"]}}, "quiz": [{"q": "Quelle chaise choisiriez-vous ?", "key": "Chaise", "opts": ["Lignes épurées", "Élégance classique", "Bois naturel", "Métal et caractère"]}, {"q": "Quelle matière aimez-vous toucher ?", "key": "Matière", "opts": ["Laqué mat", "Marbre veiné", "Chêne et fibres", "Brique et fer"]}, {"q": "Quelle lampe allumeriez-vous ?", "key": "Lampe", "opts": ["Suspension épurée", "Lustre", "Paille tressée", "Ampoule en cage"]}, {"q": "Par quelle pièce voulez-vous commencer ?", "key": "Pièce", "opts": ["Cuisine", "Salon", "Chambre", "Toute la maison"]}], "fMail": "un e-mail valide (ou laissez le champ vide)", "waMail": "E-mail", "doneOkE": "Demande reçue", "doneOkT": "Merci, nous vous recontactons", "doneOkS": "Nous avons bien reçu votre demande et nous vous appelons rapidement. Pour une réponse encore plus rapide, envoyez aussi le message sur WhatsApp : il est déjà prêt.", "pcNote": "Modules de la gamme Prima Cucine", "living": "Séjour", "sofa": "Canapé", "needSogg": "Pour l'espace ouvert, indiquez aussi la longueur du mur du séjour (entre 150 et 1200 cm)."};/*/I18N*/
   var btn = document.getElementById('copy-tel');
   var toast = document.getElementById('toast');
   var timer;
@@ -1208,12 +1273,16 @@ section[id] { scroll-margin-top: 90px; }
   function closeD(d) { if (typeof d.close === 'function') { d.close(); } else { d.removeAttribute('open'); } }
   function markSeen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   function seen() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  function showForm() { stepForm.hidden = false; stepDone.hidden = true; errBox.hidden = true; }
+  var doneE = document.getElementById('done-e'), doneT = document.getElementById('done-t'), doneS = document.getElementById('done-s');
+  var doneWait = [doneE.textContent, doneT.textContent, doneS.textContent];
+  function setDone(v) { doneE.textContent = v[0]; doneT.textContent = v[1]; doneS.textContent = v[2]; }
+  function showForm() { stepForm.hidden = false; stepDone.hidden = true; errBox.hidden = true; setDone(doneWait); }
 
   document.querySelectorAll('[data-open-form]').forEach(function (b) {
     b.addEventListener('click', function () {
       showForm();
       var pre = b.getAttribute('data-prefill');
+      document.getElementById('f-prog').value = b.id === 'wall-cta' ? (window.__pcProg || '') : b.id === 'dv-open' ? (window.__dvProg || '') : '';
       if (pre) { document.getElementById('f-msg').value = pre; }
       openD(formDlg);
       markSeen();
@@ -1235,6 +1304,7 @@ section[id] { scroll-margin-top: 90px; }
     var cognome = document.getElementById('f-cognome');
     var tel = document.getElementById('f-tel');
     var msg = document.getElementById('f-msg');
+    var mail = document.getElementById('f-mail');
     var ok = document.getElementById('f-privacy');
     var missing = [];
     function check(el, valid, label) {
@@ -1245,6 +1315,7 @@ section[id] { scroll-margin-top: 90px; }
     check(cognome, cognome.value.trim().length > 1, TX.fSurname);
     check(tel, tel.value.replace(/\D/g, '').length >= 8, TX.fTel);
     check(msg, msg.value.trim().length >= 10, TX.fMsg);
+    check(mail, !mail.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()), TX.fMail);
     ok.closest('.check').classList.toggle('bad', !ok.checked);
     if (!ok.checked) missing.push(TX.fPrivacy);
     if (missing.length) {
@@ -1258,9 +1329,15 @@ section[id] { scroll-margin-top: 90px; }
     var text = TX.waHead + '\n' +
       TX.waName + ': ' + nome.value.trim() + ' ' + cognome.value.trim() + '\n' +
       TX.waTel + ': ' + tel.value.trim() + '\n' +
+      (mail.value.trim() ? TX.waMail + ': ' + mail.value.trim() + '\n' : '') +
       TX.waReq + ': ' + msg.value.trim();
     var url = 'https://wa.me/393281804285?text=' + encodeURIComponent(text);
     waGo.href = url;
+    setDone(doneWait);
+    try {
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString(), keepalive: true })
+        .then(function (r) { if (r.ok) setDone([TX.doneOkE, TX.doneOkT, TX.doneOkS]); }).catch(function () {});
+    } catch (err) {}
     stepForm.hidden = true;
     stepDone.hidden = false;
     try { window.open(url, '_blank', 'noopener'); } catch (err) {}
@@ -1286,10 +1363,10 @@ section[id] { scroll-margin-top: 90px; }
   var aiExpl = document.getElementById('ai-expl'), aiTips = document.getElementById('ai-tips');
   var formaBox = document.getElementById('ai-forma');
   var forma = 'Consigliami tu';
-  var PROMPT = "Sei il progettista di cucine dello showroom CataHouse group Arredamenti ad Alba Adriatica (Teramo). Proponi UNA composizione di cucina realistica per questo cliente, usando moduli di misure commerciali italiane.\n\nDati del cliente:\n- Lunghezza della parete principale: {LEN}\n- Forma desiderata: {FORMA}\n- Descrizione del cliente: {DESC}\n\nRegole del mestiere (indicative, non rigide; adattale al caso):\n- Basi profonde 60 cm. Larghezze comuni delle basi: 15, 20, 30, 40, 45, 50, 60, 80, 90, 100, 120 cm. Estraibili e portabottiglie da 15 a 40 cm.\n- Colonne alte da 60 cm (frigo, forno); dispensa anche da 30, 45 o 60 cm.\n- Negli spazi piccoli: frigo sottotop da 60, forno sotto il piano cottura, lavastoviglie da 45, meno colonne. Non esiste una lunghezza minima: anche con 120-200 cm proponi una soluzione compatta sensata.\n- Lavello su base da 60 a 120 cm, con la lavastoviglie accanto. Piano cottura su base da 60 o 90 con la cappa sopra, possibilmente a 30-40 cm da colonne e pareti.\n- In una cucina ad angolo usa un modulo \"angolo\" (90 o 110 cm) all'inizio della seconda parete o alla fine della prima.\n- Per ogni parete la somma delle larghezze dei moduli deve essere uguale alla lunghezza della parete; se avanzano meno di 15 cm usa un modulo \"raccordo\".\n- Penisola o isola: da 90 a 240 cm, con basi o cassettiere; possono avere il lavello o il piano cottura.\n- Se il cliente non indica la forma, scegli tu la più adatta. Se non indica misure, proponi misure plausibili.\n- Nel titolo, nella spiegazione e nei consigli non scrivere misure né numeri in centimetri: le misure il cliente le riceve con il progetto completo.\n- Scrivi titolo, spiegazione e consigli in {LINGUA}.\n\nRispondi solo con un oggetto JSON in questo formato, senza altro testo:\n{\"titolo\": \"titolo breve della proposta\", \"pareti\": [{\"nome\": \"Parete A\", \"lunghezza\": 360, \"moduli\": [{\"tipo\": \"lavello\", \"larghezza\": 80}]}], \"penisola\": null, \"isola\": null, \"spiegazione\": \"2-3 frasi, tono cordiale\", \"consigli\": [\"al massimo 3 consigli brevi\"]}\n\nRegole del JSON:\n- \"tipo\" è sempre uno di: lavello, lavastoviglie, piano_cottura, forno_sotto, base, cassettiera, estraibile, angolo, frigo_sottotop, colonna_frigo, colonna_forno, colonna_dispensa, raccordo.\n- I moduli di ogni parete vanno elencati da sinistra a destra. Al massimo 2 pareti.\n- \"penisola\" e \"isola\", se presenti, hanno la forma {\"lunghezza\": 150, \"moduli\": [...]}, altrimenti null.\n- Le larghezze sono numeri interi in centimetri.";
-  var EXAMPLE = {"titolo": "Cucina lineare con colonne", "pareti": [{"nome": "Parete A", "lunghezza": 360, "moduli": [{"tipo": "lavello", "larghezza": 80}, {"tipo": "lavastoviglie", "larghezza": 60}, {"tipo": "piano_cottura", "larghezza": 60}, {"tipo": "estraibile", "larghezza": 40}, {"tipo": "colonna_forno", "larghezza": 60}, {"tipo": "colonna_frigo", "larghezza": 60}]}], "penisola": null, "isola": null, "spiegazione": "Un esempio di cucina lineare: lavello e lavastoviglie vicini, il piano cottura con la cappa e un estraibile per spezie e oli, poi le colonne di forno e frigo. Scrivi la tua parete e i tuoi desideri qui sopra e il progettista prepara la tua proposta.", "consigli": ["Tra piano cottura e colonna conviene lasciare un po' di piano libero per appoggiare le pentole", "Con una parete più corta il frigo può diventare sottotop e il forno andare sotto il piano"]};
+  var PROMPT = "Sei il progettista di cucine dello showroom CataHouse group Arredamenti ad Alba Adriatica (Teramo). Proponi UNA composizione di cucina realistica per questo cliente, usando moduli di misure commerciali italiane.\n\nDati del cliente:\n- Lunghezza della parete principale: {LEN}\n- Forma desiderata: {FORMA}\n- Parete del soggiorno (solo per Open space): {SOGG}\n- Descrizione del cliente: {DESC}\n\nRegole del mestiere (indicative, non rigide; adattale al caso):\n- Usa SOLO i moduli del listino Prima Cucine (basi H. 72 profonde 59 cm, colonne H. 216), con queste larghezze in cm: base 30, 40, 45, 60, 80, 90, 120; cassettiera 30, 40, 45, 60, 75, 90, 120; estraibile 15 o 30; lavello 45, 60, 80, 90, 120; lavastoviglie 45 o 60; piano_cottura (base sotto il piano cottura) 60, 75, 90, 120; forno_sotto 60 o 90; frigo_sottotop 60; angolo 97, 107, 112 o 127 (misura della base angolo sulla parete); colonna_frigo 60 o 75; colonna_forno 60, 75 o 90; colonna_dispensa 30, 45, 60, 75 o 90; raccordo da 3 a 15.\n- Negli spazi piccoli: frigo sottotop da 60, forno sotto il piano cottura, lavastoviglie da 45, meno colonne. Non esiste una lunghezza minima: anche con 120-200 cm proponi una soluzione compatta sensata.\n- Lavello su base da 60 a 120 cm, con la lavastoviglie accanto. Piano cottura su base da 60 o 90 con la cappa sopra, possibilmente a 30-40 cm da colonne e pareti.\n- In una cucina ad angolo usa un modulo \"angolo\" (97, 107, 112 o 127 cm) all'inizio della seconda parete o alla fine della prima.\n- Per ogni parete la somma delle larghezze dei moduli deve essere uguale alla lunghezza della parete; se avanzano meno di 15 cm usa un modulo \"raccordo\".\n- Penisola o isola: da 90 a 240 cm, con basi o cassettiere; possono avere il lavello o il piano cottura.\n- Finestra: se il cliente dice che su una parete c'è una finestra, indicala nel JSON di quella parete con \"finestra\": {\"da\": distanza in cm dal bordo sinistro della parete, \"larghezza\": larghezza in cm}; se non dà le misure, stimale. Davanti alla finestra non mettere colonne (di solito ci va il lavello): i pensili davanti alla finestra vengono tolti in automatico nel disegno. Se non c'è una finestra metti \"finestra\": null, e nella spiegazione nomina la finestra solo se l'hai indicata nel JSON.\n- Open space: se la forma è \"Open space\", proponi la cucina sulle pareti come al solito e in più la parete attrezzata del soggiorno in \"soggiorno\": {\"lunghezza\": misura della parete del soggiorno, \"tv\": true, \"moduli\": [...]}, usando solo i tipi base_sospesa (basi sospese H. 36 profonde 35 cm, larghezze 60, 75, 90, 120), colonna_giorno (colonne H. 204 profonde 35 cm, larghezze 30, 45, 60, 75, 90) e spazio (parete libera, qualsiasi larghezza); la somma delle larghezze deve essere uguale alla lunghezza della parete; metti le basi sospese al centro, la TV va sopra di loro, e le colonne ai lati. Indica anche il divano in \"divano\": {\"forma\": \"lineare\" oppure \"penisola-dx\" oppure \"penisola-sx\", \"lunghezza\": cm}, di solito lungo quanto la parete attrezzata meno 40-80 cm, al massimo 340. Se la forma non è Open space metti \"soggiorno\": null e \"divano\": null.\n- Se il cliente non indica la forma, scegli tu la più adatta. Se non indica misure, proponi misure plausibili.\n- Nel titolo, nella spiegazione e nei consigli non scrivere misure né numeri in centimetri: le misure il cliente le riceve con il progetto completo.\n- Scrivi titolo, spiegazione e consigli in {LINGUA}.\n\nRispondi solo con un oggetto JSON in questo formato, senza altro testo:\n{\"titolo\": \"titolo breve della proposta\", \"pareti\": [{\"nome\": \"Parete A\", \"lunghezza\": 360, \"finestra\": null, \"moduli\": [{\"tipo\": \"lavello\", \"larghezza\": 80}]}], \"penisola\": null, \"isola\": null, \"soggiorno\": null, \"divano\": null, \"spiegazione\": \"2-3 frasi, tono cordiale\", \"consigli\": [\"al massimo 3 consigli brevi\"]}\n\nRegole del JSON:\n- \"tipo\" è sempre uno di: lavello, lavastoviglie, piano_cottura, forno_sotto, base, cassettiera, estraibile, angolo, frigo_sottotop, colonna_frigo, colonna_forno, colonna_dispensa, raccordo.\n- Nel \"soggiorno\" il \"tipo\" è uno di: base_sospesa, colonna_giorno, spazio.\n- I moduli di ogni parete vanno elencati da sinistra a destra. Al massimo 2 pareti.\n- \"penisola\" e \"isola\", se presenti, hanno la forma {\"lunghezza\": 150, \"moduli\": [...]}, altrimenti null.\n- Le larghezze sono numeri interi in centimetri.";
+  var EXAMPLE = {"titolo": "Cucina lineare con colonne", "pareti": [{"nome": "Parete A", "lunghezza": 360, "moduli": [{"tipo": "lavello", "larghezza": 90}, {"tipo": "lavastoviglie", "larghezza": 60}, {"tipo": "piano_cottura", "larghezza": 60}, {"tipo": "estraibile", "larghezza": 30}, {"tipo": "colonna_forno", "larghezza": 60}, {"tipo": "colonna_frigo", "larghezza": 60}]}], "penisola": null, "isola": null, "spiegazione": "Un esempio di cucina lineare: lavello e lavastoviglie vicini, il piano cottura con la cappa e un estraibile per spezie e oli, poi le colonne di forno e frigo. Scrivi la tua parete e i tuoi desideri qui sopra e il progettista prepara la tua proposta.", "consigli": ["Tra piano cottura e colonna conviene lasciare un po' di piano libero per appoggiare le pentole", "Con una parete più corta il frigo può diventare sottotop e il forno andare sotto il piano"]};
   EXAMPLE.titolo = TX.example.titolo; EXAMPLE.spiegazione = TX.example.spiegazione; EXAMPLE.consigli = TX.example.consigli;
-  var TIPI = { lavello: ['LAV', 'lavello'], lavastoviglie: ['LS', 'lavastoviglie'], piano_cottura: ['PC', 'piano cottura'], forno_sotto: ['FORNO', 'forno sotto il piano'], base: ['', 'base'], cassettiera: ['CASS', 'cassettiera'], estraibile: ['E', 'estraibile'], angolo: ['ANG', 'angolo'], frigo_sottotop: ['FRIGO', 'frigo sottotop'], colonna_frigo: ['FRIGO', 'colonna frigo'], colonna_forno: ['FORNO', 'colonna forno'], colonna_dispensa: ['DISP', 'colonna dispensa'], raccordo: ['', 'raccordo'] };
+  var TIPI = { lavello: ['LAV', 'lavello'], lavastoviglie: ['LS', 'lavastoviglie'], piano_cottura: ['PC', 'piano cottura'], forno_sotto: ['FORNO', 'forno sotto il piano'], base: ['', 'base'], cassettiera: ['CASS', 'cassettiera'], estraibile: ['E', 'estraibile'], angolo: ['ANG', 'angolo'], frigo_sottotop: ['FRIGO', 'frigo sottotop'], colonna_frigo: ['FRIGO', 'colonna frigo'], colonna_forno: ['FORNO', 'colonna forno'], colonna_dispensa: ['DISP', 'colonna dispensa'], raccordo: ['', 'raccordo'], base_sospesa: ['', 'base sospesa'], colonna_giorno: ['COL', 'colonna soggiorno'], spazio: ['', 'parete libera'] };
   Object.keys(TIPI).forEach(function (k) { TIPI[k] = [TX.tipiShort[k] != null ? TX.tipiShort[k] : TIPI[k][0], TX.tipi[k] || TIPI[k][1]]; });
   var samplePromise = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('sample').catch(function () { return null; }) : Promise.resolve(null);
 
@@ -1300,6 +1377,25 @@ section[id] { scroll-margin-top: 90px; }
   function label(x, y, txt, cls) { var t = add(el('text', { x: x, y: y, 'text-anchor': 'middle' }, cls || 'kml')); t.textContent = txt; return t; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  var PC = {"base": [[30, "Base 1 anta", "2040BA"], [40, "Base 1 anta", "2050BA"], [45, "Base 1 anta", "2060BA"], [60, "Base 1 anta", "2080BA"], [80, "Base 2 ante", "2100BA"], [90, "Base 2 ante", "2110BA"], [120, "Base 2 ante", "2115BA"]], "cassettiera": [[30, "Base 4 cassetti", "2191BA"], [40, "Base 4 cassetti", "2161BA"], [45, "Base 4 cassetti", "2171BA"], [60, "Base 4 cassetti", "2181BA"], [75, "Base 4 cassetti", "2315BA"], [90, "Base 4 cassetti", "2141BA"], [120, "Base 4 cassetti", "2131BA"]], "estraibile": [[15, "Base estraibile BASIC", "2886BA"], [30, "Base estraibile BASIC", "2896BA"]], "lavello": [[45, "Base lavello 1 anta", "3252BA"], [60, "Base lavello 1 anta", "3256BA"], [80, "Base lavello 2 ante", "3271BA"], [90, "Base lavello 2 ante", "3280BA"], [120, "Base lavello 2 ante", "3300BA"]], "lavastoviglie": [[45, "Anta lavastoviglie a scomparsa totale", "2471BA"], [60, "Anta lavastoviglie a scomparsa totale", "2476BA"]], "piano_cottura": [[60, "Base 2 cestoni (sotto piano cottura)", "2151BA"], [75, "Base 2 cestoni (sotto piano cottura)", "2317BA"], [90, "Base 2 cestoni (sotto piano cottura)", "2152BA"], [120, "Base 2 cestoni (sotto piano cottura)", "2153BA"]], "forno_sotto": [[60, "Base per piano cottura e forno", "4302BA"], [90, "Base per piano cottura e forno", "4313BA"]], "frigo_sottotop": [[60, "Base per frigo o congelatore sottotop", "2492BA"]], "angolo": [[97, "Base angolo 1 anta (anta 30)", "3340BA"], [107, "Base angolo 1 anta (anta 40)", "3342BA"], [112, "Base angolo 1 anta (anta 45)", "3344BA"], [127, "Base angolo 1 anta (anta 60)", "3346BA"]], "colonna_frigo": [[60, "Colonna per frigo H. 216", "5457CO"], [75, "Colonna per frigo 400 lt H. 216", "5446CO"]], "colonna_forno": [[60, "Colonna per forno H. 216", "5080CO"], [75, "Colonna per forno H. 216", "5683CO"], [90, "Colonna per forno H. 216", "5081CO"]], "colonna_dispensa": [[30, "Colonna 1 anta intera H. 216", "5106CO"], [45, "Colonna 1 anta intera H. 216", "5107CO"], [60, "Colonna 1 anta intera H. 216", "5108CO"], [75, "Colonna 1 anta intera H. 216", "5121CO"], [90, "Colonna 2 ante intere H. 216", "5111CO"]], "base_sospesa": [[60, "Base sospesa H. 36 prof. 35 con ribalta", "3591BA"], [75, "Base sospesa H. 36 prof. 35 con ribalta", "2329BA"], [90, "Base sospesa H. 36 prof. 35 con ribalta", "3592BA"], [120, "Base sospesa H. 36 prof. 35 con ribalta", "3593BA"]], "colonna_giorno": [[30, "Colonna H. 204 prof. 35 1 anta intera", "5024CO"], [45, "Colonna H. 204 prof. 35 1 anta intera", "5025CO"], [60, "Colonna H. 204 prof. 35 1 anta intera", "5026CO"], [75, "Colonna H. 204 prof. 35 1 anta intera", "5631CO"], [90, "Colonna H. 204 prof. 35 2 ante intere", "5028CO"]]};
+  function pcFit(mods) {
+    var out = [];
+    mods.forEach(function (m) {
+      var list = PC[m.t];
+      if (!list || list.some(function (x) { return x[0] === m.w; })) { out.push(m); return; }
+      var fit = list.filter(function (x) { return x[0] <= m.w; }).pop();
+      if (!fit) { out.push(m); return; }
+      out.push({ t: m.t, w: fit[0] });
+      out.push({ t: 'raccordo', w: m.w - fit[0] });
+    });
+    return out;
+  }
+  function pcLine(m) {
+    if (m.t === 'raccordo') return 'Riempitivo ' + m.w + ' cm';
+    var x = (PC[m.t] || []).filter(function (y) { return y[0] === m.w; })[0];
+    if (m.t === 'spazio') return 'Parete libera ' + m.w + ' cm';
+    return x ? x[1] + ' L. ' + x[0] + ' (' + x[2] + ')' : m.t.replace(/_/g, ' ') + ' ' + m.w + ' cm (fuori listino)';
+  }
   function normRow(r, nome) {
     if (!r || !Array.isArray(r.moduli)) return null;
     var mods = r.moduli.slice(0, 24).map(function (m) {
@@ -1308,12 +1404,19 @@ section[id] { scroll-margin-top: 90px; }
       var w = Math.round(Number(m && m.larghezza) || 0);
       return { t: t, w: w };
     }).filter(function (m) { return m.w >= 5 && m.w <= 300; });
+    mods = pcFit(mods);
     if (!mods.length) return null;
     var sum = mods.reduce(function (a, m) { return a + m.w; }, 0);
     var L = Math.round(Number(r.lunghezza) || sum);
     if (L > sum) mods.push({ t: 'raccordo', w: L - sum });
     if (L < sum) L = sum;
-    return { nome: String(r.nome || nome).slice(0, 40), L: L, mods: mods };
+    var fin = null, fr = r.finestra;
+    if (fr && typeof fr === 'object') {
+      var fw = Math.round(Number(fr.larghezza) || 0), fd = Math.round(Number(fr.da));
+      if (!(fd >= 0)) fd = Math.round((L - fw) / 2);
+      if (fw >= 40 && fw <= 300) { fd = Math.max(0, Math.min(fd, L - fw)); if (fd + fw <= L) fin = { da: fd, w: fw }; }
+    }
+    return { nome: String(r.nome || nome).slice(0, 40), L: L, mods: mods, fin: fin };
   }
   function normalize(p) {
     if (!p || typeof p !== 'object') throw { code: 'invalid_json' };
@@ -1321,20 +1424,92 @@ section[id] { scroll-margin-top: 90px; }
     (Array.isArray(p.pareti) ? p.pareti.slice(0, 2) : []).forEach(function (r, i) { var n = normRow(r, ''); if (n) { n.kind = 'parete'; n.nome = i ? TX.wallB : TX.wallA; rows.push(n); } });
     var pen = normRow(p.penisola, ''); if (pen) { pen.kind = 'penisola'; pen.nome = TX.pen; rows.push(pen); }
     var isl = normRow(p.isola, ''); if (isl) { isl.kind = 'isola'; isl.nome = TX.isl; rows.push(isl); }
+    var sg = p.soggiorno && typeof p.soggiorno === 'object' ? normRow(p.soggiorno, '') : null, dvn = null;
+    if (sg) {
+      sg.mods.forEach(function (m) { if (['base_sospesa', 'colonna_giorno', 'spazio', 'raccordo'].indexOf(m.t) < 0) m.t = 'spazio'; });
+      sg.kind = 'soggiorno'; sg.nome = TX.living; sg.tv = p.soggiorno.tv !== false; rows.push(sg);
+      var dv = p.divano;
+      if (dv && typeof dv === 'object') {
+        var dl = Math.round(Number(dv.lunghezza)) || (sg.L - 60);
+        dvn = { forma: ['lineare', 'penisola-dx', 'penisola-sx'].indexOf(dv.forma) >= 0 ? dv.forma : 'lineare', L: Math.max(160, Math.min(dl, 360)) };
+      }
+    }
     if (!rows.length) throw { code: 'invalid_json' };
     return {
       titolo: (String(p.titolo || '').replace(/\s*(?:[·\-–—,(]|\b(?:da|di|de|of|von|din)\b)?\s*\d+(?:[.,]\d+)?\s*(?:cm|m|metri|metres?|meters?|mètres?|Meter|metri)\b\)?/gi, '').trim() || TX.titleFallback).slice(0, 90),
       rows: rows,
+      divano: dvn,
       spiegazione: String(p.spiegazione || '').slice(0, 600),
       consigli: (Array.isArray(p.consigli) ? p.consigli : []).slice(0, 3).map(function (c) { return String(c).slice(0, 160); })
     };
   }
 
+
+  // ---- open space: parete del soggiorno e divano ----
+  function livingParts(row) {
+    var s = 0, mods = row.mods.map(function (m) { var o = { t: m.t, w: m.w, s: s }; s += m.w; return o; });
+    var tv = null;
+    if (row.tv) {
+      var bases = mods.filter(function (m) { return m.t === 'base_sospesa'; });
+      if (bases.length) {
+        var g0 = bases[0].s, g1 = bases[bases.length - 1].s + bases[bases.length - 1].w, mid = (g0 + g1) / 2, w = Math.min(150, (g1 - g0) - 10);
+        if (w >= 60) tv = { s0: mid - w / 2, s1: mid + w / 2 };
+      }
+    }
+    return { mods: mods, tv: tv };
+  }
+  function drawLiving(row, y, k) {
+    var W = row.L * k, x0 = (1000 - W) / 2, v = 0.9, yF = y + 16 + 216 * v, P = livingParts(row);
+    function Y(h) { return yF - h * v; }
+    P.mods.forEach(function (m) {
+      var x = x0 + m.s * k, w = m.w * k;
+      if (m.t === 'base_sospesa') {
+        rect(x, Y(66), w, 36 * v, 'kl');
+        line('M' + (x + w / 2 - 10) + ' ' + (Y(66) + 8) + ' L' + (x + w / 2 + 10) + ' ' + (Y(66) + 8), 'kl');
+        if (!(P.tv && Math.min(m.s + m.w, P.tv.s1) - Math.max(m.s, P.tv.s0) > 5)) rect(x, Y(196), w, 36 * v, 'kl thin');
+      } else if (m.t === 'colonna_giorno') {
+        rect(x, Y(204), w, 204 * v, 'kl col');
+        line('M' + (x + w - 10) + ' ' + Y(120) + ' L' + (x + w - 10) + ' ' + Y(96), 'kl');
+      }
+    });
+    if (P.tv) {
+      var tx = x0 + P.tv.s0 * k, tw = (P.tv.s1 - P.tv.s0) * k;
+      rect(tx, Y(165), tw, 70 * v, 'kl');
+      rect(tx + 4, Y(161), tw - 8, 62 * v, 'kl thin');
+      label(tx + tw / 2, Y(130), 'TV');
+    }
+    line('M30 ' + (yF + 8) + ' L970 ' + (yF + 8), 'kl thin');
+    label(500, yF + 58, row.nome.toUpperCase(), 'kqt');
+    return yF + 76 - y;
+  }
+  function living3(S, xs, row) {
+    var P = livingParts(row);
+    function bx(s0, s1, y0, y1, z0, z1, kind) { var b = { x0: xs + s0, x1: xs + s1, y0: y0, y1: y1, z0: z0, z1: z1, kind: kind, deco: [] }; S.boxes.push(b); return b; }
+    P.mods.forEach(function (m) {
+      if (m.t === 'base_sospesa') {
+        bx(m.s, m.s + m.w, 30, 66, 0, 35, 'base');
+        if (!(P.tv && Math.min(m.s + m.w, P.tv.s1) - Math.max(m.s, P.tv.s0) > 5)) bx(m.s, m.s + m.w, 160, 196, 0, 35, 'up');
+      } else if (m.t === 'colonna_giorno') bx(m.s, m.s + m.w, 0, 204, 0, 35, 'col');
+    });
+    if (P.tv) bx(P.tv.s0, P.tv.s1, 95, 165, 0, 5, 'tv');
+  }
+  async function withSofa(np) {
+    if (!np.divano || !window.CHSofa) return;
+    try { await window.CHSofa.load(); np.sofa = window.CHSofa.cerca(np.divano.forma, np.divano.L, 0, 1)[0] || null; } catch (e) {}
+  }
   function drawRow(row, y, k) {
+    if (row.kind === 'soggiorno') return drawLiving(row, y, k);
     var W = row.L * k, x0 = (1000 - W) / 2, x = x0;
     var wall = row.kind === 'parete';
     var wt = y + 16, wb = wt + 84, top = wall ? wt + 156 : y + 24, bot = top + 90;
-    var runStart = null;
+    var runStart = null, fin = wall ? row.fin : null;
+    function underWin(s, w) { return fin && Math.min(s + w, fin.da + fin.w) - Math.max(s, fin.da) > 5; }
+    if (fin) {
+      var fx = x0 + fin.da * k, fwp = fin.w * k, fy0 = wt + 4, fy1 = top - 30;
+      rect(fx, fy0, fwp, fy1 - fy0, 'kl win');
+      line('M' + (fx + fwp / 2) + ' ' + fy0 + ' L' + (fx + fwp / 2) + ' ' + fy1, 'kl win thin');
+      line('M' + (fx - 6) + ' ' + (fy1 + 4) + ' L' + (fx + fwp + 6) + ' ' + (fy1 + 4), 'kl win');
+    }
     function closeRun(xe) { if (runStart !== null) { line('M' + (runStart - (runStart === x0 ? 6 : 0)) + ' ' + (top - 4) + ' L' + (xe + (row.kind === 'parete' ? 0 : 0)) + ' ' + (top - 4), 'kl'); runStart = null; } }
     row.mods.forEach(function (m) {
       var w = m.w * k, col = m.t.indexOf('colonna_') === 0;
@@ -1371,7 +1546,7 @@ section[id] { scroll-margin-top: 90px; }
             line('M' + (x + hx) + ' ' + (top + 12) + ' L' + (x + hl) + ' ' + (top + 12), 'kl');
           }
           if (m.t === 'lavello') { var c = x + w / 2; line('M' + (c - 6) + ' ' + (top - 4) + ' L' + (c - 6) + ' ' + (top - 30) + ' Q' + (c - 6) + ' ' + (top - 38) + ' ' + (c + 4) + ' ' + (top - 38) + ' L' + (c + 14) + ' ' + (top - 38), 'kl'); }
-          if (wall && m.t !== 'piano_cottura' && m.w >= 30) { rect(x, wt, w, wb - wt, 'kl thin'); line('M' + (x + hx) + ' ' + (wb - 12) + ' L' + (x + hl) + ' ' + (wb - 12), 'kl thin'); }
+          if (wall && m.t !== 'piano_cottura' && m.w >= 30 && !underWin((x - x0) / k, m.w)) { rect(x, wt, w, wb - wt, 'kl thin'); line('M' + (x + hx) + ' ' + (wb - 12) + ' L' + (x + hl) + ' ' + (wb - 12), 'kl thin'); }
         }
       }
       if (m.w >= 30 && TIPI[m.t][0]) label(x + w / 2, bot - 12, TIPI[m.t][0]);
@@ -1397,24 +1572,30 @@ section[id] { scroll-margin-top: 90px; }
     aiTitle.textContent = plan.titolo;
     wallComp.innerHTML = plan.rows.map(function (r) {
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(TIPI[m.t][1]); }).join(' · ') + '</p>';
-    }).join('');
+    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
+    window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
+      var nIt = 0; return ({ parete: 'Parete', penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind) + (r.kind === 'parete' ? ' ' + (plan.rows.indexOf(r) ? 'B' : 'A') : '') + ' ' + r.L + ' cm' + (r.fin ? ' [finestra da ' + r.fin.da + ' cm, larga ' + r.fin.w + ' cm]' : '') + ': ' + r.mods.map(pcLine).join(' + ');
+    }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno'; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
+      (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '');
     aiExpl.textContent = plan.spiegazione;
     aiTips.innerHTML = plan.consigli.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
     aiTips.hidden = !plan.consigli.length;
     var summary = plan.rows.map(function (r) { return r.nome + ': ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return TIPI[m.t][1]; }).join(', '); }).join('. ');
+    if (plan.sofa) summary += '. ' + TX.sofa + ': Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' ' + plan.sofa.lati[0].L + ' cm';
     var note = aiDesc.value.trim();
     wallCta.setAttribute('data-prefill', TX.prefillPlan.replace('{t}', function () { return plan.titolo; }).replace('{s}', function () { return summary; }) + (note ? TX.notes.replace('{n}', function () { return note; }) : ''));
     show3d(plan);
   }
 
-  function buildPrompt(len, f, desc) {
-    return PROMPT.replace('{LEN}', len ? len + ' cm' : 'non indicata').replace('{FORMA}', f).replace('{LINGUA}', TX.aiLang).replace('{DESC}', function () { return desc || 'nessuna descrizione'; });
+  function buildPrompt(len, f, desc, sogg) {
+    return PROMPT.replace('{LEN}', len ? len + ' cm' : 'non indicata').replace('{SOGG}', sogg ? sogg + ' cm' : 'non indicata').replace('{FORMA}', f).replace('{LINGUA}', TX.aiLang).replace('{DESC}', function () { return desc || 'nessuna descrizione'; });
   }
 
   formaBox.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () {
       forma = b.getAttribute('data-forma');
       formaBox.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      document.getElementById('ai-sogg-row').hidden = forma !== 'Open space';
     });
   });
 
@@ -1449,20 +1630,25 @@ section[id] { scroll-margin-top: 90px; }
     if (!(len >= 60 && len <= 1500)) len = 0;
     var desc = aiDesc.value.trim().slice(0, 1500);
     if (!len && desc.length < 8) { fail(TX.needInput); return; }
+    var sogg = parseInt(document.getElementById('ai-sogg').value, 10);
+    if (forma === 'Open space' && !(sogg >= 150 && sogg <= 1200)) { fail(TX.needSogg); return; }
+    if (forma !== 'Open space') sogg = 0;
     wallCta.setAttribute('data-prefill', TX.prefillStart + ' ' + (len ? TX.wallLen.replace('{n}', len) + ' ' : '') + desc);
     ctl = new AbortController();
     setBusy(true, TX.busy);
     try {
       var sample = await samplePromise, plan;
       if (sample) {
-        plan = await sample.json(buildPrompt(len, forma, desc), { signal: ctl.signal, cache: false });
+        plan = await sample.json(buildPrompt(len, forma, desc, sogg), { signal: ctl.signal, cache: false });
       } else {
         if (!useAiQuota()) throw { code: 'daily_limit' };
-        var r = await fetch('/api/progetta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lunghezza: len, forma: forma, descrizione: desc, lingua: TX.lang }), signal: ctl.signal });
+        var r = await fetch('/api/progetta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lunghezza: len, forma: forma, soggiorno: sogg, descrizione: desc, lingua: TX.lang }), signal: ctl.signal });
         if (!r.ok) throw { code: r.status === 429 ? 'rate_limited' : 'unavailable' };
         plan = await r.json();
       }
-      render(normalize(plan), TX.tagYours);
+      var np = normalize(plan);
+      await withSofa(np);
+      render(np, TX.tagYours);
       setBusy(false, '');
       aiOut.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
@@ -1544,7 +1730,7 @@ section[id] { scroll-margin-top: 90px; }
       hz(143, s + 7, s + w - 7); vt(hx, 160, 190); hz(84, s + w / 2 - 7, s + w / 2 + 7);
     } else { hz(114, s, s + w, 'thin'); vt(hx, 124, 150); vt(hx, 80, 104); }
   }
-  function upper3(S, R, g) {
+  function upper3(S, R, g, fin) {
     var grp = null, F = R.F;
     function flush() {
       if (!grp) return;
@@ -1564,7 +1750,7 @@ section[id] { scroll-margin-top: 90px; }
         box3(S, R, mid - 14, mid + 14, 0, 26, HW + 6, HH, 'hood');
         return;
       }
-      if (m.w < 30 || m.t === 'raccordo') { flush(); return; }
+      if (m.w < 30 || m.t === 'raccordo' || (fin && Math.min(m.s + m.w, fin.da + fin.w) - Math.max(m.s, fin.da) > 5)) { flush(); return; }
       if (!grp) grp = { s0: m.s, mods: [] };
       grp.mods.push(m); grp.s1 = m.s + m.w;
     });
@@ -1619,15 +1805,21 @@ section[id] { scroll-margin-top: 90px; }
         var t = box3(S, R, g.s0, g.s1, wall ? 0 : -30, 60, HB, HT, 'top');
         dec(b, R.F, [R.P(g.s0, HP, 60), R.P(g.s1, HP, 60)], 'thin');
         g.mods.forEach(function (m, i) { if (i) dec(b, R.F, [R.P(m.s, HP, 60), R.P(m.s, HB, 60)]); baseDet(b, t, R, m); });
-        if (wall) { var n0 = S.boxes.length; upper3(S, R, g); if (S.boxes.length > n0) tall = true; }
+        if (wall) { var n0 = S.boxes.length; upper3(S, R, g, row.fin); if (S.boxes.length > n0) tall = true; }
       }
     });
+    if (wall && row.fin) {
+      var f0 = row.fin.da, f1 = row.fin.da + row.fin.w, fm = (f0 + f1) / 2, WY0 = 105, WY1 = 215;
+      S.wins.push([R.P(f0, WY0, 0), R.P(f1, WY0, 0), R.P(f1, WY1, 0), R.P(f0, WY1, 0), R.P(f0, WY0, 0)]);
+      S.wins.push([R.P(fm, WY0, 0), R.P(fm, WY1, 0)]);
+      S.wins.push([R.P(f0 - 4, WY0 - 2, 0), R.P(f0 - 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 0)]);
+    }
     if (QUOTE) runDims(S, R, row, kind, tall ? HH : HT);
     return tall;
   }
 
   function build3d(plan) {
-    var S = { boxes: [], lines: [], labels: [], walls: [] };
+    var S = { boxes: [], lines: [], labels: [], walls: [], wins: [] };
     function pick(k) { for (var i = 0; i < plan.rows.length; i++) if (plan.rows[i].kind === k) return plan.rows[i]; return null; }
     var walls = plan.rows.filter(function (r) { return r.kind === 'parete'; });
     var A = walls[0] || null, B = walls[1] || null, pen = pick('penisola'), isl = pick('isola');
@@ -1665,6 +1857,16 @@ section[id] { scroll-margin-top: 90px; }
     }
     if (pen) { var sg = penLeft ? 1 : -1; addRun3(S, mkRun([xa + sg * 30, 0, zF], [0, 0, 1], [sg, 0, 0]), pen, 'pen'); }
     if (isl) { var xc = A ? LA / 2 : isl.L / 2; addRun3(S, mkRun([xc - isl.L / 2, 0, A ? zF + 170 : 60], [1, 0, 0], [0, 0, -1]), isl, 'isl'); }
+    var sog = pick('soggiorno');
+    if (sog) {
+      var xs = B ? -(140 + sog.L) : (A ? LA + 140 : 0);
+      S.walls.push([[xs - 30, 0, 0], [xs + sog.L + 30, 0, 0]], [[xs - 30, WALLH, 0], [xs + sog.L + 30, WALLH, 0]]);
+      living3(S, xs, sog);
+      if (plan.sofa && window.CHSofa) {
+        var sw = window.CHSofa.boxes(plan.sofa, { flip: true });
+        window.CHSofa.boxes(plan.sofa, { flip: true, x: xs + sog.L / 2 - sw.W / 2, z: 290 + sw.D }).boxes.forEach(function (b) { S.boxes.push(b); });
+      }
+    }
     // punti per l'inquadratura
     var pts = [];
     S.boxes.forEach(function (b) { [b.x0, b.x1].forEach(function (x) { [b.y0, b.y1].forEach(function (y) { [b.z0, b.z1].forEach(function (z) { pts.push([x, y, z]); }); }); }); });
@@ -1719,6 +1921,7 @@ section[id] { scroll-margin-top: 90px; }
     function pth(pts, z) { return 'M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + (z ? ' Z' : ''); }
     var out = [];
     S.walls.forEach(function (w) { out.push('<path class="k3w" d="' + pth(w.map(sc)) + '"/>'); });
+    S.wins.forEach(function (w) { out.push('<path class="k3win" d="' + pth(w.map(sc)) + '"/>'); });
     var info = S.boxes.map(function (b) {
       var l = 1e9, r = -1e9, t = 1e9, bt = -1e9;
       [b.x0, b.x1].forEach(function (x) { [b.y0, b.y1].forEach(function (y) { [b.z0, b.z1].forEach(function (z) { var q = sc([x, y, z]); l = Math.min(l, q[0]); r = Math.max(r, q[0]); t = Math.min(t, q[1]); bt = Math.max(bt, q[1]); }); }); });
@@ -1943,5 +2146,294 @@ section[id] { scroll-margin-top: 90px; }
 })();
 </script>
 
+<script>
+(function () {
+  /* Divani Samoa: calcolo composizioni (senza prezzi), pianta 2D, geometria e vista 3D.
+     Espone window.CHSofa per il progettista open space. */
+  var DTX = {"see3d": "Voir en 3D", "hint3d": "Faites glisser pour tourner", "busy": "Je cherche les compositions qui entrent…", "none": "Avec ces mesures, nous ne trouvons pas de composition toute prête : écrivez-nous et nous l'étudierons ensemble.", "need": "Indiquez l'espace disponible, entre 150 et 800 cm.", "needB": "Indiquez aussi la mesure du deuxième côté, entre 150 et 800 cm.", "err": "Impossible de charger les canapés pour le moment : réessayez dans un instant.", "p1": "1 pièce", "pn": "{n} pièces", "tot": "{L} cm", "totAng": "{A} × {B} cm", "cta": "Demander ce canapé", "note": "Compositions de canapés Samoa, aux mesures du catalogue. Nous les vérifions chez vous avant la commande.", "prefill": "J'aimerais le canapé {m} {f} de {L}. Mon espace fait {t}.", "forme": {"lineare": "droit", "angolo": "d'angle", "penisola-sx": "avec méridienne à gauche", "penisola-dx": "avec méridienne à droite"}};
+  var DATA = null, loading = null;
+  function load() {
+    if (DATA) return Promise.resolve(DATA);
+    if (!loading) loading = fetch('/samoa-divani.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { DATA = d; return d; });
+    return loading;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function depth(a) { var m = /\d+/.exec(String(a.P || '')); return m ? +m[0] : (a.k === 'penisola' || a.k === 'panchetta' || a.k === 'chaise' ? 170 : 100); }
+  function cap(s) { return String(s).toLowerCase().replace(/(^|[\s/.-])([a-zà-ü])/g, function (_, p, c) { return p + c.toUpperCase(); }); }
+
+  // ---- calcolo (adattato dall'app Preventivi, senza prezzi) ----
+  function pezzi(art) {
+    return {
+      full: art.filter(function (a) { return a.r === 'full' && a.k !== 'letto' && a.k !== 'penisola' && a.k !== 'panchetta'; }),
+      end: art.filter(function (a) { return a.r === 'end' && (!a.k || a.k === 'poltrona'); }),
+      speciale: art.filter(function (a) { return a.r === 'end' && (a.k === 'penisola' || a.k === 'panchetta'); }),
+      mid: art.filter(function (a) { return a.r === 'mid' && a.k !== 'chaise'; }),
+      corner: art.filter(function (a) { return a.r === 'corner'; })
+    };
+  }
+  function fileCentrali(mid, maxN) {
+    var res = [[]];
+    (function rec(start, cur) {
+      if (cur.length === maxN) return;
+      for (var i = start; i < mid.length; i++) { var nx = cur.concat([mid[i]]); res.push(nx); rec(i, nx); }
+    })(0, []);
+    return res;
+  }
+  function somma(l) { return l.reduce(function (s, x) { return s + x.a.L; }, 0); }
+  function stessoBracciolo(lista) {
+    var br = {};
+    lista.forEach(function (x) { var m = /^[A-Z]{2}(\d\d)\d{3}$/.exec(x.a.c); var k = x.a.br || (m && x.a.r === 'end' ? 'BR' + m[1] : null); if (k) br[k] = 1; });
+    return Object.keys(br).length <= 1;
+  }
+  function proponi(art, f, target, tB) {
+    var P = pezzi(art), res = [], file = fileCentrali(P.mid, 3);
+    function add(lista, lati, tipo) { if (stessoBracciolo(lista)) res.push({ pezzi: lista, lati: lati, tipo: tipo }); }
+    if (f === 'lineare') {
+      P.full.forEach(function (a) { add([{ a: a }], [{ L: a.L, t: target }], 'intero'); });
+      P.end.forEach(function (sx) { P.end.forEach(function (dx) {
+        if (sx.c > dx.c) return;
+        file.forEach(function (fl) { var l = [{ a: sx, lato: 'SX' }].concat(fl.map(function (m) { return { a: m }; }), [{ a: dx, lato: 'DX' }]); add(l, [{ L: somma(l), t: target }], 'componibile'); });
+      }); });
+    } else if (f === 'penisola-dx' || f === 'penisola-sx') {
+      var ls = f === 'penisola-dx' ? 'DX' : 'SX', ln = ls === 'DX' ? 'SX' : 'DX';
+      P.end.forEach(function (n) { P.speciale.forEach(function (sp) {
+        file.forEach(function (fl) {
+          var l = [{ a: n, lato: ln }].concat(fl.map(function (m) { return { a: m }; }), [{ a: sp, lato: ls }]);
+          if (ls === 'SX') l.reverse();
+          add(l, [{ L: somma(l), t: target }], sp.k);
+        });
+      }); });
+    } else if (f === 'angolo') {
+      P.corner.forEach(function (k) { P.end.forEach(function (ea) { P.end.forEach(function (eb) {
+        if (ea.c > eb.c) return;
+        file.forEach(function (fa) {
+          var LA = ea.L + fa.reduce(function (s, m) { return s + m.L; }, 0) + k.L;
+          if (Math.abs(LA - target) > 40 || LA > target) return;
+          file.forEach(function (fb) {
+            var LB = k.L + fb.reduce(function (s, m) { return s + m.L; }, 0) + eb.L;
+            if (Math.abs(LB - tB) > 40 || LB > tB) return;
+            add([{ a: ea, lato: 'SX' }].concat(fa.map(function (m) { return { a: m }; }), [{ a: k, lato: 'angolo' }], fb.map(function (m) { return { a: m }; }), [{ a: eb, lato: 'DX' }]),
+                [{ L: LA, t: target }, { L: LB, t: tB }], 'angolare');
+          });
+        });
+      }); }); });
+    }
+    res = res.filter(function (r) { return r.lati.every(function (l) { return l.L <= l.t && l.t - l.L <= 60; }); });
+    res.forEach(function (r) { r.scarto = r.lati.reduce(function (s, l) { return s + (l.t - l.L); }, 0); });
+    res.sort(function (a, b) { return (a.scarto - b.scarto) || (a.pezzi.length - b.pezzi.length); });
+    return res[0] || null;
+  }
+  function cerca(f, target, tB, max) {
+    var perModello = {};
+    DATA.forEach(function (a) { (perModello[a.m] = perModello[a.m] || []).push(a); });
+    var best = [];
+    Object.keys(perModello).forEach(function (m) { var r = proponi(perModello[m], f, target, tB); if (r) { r.modello = m; r.col = perModello[m][0].col; r.forma = f; best.push(r); } });
+    best.sort(function (a, b) { return (a.scarto - b.scarto) || (a.pezzi.length - b.pezzi.length) || (a.modello < b.modello ? -1 : 1); });
+    return best.slice(0, max || 6);
+  }
+  function codici(r) {
+    return r.pezzi.map(function (x) { return x.a.c + (x.lato && x.lato !== 'angolo' ? ' ' + x.lato : '') + ' ' + x.a.d + ' L. ' + x.a.L; }).join(' + ');
+  }
+
+  // ---- geometria: rettangoli in pianta (x verso destra, z in avanti; schienale a z = 0) ----
+  var ARM = 18, BACK = 22;
+  function layout(r) {
+    var R = []; // {x0,x1,z0,z1,t:'seat'|'back'|'arm', d}
+    function rect(x0, x1, z0, z1, t) { R.push({ x0: x0, x1: x1, z0: z0, z1: z1, t: t }); }
+    var pz = r.pezzi, ci = -1, x = 0;
+    pz.forEach(function (p, i) { if (p.lato === 'angolo') ci = i; });
+    var A = ci < 0 ? pz : pz.slice(0, ci);
+    A.forEach(function (p) {
+      var a = p.a, d = depth(a), L = a.L, ad = Math.min(d, 100);
+      var armL = a.r === 'full' || (p.lato === 'SX' && a.k !== 'panchetta'), armR = a.r === 'full' || (p.lato === 'DX' && a.k !== 'panchetta');
+      if (a.k === 'penisola' || a.k === 'panchetta') ad = d;
+      rect(x, x + L, 0, BACK, 'back');
+      var s0 = x, s1 = x + L;
+      if (armL) { rect(x, x + ARM, BACK, ad, 'arm'); s0 = x + ARM; }
+      if (armR) { rect(x + L - ARM, x + L, BACK, ad, 'arm'); s1 = x + L - ARM; }
+      rect(s0, s1, BACK, d, 'seat');
+      x += L;
+    });
+    if (ci >= 0) {
+      var k = pz[ci].a, Lc = k.L, xr = x + Lc;
+      rect(x, xr, 0, BACK, 'back');
+      rect(xr - BACK, xr, BACK, Lc, 'back');
+      rect(x, xr - BACK, BACK, Lc, 'seat');
+      var z = Lc;
+      pz.slice(ci + 1).forEach(function (p) {
+        var a = p.a, d = depth(a), L = a.L;
+        rect(xr - BACK, xr, z, z + L, 'back');
+        var e0 = z, e1 = z + L;
+        if (p.lato === 'DX' || a.r === 'full') { rect(xr - Math.min(d, 100), xr - BACK, z + L - ARM, z + L, 'arm'); e1 = z + L - ARM; }
+        rect(xr - d, xr - BACK, e0, e1, 'seat');
+        z += L;
+      });
+    }
+    var W = 0, D = 0;
+    R.forEach(function (q) { W = Math.max(W, q.x1); D = Math.max(D, q.z1); });
+    return { rects: R, W: W, D: D };
+  }
+  var HGT = { seat: 44, back: 84, arm: 62 };
+  // scatole 3D: opts {x, z, flip} — flip = divano rivolto verso -z (schienale lontano dalla parete)
+  function boxes(r, o) {
+    o = o || {};
+    var lay = layout(r), out = [];
+    lay.rects.forEach(function (q) {
+      var x0 = q.x0, x1 = q.x1, z0 = q.z0, z1 = q.z1;
+      if (o.flip) { var nx0 = lay.W - x1, nx1 = lay.W - x0, nz0 = -z1, nz1 = -z0; x0 = nx0; x1 = nx1; z0 = nz0; z1 = nz1; }
+      out.push({ x0: (o.x || 0) + x0, x1: (o.x || 0) + x1, y0: 0, y1: HGT[q.t], z0: (o.z || 0) + z0, z1: (o.z || 0) + z1, kind: 'sofa ' + q.t, deco: [] });
+    });
+    return { boxes: out, W: lay.W, D: lay.D };
+  }
+
+  function plan(r) {
+    var lay = layout(r), pad = 8;
+    var s = '<svg viewBox="' + (-pad) + ' ' + (-pad) + ' ' + (lay.W + 2 * pad) + ' ' + (lay.D + 2 * pad) + '" aria-hidden="true" preserveAspectRatio="xMidYMid meet">';
+    lay.rects.forEach(function (q) { s += '<rect x="' + q.x0 + '" y="' + q.z0 + '" width="' + (q.x1 - q.x0) + '" height="' + (q.z1 - q.z0) + '" rx="5" class="kl' + (q.t === 'seat' ? '' : ' thin') + '"/>'; });
+    return s + '</svg>';
+  }
+
+  // ---- mini motore 3D (stesso metodo del progettista cucine) ----
+  var FACES = [
+    { k: '+x', n: [1, 0, 0], v: function (b) { return [[b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x1, b.y1, b.z1], [b.x1, b.y0, b.z1]]; } },
+    { k: '-x', n: [-1, 0, 0], v: function (b) { return [[b.x0, b.y0, b.z0], [b.x0, b.y0, b.z1], [b.x0, b.y1, b.z1], [b.x0, b.y1, b.z0]]; } },
+    { k: '+y', n: [0, 1, 0], v: function (b) { return [[b.x0, b.y1, b.z0], [b.x0, b.y1, b.z1], [b.x1, b.y1, b.z1], [b.x1, b.y1, b.z0]]; } },
+    { k: '+z', n: [0, 0, 1], v: function (b) { return [[b.x0, b.y0, b.z1], [b.x1, b.y0, b.z1], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]]; } },
+    { k: '-z', n: [0, 0, -1], v: function (b) { return [[b.x0, b.y0, b.z0], [b.x0, b.y1, b.z0], [b.x1, b.y1, b.z0], [b.x1, b.y0, b.z0]]; } }
+  ];
+  var LIGHT = [-0.6, 0, 0.8];
+  function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function cmp3(a, b, cam) {
+    var A = [a.x0, a.x1, a.y0, a.y1, a.z0, a.z1], B = [b.x0, b.x1, b.y0, b.y1, b.z0, b.z1];
+    for (var k = 0; k < 3; k++) {
+      var c = cam[k];
+      if (Math.abs(c) < 1e-6) continue;
+      if (A[2 * k + 1] <= B[2 * k] + 0.01) return c > 0 ? -1 : 1;
+      if (B[2 * k + 1] <= A[2 * k] + 0.01) return c > 0 ? 1 : -1;
+    }
+    return 0;
+  }
+  function order3(B, I, cam) {
+    var n = B.length, aft = [], deg = [], used = [], res = [], i, j;
+    for (i = 0; i < n; i++) { aft.push([]); deg.push(0); }
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+      if (I[i].r <= I[j].l || I[j].r <= I[i].l || I[i].b <= I[j].t || I[j].b <= I[i].t) continue;
+      var c = cmp3(B[i], B[j], cam) || (I[i].d < I[j].d ? -1 : 1);
+      if (c < 0) { aft[i].push(j); deg[j]++; } else { aft[j].push(i); deg[i]++; }
+    }
+    while (res.length < n) {
+      var p = -1;
+      for (i = 0; i < n; i++) if (!used[i] && deg[i] <= 0 && (p < 0 || I[i].d < I[p].d)) p = i;
+      if (p < 0) for (i = 0; i < n; i++) if (!used[i] && (p < 0 || I[i].d < I[p].d)) p = i;
+      used[p] = 1; res.push(p);
+      aft[p].forEach(function (q) { deg[q]--; });
+    }
+    return res;
+  }
+  function viewer(svg) {
+    var V = { yaw: -0.55, pitch: 0.5, B: [], floor: null };
+    function draw() {
+      var W = Math.round(svg.parentNode.clientWidth || 320), H = Math.round(Math.max(220, Math.min(420, W * 0.56)));
+      if (!V.B.length) { svg.innerHTML = ''; return; }
+      var ca = Math.cos(V.yaw), sa = Math.sin(V.yaw), cb = Math.cos(V.pitch), sb = Math.sin(V.pitch), cam = [-sa * cb, sb, ca * cb];
+      function pr(p) { var x1 = p[0] * ca + p[2] * sa, z1 = -p[0] * sa + p[2] * ca; return [x1, -(p[1] * cb - z1 * sb), p[1] * sb + z1 * cb]; }
+      var pts = []; V.B.forEach(function (b) { [b.x0, b.x1].forEach(function (x) { [b.y0, b.y1].forEach(function (y) { [b.z0, b.z1].forEach(function (z) { pts.push([x, y, z]); }); }); }); });
+      var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; pts.forEach(function (p) { for (var k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } });
+      var pv = pr([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]), mx = 1, my = 1;
+      pts.forEach(function (p) { var q = pr(p); mx = Math.max(mx, Math.abs(q[0] - pv[0])); my = Math.max(my, Math.abs(q[1] - pv[1])); });
+      var k = Math.min((W / 2 - 16) / mx, (H / 2 - 14) / my);
+      function sc(p) { var q = pr(p); return [W / 2 + (q[0] - pv[0]) * k, H / 2 + (q[1] - pv[1]) * k, q[2]]; }
+      function pth(ps) { return 'M' + ps.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z'; }
+      var info = V.B.map(function (b) {
+        var l = 1e9, r = -1e9, t = 1e9, bt = -1e9;
+        [b.x0, b.x1].forEach(function (x) { [b.y0, b.y1].forEach(function (y) { [b.z0, b.z1].forEach(function (z) { var q = sc([x, y, z]); l = Math.min(l, q[0]); r = Math.max(r, q[0]); t = Math.min(t, q[1]); bt = Math.max(bt, q[1]); }); }); });
+        return { l: l, r: r, t: t, b: bt, d: sc([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, (b.z0 + b.z1) / 2])[2] };
+      });
+      var out = ['<path class="k3w" d="' + pth([[lo[0] - 20, 0, lo[2] - 20], [hi[0] + 20, 0, lo[2] - 20], [hi[0] + 20, 0, hi[2] + 20], [lo[0] - 20, 0, hi[2] + 20]].map(sc)) + '"/>'];
+      order3(V.B, info, cam).forEach(function (i) {
+        var b = V.B[i];
+        FACES.forEach(function (F) {
+          if (dot3(F.n, cam) <= 1e-4) return;
+          var sh = F.k === '+y' ? 't' : dot3(F.n, LIGHT) > 0 ? 'l' : 's';
+          out.push('<path class="k3f ' + sh + ' ' + b.kind + '" d="' + pth(F.v(b).map(sc)) + '"/>');
+        });
+      });
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      svg.innerHTML = out.join('');
+    }
+    var drag = null;
+    svg.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, a: V.yaw, b: V.pitch, id: e.pointerId, touch: e.pointerType !== 'mouse' }; try { svg.setPointerCapture(e.pointerId); } catch (err) {} });
+    svg.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      V.yaw = Math.max(-1.6, Math.min(1.6, drag.a + (e.clientX - drag.x) * 0.008));
+      if (!drag.touch) V.pitch = Math.max(0.1, Math.min(1.2, drag.b + (e.clientY - drag.y) * 0.006));
+      draw();
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { svg.addEventListener(ev, function () { drag = null; }); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { draw(); }).observe(svg.parentNode);
+    return { show: function (r) { V.B = boxes(r).boxes; V.yaw = -0.55; V.pitch = 0.5; draw(); } };
+  }
+
+  window.CHSofa = { load: load, cerca: function (f, t, tb, max) { return cerca(f, t, tb, max); }, boxes: boxes, codici: codici, cap: cap };
+
+  // ---- sezione divani ----
+  var form = document.getElementById('dv-form');
+  if (!form) return;
+  var lenIn = document.getElementById('dv-len'), lenB = document.getElementById('dv-lenb'), boxB = document.getElementById('dv-b');
+  var out = document.getElementById('dv-out'), status = document.getElementById('dv-status'), opener = document.getElementById('dv-open');
+  var view = document.getElementById('dv-3d'), viewTitle = document.getElementById('dv-3d-t'), V3 = viewer(document.getElementById('dv-k3'));
+  var formaBox = document.getElementById('dv-forma'), forma = 'lineare', LIST = [];
+  formaBox.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      forma = b.getAttribute('data-forma');
+      formaBox.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      boxB.hidden = forma !== 'angolo';
+    });
+  });
+  function misuraTxt(r) { return r.lati.length > 1 ? DTX.totAng.replace('{A}', r.lati[0].L).replace('{B}', r.lati[1].L) : DTX.tot.replace('{L}', r.lati[0].L); }
+  function select(i) {
+    var r = LIST[i];
+    out.querySelectorAll('.dv-card').forEach(function (c, j) { c.classList.toggle('on', j === i); });
+    view.hidden = false;
+    viewTitle.textContent = cap(r.modello) + ' · ' + misuraTxt(r);
+    V3.show(r);
+  }
+  function render(list) {
+    LIST = list;
+    if (!list.length) { view.hidden = true; out.innerHTML = '<p class="ai-status">' + esc(DTX.none) + '</p>'; return; }
+    var t = +lenIn.value, tb = +lenB.value;
+    out.innerHTML = list.map(function (r, i) {
+      var n = r.pezzi.length;
+      return '<article class="dv-card"><p class="eyebrow">' + esc(cap(r.col)) + '</p><h3>' + esc(cap(r.modello)) + '</h3>' +
+        '<button type="button" class="dv-plan" data-sel="' + i + '" aria-label="' + esc(DTX.see3d + ': ' + cap(r.modello)) + '">' + plan(r) + '</button>' +
+        '<p class="dv-meta">' + esc((n === 1 ? DTX.p1 : DTX.pn.replace('{n}', n)) + ' · ' + misuraTxt(r)) + '</p>' +
+        '<button class="btn btn-ghost dv-see" type="button" data-sel="' + i + '">' + esc(DTX.see3d) + '</button>' +
+        '<button class="btn btn-red" type="button" data-dv="' + i + '">' + esc(DTX.cta) + '</button></article>';
+    }).join('') + '<p class="note dv-note">' + esc(DTX.note) + '</p>';
+    out.querySelectorAll('[data-sel]').forEach(function (b) {
+      b.addEventListener('click', function () { select(+b.getAttribute('data-sel')); view.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    });
+    out.querySelectorAll('[data-dv]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = list[+b.getAttribute('data-dv')];
+        var spazio = forma === 'angolo' ? DTX.totAng.replace('{A}', t).replace('{B}', tb) : DTX.tot.replace('{L}', t);
+        opener.setAttribute('data-prefill', DTX.prefill.replace('{m}', cap(r.modello)).replace('{f}', DTX.forme[forma]).replace('{L}', misuraTxt(r)).replace('{t}', spazio));
+        window.__dvProg = 'Progettista divani Samoa: ' + cap(r.modello) + ' (' + r.col + '), ' + forma + ', ' + misuraTxt(r) + ' per spazio ' + spazio + ': ' + codici(r);
+        opener.click();
+      });
+    });
+    select(0);
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = Math.round(+lenIn.value), tb = Math.round(+lenB.value);
+    if (!(t >= 150 && t <= 800)) { status.textContent = DTX.need; lenIn.focus(); return; }
+    if (forma === 'angolo' && !(tb >= 150 && tb <= 800)) { status.textContent = DTX.needB; lenB.focus(); return; }
+    status.textContent = DTX.busy;
+    load().then(function () { status.textContent = ''; render(cerca(forma, t, tb)); view.scrollIntoView({ behavior: 'smooth', block: 'start' }); })
+      .catch(function () { status.textContent = DTX.err; });
+  });
+})();
+</script>
 </body>
 </html>
