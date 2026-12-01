@@ -1671,7 +1671,7 @@ section[id] { scroll-margin-top: 90px; }
     }
     var kf = F.kf || '';
     // cucina ad angolo scelta nel modulo: la Parete B c'è sempre
-    if (kf === 'Ad angolo' && walls[0] && !walls[1]) {
+    if ((kf === 'Ad angolo' || F.lenB) && walls[0] && !walls[1]) {
       var BL = F.lenB || 180, bm = [{ t: 'angolo', w: 97 }], brem = BL - 97;
       while (brem > 15) { var bb0 = (PC.base || []).filter(function (x) { return x[0] <= brem; }).pop(); if (!bb0) break; bm.push({ t: 'base', w: bb0[0] }); brem -= bb0[0]; }
       if (brem > 0) bm.push({ t: 'raccordo', w: brem });
@@ -1895,7 +1895,7 @@ section[id] { scroll-margin-top: 90px; }
           var sum = 0;
           for (var j = i; j < r.mods.length && free(j); j++) {
             sum += r.mods[j].w;
-            if (sum >= m.w) { if (!best || sum - m.w < best.ex) best = { r: r, i: i, n: j - i + 1, ex: sum - m.w }; break; }
+            if (sum >= m.w) { var sc = sum - m.w + (col && i > 0 && j < r.mods.length - 1 ? 500 : 0); if (!best || sc < best.sc) best = { r: r, i: i, n: j - i + 1, ex: sum - m.w, sc: sc }; break; }
           }
         }
       });
@@ -2073,7 +2073,7 @@ section[id] { scroll-margin-top: 90px; }
   function syncMore() {
     var os = forma === 'Open space', kf = curKf();
     document.getElementById('ai-os').hidden = !os;
-    document.getElementById('ai-lenb-f').hidden = kf !== 'Ad angolo';
+    document.getElementById('ai-lenb-f').hidden = !/^(Ad angolo|Con penisola|Con isola)$/.test(kf);
     document.getElementById('ai-plen-f').hidden = !(kf === 'Con penisola' || kf === 'Con isola');
     document.getElementById('ai-kx').hidden = !/^(Ad angolo|Con penisola|Con isola)$/.test(kf);
     document.getElementById('ai-ap').hidden = !(os || /^(Ad angolo|Con penisola|Con isola)$/.test(forma));
@@ -2081,7 +2081,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function syncWalls() {
     var kf = curKf(), opts = [['A', TX.apWalls.A]];
-    if (kf === 'Ad angolo') opts.push(['B', TX.apWalls.B]);
+    if (/^(Ad angolo|Con penisola|Con isola)$/.test(kf)) opts.push(['B', TX.apWalls.B]);
     if (forma === 'Open space') opts.push(['S', TX.apWalls.S]);
     apList.querySelectorAll('.ap-p').forEach(function (sel) {
       var v = sel.value;
@@ -2116,7 +2116,7 @@ section[id] { scroll-margin-top: 90px; }
   function numv(id, a, b) { var v = parseInt((document.getElementById(id) || {}).value, 10); return v >= a && v <= b ? v : 0; }
   function readForm() {
     var os = forma === 'Open space', kf = curKf(), F = { kf: /^(Lineare|Ad angolo|Con penisola|Con isola)$/.test(kf) ? kf : '' };
-    F.lenB = F.kf === 'Ad angolo' ? numv('ai-lenb', 60, 600) : 0;
+    F.lenB = /^(Ad angolo|Con penisola|Con isola)$/.test(F.kf) ? numv('ai-lenb', 60, 600) : 0;
     F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
     F.aps = document.getElementById('ai-ap').hidden ? [] : readAps();
     if (os) {
@@ -2136,7 +2136,7 @@ section[id] { scroll-margin-top: 90px; }
     var n = function (v, a, b) { v = Math.round(Number(v)); return v >= a && v <= b ? v : 0; }, p = [];
     var KF = { 'Lineare': 'lineare', 'Ad angolo': 'ad angolo', 'Con penisola': 'con penisola', 'Con isola': 'con isola' };
     if (KF[x.kf]) p.push('cucina ' + KF[x.kf]);
-    if (n(x.lenB, 60, 600)) p.push('seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
+    if (n(x.lenB, 60, 600)) p.push((x.kf === 'Con penisola' ? 'cucina a U: Parete A, Parete B e penisola; ' : x.kf === 'Con isola' ? 'cucina ad angolo con isola; ' : '') + 'seconda parete (Parete B) lunga ' + n(x.lenB, 60, 600) + ' cm');
     if (n(x.lenP, 90, 300)) p.push((x.kf === 'Con isola' ? 'isola' : 'penisola') + ' lunga ' + n(x.lenP, 90, 300) + ' cm');
     if (n(x.rl, 200, 3000) && n(x.rw, 200, 2000)) p.push('stanza ' + n(x.rl, 200, 3000) + ' x ' + n(x.rw, 200, 2000) + ' cm, ' + ({ fila: 'zone tutte in fila', fronte: "cucina e soggiorno uno di fronte all'altro", L: 'cucina e soggiorno a L' }[x.disp] || 'zone tutte in fila'));
     if (x.posti === 0) p.push('senza zona pranzo'); else if (n(x.posti, 2, 12)) p.push('zona pranzo con tavolo da ' + n(x.posti, 2, 12) + ' posti');
