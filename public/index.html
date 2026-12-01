@@ -964,7 +964,7 @@ section[id] { scroll-margin-top: 90px; }
             <p class="ai-status" id="ai-status" role="status" aria-live="polite"></p>
           </div>
         </form>
-        <form class="ai-form" id="lv-form" novalidate hidden><div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Passaggio 1: </span>La parete del soggiorno</h3><div class="ai-grid"><label class="f" for="lv-len"><span>Parete TV (cm)</span><input id="lv-len" type="number" inputmode="numeric" min="150" max="900" placeholder="es. 380"></label><label class="f" for="lv-dep"><span>Profondità della stanza (cm)</span><input id="lv-dep" type="number" inputmode="numeric" min="250" max="1500" placeholder="facoltativa"></label></div></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Passaggio 2: </span>Finestre e porte</h3><details class="pl-more"><summary>Finestre e porte (facoltativo)</summary><p class="note">Misura la distanza dall'angolo di sinistra, guardando la parete.</p><div class="ap-list" id="lv-ap-list"></div><div><button class="btn btn-ghost" type="button" id="lv-ap-add">+ Aggiungi finestra o porta</button></div></details></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Passaggio 3: </span>Cosa ti serve</h3><div class="ai-grid"><label class="f" for="lv-dv"><span>Divano</span><select id="lv-dv"><option value="penisola-dx">Penisola a destra</option><option value="penisola-sx">Penisola a sinistra</option><option value="lineare">Lineare</option><option value="">Senza divano</option></select></label></div><div class="chk-grid"><label class="chk" for="lv-col"><input type="checkbox" id="lv-col" checked><span>Colonne ai lati</span></label><label class="chk" for="lv-up"><input type="checkbox" id="lv-up" checked><span>Pensili sopra le basi</span></label></div></div></div><div class="ai-actions"><button class="btn btn-red" type="submit" id="lv-go">Progetta il mio soggiorno</button><p class="ai-status" id="lv-status" role="status" aria-live="polite"></p></div></form>
+        <form class="ai-form" id="lv-form" novalidate hidden><div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Passaggio 1: </span>La parete del soggiorno</h3><div class="ai-grid"><label class="f" for="lv-len"><span>Parete TV (cm)</span><input id="lv-len" type="number" inputmode="numeric" min="150" max="900" placeholder="es. 380"></label><label class="f" for="lv-dep"><span>Profondità della stanza (cm)</span><input id="lv-dep" type="number" inputmode="numeric" min="250" max="1500" placeholder="facoltativa"></label></div></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Passaggio 2: </span>Finestre e porte</h3><details class="pl-more"><summary>Finestre e porte (facoltativo)</summary><p class="note">Misura la distanza dall'angolo di sinistra, guardando la parete.</p><div class="ap-list" id="lv-ap-list"></div><div><button class="btn btn-ghost" type="button" id="lv-ap-add">+ Aggiungi finestra o porta</button></div></details></div></div><div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Passaggio 3: </span>Cosa ti serve</h3><div class="ai-grid"><label class="f" for="lv-dv"><span>Divano</span><select id="lv-dv"><option value="penisola-dx">Penisola a destra</option><option value="penisola-sx">Penisola a sinistra</option><option value="lineare">Lineare</option><option value="">Senza divano</option></select></label></div><div class="chk-grid"><label class="chk" for="lv-col"><input type="checkbox" id="lv-col" checked><span>Mobili alti ai lati</span></label><label class="chk" for="lv-up"><input type="checkbox" id="lv-up" checked><span>Pensili sopra i mobili bassi</span></label></div></div></div><div class="ai-actions"><button class="btn btn-red" type="submit" id="lv-go">Progetta il mio soggiorno</button><p class="ai-status" id="lv-status" role="status" aria-live="polite"></p></div></form>
         <div class="ai-out" id="ai-out">
           <div class="ai-head">
             <p class="eyebrow" id="ai-tag">Esempio</p>
@@ -2223,6 +2223,7 @@ section[id] { scroll-margin-top: 90px; }
     unavailable: 'Il progettista AI in questo momento non è attivo. Raccontaci la tua cucina con il pulsante "Richiedi il progetto con le misure" e la progettiamo noi.'
   };
   function useAiQuota() {
+    if (/deploy-preview|localhost|127\.0\.0\.1/.test(location.hostname)) return true; // link di prova: nessun limite giornaliero
     try {
       var today = new Date().toISOString().slice(0, 10), q = JSON.parse(localStorage.getItem('catahouse-ai') || '{}');
       if (q.d !== today) q = { d: today, n: 0 };
@@ -2319,7 +2320,7 @@ section[id] { scroll-margin-top: 90px; }
     var cols = example || document.getElementById('lv-col').checked, up = example || document.getElementById('lv-up').checked;
     var sg = { kind: 'soggiorno', nome: TX.living, L: L, mods: livingWall(0, L, false, !cols), tv: true, fin: null, noUp: !up, fins: example ? [] : lvAps(L) };
     if (sg.fins.length) freeLiving(sg);
-    var np = { titolo: TX.lvTitle, rows: [sg], divano: dvf ? { forma: dvf, L: Math.max(160, Math.min(L - 20, 360)) } : null, spiegazione: TX.lvExpl, consigli: [], tavolo: null, lroom: example ? 0 : depth };
+    var np = { titolo: TX.lvTitle, rows: [sg], divano: dvf ? { forma: dvf, L: Math.max(180, Math.min(L - 60, 300)) } : null, spiegazione: TX.lvExpl, consigli: [], tavolo: null, lroom: example ? 0 : depth };
     await withSofa(np);
     var tag = example ? TX.tagExample : TX.tagYours;
     aiDesc.value = '';
@@ -2562,7 +2563,7 @@ section[id] { scroll-margin-top: 90px; }
     tmp.pw.forEach(function (w) { S.pw.push({ a: map(w.a), b: map(w.b), t: w.t, n: mapDir(w.n) }); });
     var pTV = map([L / 2, 0, 5]), pSofa = map([L / 2, 0, dist]);
     if (sw) S.dims.push({ a: [pTV[0], pTV[2]], b: [pSofa[0], pSofa[2]], t: String(Math.round(dist - 5)) });
-    if (K.isl) S.dims.push({ a: [K.LA / 2 + K.isl.L / 2 + 30, 60], b: [K.LA / 2 + K.isl.L / 2 + 30, K.zF + 110], t: String(K.zF + 50) });
+    if (K.isl) { var ixe = (K.isl.x0 != null ? K.isl.x0 + K.isl.L : K.LA / 2 + K.isl.L / 2) + 30; S.dims.push({ a: [ixe, 60], b: [ixe, K.zF + 110], t: String(K.zF + 50) }); }
     // zona pranzo: davanti all'isola o alla cucina, oppure tra cucina e soggiorno, oppure al centro
     if (T) {
       var ext = 39, hx = T.L / 2 + (T.heads ? ext : 0);
@@ -2709,7 +2710,14 @@ section[id] { scroll-margin-top: 90px; }
       S.yaw0 = 0; S.pitch0 = 0.72;
     }
     if (pen) { var sg = penLeft ? 1 : -1; addRun3(S, mkRun([xa + sg * 30, 0, zF], [0, 0, 1], [sg, 0, 0]), pen, 'pen'); }
-    if (isl) { var xc = A ? LA / 2 : isl.L / 2; addRun3(S, mkRun([xc - isl.L / 2, 0, A ? zF + 170 : 60], [1, 0, 0], [0, 0, -1]), isl, 'isl'); }
+    if (isl) {
+      // isola staccata da tutte le pareti: almeno 100 cm di passaggio dalla parete di destra (e di sinistra nella U)
+      var ix0 = (A ? LA / 2 : isl.L / 2) - isl.L / 2;
+      if (B && ix0 + isl.L > cornerX - 60 - 100) ix0 = cornerX - 60 - 100 - isl.L;
+      if (Cw && ix0 < 60 + 100) ix0 = 60 + 100;
+      isl.x0 = ix0;
+      addRun3(S, mkRun([ix0, 0, A ? zF + 170 : 60], [1, 0, 0], [0, 0, -1]), isl, 'isl');
+    }
     var sog = pick('soggiorno'), sq = plan.tavolo && plan.tavolo.seq ? plan.tavolo : null;
     if (sog && plan.room) roomLayout(S, plan, sog, { A: A, B: B, LA: LA, cornerX: cornerX, isl: isl, pen: pen, zF: zF, bStart: bStart });
     else if (sog) {
@@ -3044,7 +3052,8 @@ section[id] { scroll-margin-top: 90px; }
     return {
       full: art.filter(function (a) { return a.r === 'full' && a.k !== 'letto' && a.k !== 'penisola' && a.k !== 'panchetta'; }),
       end: art.filter(function (a) { return a.r === 'end' && (!a.k || a.k === 'poltrona'); }),
-      speciale: art.filter(function (a) { return a.r === 'end' && (a.k === 'penisola' || a.k === 'panchetta'); }),
+      // le panchette "DX-SX" segnate più larghe di 150 cm nel listino non sono affidabili: si usano penisole e panchette normali
+      speciale: art.filter(function (a) { return a.r === 'end' && (a.k === 'penisola' || (a.k === 'panchetta' && a.L <= 150)); }),
       mid: art.filter(function (a) { return a.r === 'mid' && a.k !== 'chaise'; }),
       corner: art.filter(function (a) { return a.r === 'corner'; })
     };
@@ -3097,7 +3106,7 @@ section[id] { scroll-margin-top: 90px; }
       }); }); });
     }
     res = res.filter(function (r) { return r.lati.every(function (l) { return l.L <= l.t && l.t - l.L <= 60; }); });
-    res.forEach(function (r) { r.scarto = r.lati.reduce(function (s, l) { return s + (l.t - l.L); }, 0); });
+    res.forEach(function (r) { r.scarto = r.lati.reduce(function (s, l) { return s + (l.t - l.L); }, 0) + (r.tipo === 'panchetta' ? 25 : 0); });
     res.sort(function (a, b) { return (a.scarto - b.scarto) || (a.pezzi.length - b.pezzi.length); });
     return res[0] || null;
   }
