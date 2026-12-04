@@ -960,7 +960,7 @@ section[id] { scroll-margin-top: 90px; }
       <div class="wall">
         <form class="ai-form" id="ai-form" novalidate>
           <div class="pl-step"><span class="pl-n" aria-hidden="true">1</span><div class="pl-body"><h3 class="pl-h" id="ai-forma-l"><span class="hp">Schritt 1: </span>Die Küchenform</h3><div class="seg seg-wide seg-ico seg-shape" id="ai-forma" role="group" aria-labelledby="ai-forma-l"><button type="button" data-forma="Lineare" aria-pressed="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/></svg>Einzeilig</button><button type="button" data-forma="Ad angolo" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="23" y="7" width="5" height="11"/></svg>Über Eck</button><button type="button" data-forma="A U" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="23" y="7" width="5" height="11"/><rect x="2" y="7" width="5" height="11"/></svg>U-Form</button><button type="button" data-forma="Con penisola" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="5" y="9" width="5" height="10"/></svg>Mit Halbinsel</button><button type="button" data-forma="Con isola" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="2" y="2" width="26" height="5"/><rect x="8" y="12" width="14" height="5"/></svg>Mit Kochinsel</button></div></div></div>
-          <div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Schritt 2: </span>Die Maße</h3><div class="ai-grid"><label class="f" for="ai-len"><span>Hauptwand (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="z. B. 320"></label><label hidden class="f" id="ai-lenb-f" for="ai-lenb"><span>Zweite Wand (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="z. B. 220"></label><label class="f" id="ai-kdep-f" for="ai-kdep" hidden><span>Küchentiefe (cm)</span><input id="ai-kdep" type="number" inputmode="numeric" min="150" max="1500" placeholder="optional"></label><label class="f" id="ai-lenc-f" for="ai-lenc" hidden><span>Linke Wand (cm)</span><input id="ai-lenc" type="number" inputmode="numeric" min="60" max="600" placeholder="z. B. 220"></label><label hidden class="f" id="ai-plen-f" for="ai-plen" title="die lange Seite; die Tiefe ist schon berechnet"><span>Halbinsel oder Insel (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="300" placeholder="z. B. 180"></label></div><details class="pl-more" id="ai-ap"><summary>Fenster und Türen (optional)</summary><p class="note">Messen Sie den Abstand von der linken Ecke, mit Blick auf die Wand.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Fenster oder Tür hinzufügen</button></div></details><details class="pl-more" id="ai-wat"><summary>Wasser- und Abflussanschluss (optional)</summary><p class="note">Wenn Sie wissen, wo er ist, kommt die Spüle genau dorthin. Von der linken Ecke aus messen, mit Blick auf die Wand.</p><div class="ai-grid"><label class="f" for="ai-wp"><span>Wand</span><select id="ai-wp"><option value="">keiner</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label><label class="f" for="ai-wd"><span>Abstand (cm)</span><input id="ai-wd" type="number" inputmode="numeric" min="0" max="1500" placeholder="es. 150"></label></div></details></div></div>
+          <div class="pl-step"><span class="pl-n" aria-hidden="true">2</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Schritt 2: </span>Die Maße</h3><div class="ai-grid"><label class="f" for="ai-len"><span>Hauptwand (cm)</span><input id="ai-len" type="number" inputmode="numeric" min="60" max="1500" placeholder="z. B. 320"></label><label hidden class="f" id="ai-lenb-f" for="ai-lenb"><span>Zweite Wand (cm)</span><input id="ai-lenb" type="number" inputmode="numeric" min="60" max="600" placeholder="z. B. 220"></label><label class="f" id="ai-kdep-f" for="ai-kdep" hidden><span>Küchentiefe (cm)</span><input id="ai-kdep" type="number" inputmode="numeric" min="150" max="1500" placeholder="optional"></label><label class="f" id="ai-lenc-f" for="ai-lenc" hidden><span>Linke Wand (cm)</span><input id="ai-lenc" type="number" inputmode="numeric" min="60" max="600" placeholder="z. B. 220"></label><label hidden class="f" id="ai-plen-f" for="ai-plen" title="die lange Seite; die Tiefe ist schon berechnet"><span>Halbinsel oder Insel (cm)</span><input id="ai-plen" type="number" inputmode="numeric" min="90" max="400" placeholder="z. B. 180"></label></div><details class="pl-more" id="ai-ap"><summary>Fenster und Türen (optional)</summary><p class="note">Messen Sie den Abstand von der linken Ecke, mit Blick auf die Wand.</p><div class="ap-list" id="ai-ap-list"></div><div><button class="btn btn-ghost" type="button" id="ai-ap-add">+ Fenster oder Tür hinzufügen</button></div></details><details class="pl-more" id="ai-wat"><summary>Wasser- und Abflussanschluss (optional)</summary><p class="note">Wenn Sie wissen, wo er ist, kommt die Spüle genau dorthin. Von der linken Ecke aus messen, mit Blick auf die Wand.</p><div class="ai-grid"><label class="f" for="ai-wp"><span>Wand</span><select id="ai-wp"><option value="">keiner</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label><label class="f" for="ai-wd"><span>Abstand (cm)</span><input id="ai-wd" type="number" inputmode="numeric" min="0" max="1500" placeholder="es. 150"></label></div></details></div></div>
           <div class="pl-step"><span class="pl-n" aria-hidden="true">3</span><div class="pl-body"><h3 class="pl-h"><span class="hp">Schritt 3: </span>Was Sie brauchen</h3><div class="ai-grid"><label class="f" id="ai-pc-pos-f" for="ai-pc-pos" hidden><span>Kochfeld</span><select id="ai-pc-pos"><option value="parete">An der Wand</option><option value="isola">Auf der Insel</option></select></label><label class="f" id="ai-lv-pos-f" for="ai-lv-pos" hidden><span>Spüle</span><select id="ai-lv-pos"><option value="parete">An der Wand</option><option value="isola">Auf der Insel</option></select></label><label class="f" for="ai-frigo"><span>Kühlschrank</span><select id="ai-frigo"><option value="colonna">Hochschrank</option></select></label><label class="f" for="ai-forno"><span>Backofen</span><select id="ai-forno"><option value="colonna">Hochschrank</option><option value="micro">Hochschrank Backofen + Mikrowelle</option><option value="sotto">Unter dem Kochfeld</option></select></label></div><div class="ai-grid"><label class="f" for="ai-hb"><span>Höhe Unterschränke</span><select id="ai-hb"><option value="72" selected>H. 72 cm (Standard)</option><option value="78">H. 78 cm</option></select></label><label class="f" for="ai-hc"><span>Höhe Hochschränke</span><select id="ai-hc"><option value="204">H. 204 cm</option><option value="216" selected>H. 216 cm (Standard)</option><option value="228">H. 228 cm</option></select></label><label class="f" for="ai-hp"><span>Höhe Hängeschränke</span><select id="ai-hp"><option value="36">H. 36 cm</option><option value="48">H. 48 cm</option><option value="60">H. 60 cm</option><option value="72" selected>H. 72 cm (Standard)</option><option value="78">H. 78 cm</option><option value="96">H. 96 cm</option></select></label></div><div class="chk-grid"><label class="chk" for="ai-n-ls"><input type="checkbox" id="ai-n-ls" checked><span>Geschirrspüler</span></label><label class="chk" for="ai-n-disp"><input type="checkbox" id="ai-n-disp"><span>Vorratshochschrank</span></label><label class="chk" for="ai-n-cass"><input type="checkbox" id="ai-n-cass"><span>Schubladen statt Türen</span></label><label class="chk" for="ai-n-pens"><input type="checkbox" id="ai-n-pens" checked><span>Hängeschränke</span></label><label class="chk" for="ai-n-cols" id="ai-cols-f" hidden><input type="checkbox" id="ai-n-cols"><span>Wand hinter der Insel nur mit Hochschränken</span></label><label class="chk" for="ai-n-snack" id="ai-snack-f" hidden><input type="checkbox" id="ai-n-snack"><span>Bartheke mit Hockern</span></label></div><div class="ai-grid"><label class="f" for="ai-aperti" id="ai-aperti-f"><span>Offene Fächer über der Arbeitsplatte</span><select id="ai-aperti"><option value="giorno" selected>Offene Hängeelemente</option><option value="mensole">Regalböden</option><option value="entrambi">Offene Hängeelemente und Regalböden</option></select></label></div></div></div>
           <div class="ai-more" id="ai-os" hidden><p class="ai-sub">Der Raum</p><div class="ai-grid"><label class="f" for="ai-rl"><span>Raumlänge (cm)</span><input id="ai-rl" type="number" inputmode="numeric" min="200" max="3000" placeholder="z. B. 800"></label><label class="f" for="ai-rw"><span>Raumbreite (cm)</span><input id="ai-rw" type="number" inputmode="numeric" min="200" max="2000" placeholder="z. B. 500"></label></div><div class="f"><span id="ai-disp-l">Anordnung der Bereiche</span><div class="seg seg-wide seg-ico" id="ai-disp" role="group" aria-labelledby="ai-disp-l"><button type="button" data-disp="fila" aria-pressed="true"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="8" height="5"/><rect x="11" y="1" width="8" height="5"/><rect x="21" y="1" width="8" height="5"/></svg>Alles in einer Reihe</button><button type="button" data-disp="fronte" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="28" height="4"/><rect x="8" y="9" width="14" height="4"/></svg>Küche und Wohnbereich gegenüber</button><button type="button" data-disp="L" aria-pressed="false"><svg viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="18" height="4"/><rect x="25" y="1" width="4" height="12"/></svg>L-Form</button></div></div><div class="f"><span id="ai-kf-l">Küchenform</span><div class="seg seg-wide" id="ai-kf" role="group" aria-labelledby="ai-kf-l"><button type="button" data-kf="" aria-pressed="true">Ihr Vorschlag</button><button type="button" data-kf="Lineare" aria-pressed="false">Einzeilig</button><button type="button" data-kf="Ad angolo" aria-pressed="false">Über Eck</button><button type="button" data-kf="Con penisola" aria-pressed="false">Mit Halbinsel</button><button type="button" data-kf="Con isola" aria-pressed="false">Mit Kochinsel</button></div></div><div class="ai-grid"><label class="f" for="ai-sogg"><span>Wohnzimmerwand (cm)</span><input id="ai-sogg" type="number" inputmode="numeric" min="150" max="1200" placeholder="z. B. 350"></label><label class="f" for="ai-posti"><span>Essbereich</span><select id="ai-posti"><option value="">Wie in der Beschreibung</option><option value="0">Ohne Essbereich</option><option value="4">4 Plätze</option><option value="6">6 Plätze</option><option value="8">8 Plätze</option><option value="10">10 Plätze</option></select></label><label class="f" for="ai-dvf"><span>Sofa</span><select id="ai-dvf"><option value="">Ihr Vorschlag</option><option value="lineare">Gerade</option><option value="penisola-sx">Récamiere links</option><option value="penisola-dx">Récamiere rechts</option></select></label></div><label class="chk" for="ai-lib"><input type="checkbox" id="ai-lib"><span>Beidseitiges Raumteiler-Regal</span></label></div>
           <textarea id="ai-desc" hidden></textarea>
@@ -1635,11 +1635,15 @@ section[id] { scroll-margin-top: 90px; }
     };
     var free = function (min, pref, t, sink, wt) { return { t: t || bt, min: min, pref: pref, sink: !!sink, wt: wt || 1 }; };
     var hob = function () { return { fix: HOB, hob: true }; };
+    // lavello e poi lavastoviglie verso i fuochi: la lavastoviglie fa da piano libero tra lavello e fuochi (come si monta in negozio)
+    var lavMid = function (rev) { var p = [{ fix: LAV, align: true }].concat(cols([FST, LS]).map(function (m) { return { fix: m }; })); return rev ? p.reverse() : p; };
+    var midSeq = function (rev) { var q = [F0()].concat(lavMid(), [free(LS ? 0 : 60, LS ? 30 : 90, 'cassettiera', false, 3), hob(), free(30, 60, bt, false, 4)]); return rev ? q.reverse() : q; };
     var allC = [];
     (disp ? [60, 45, 30] : [0]).forEach(function (dpw) {
     // la dispensa si restringe se serve (60, poi 45, poi 30): meglio una dispensa stretta che niente cucina
     DP = disp ? { tipo: 'colonna_dispensa', larghezza: dpw } : null; var dpPen = disp ? (60 - dpw) / 3 : 0;
-    [[60, 60], [45, 60], [45, 45]].forEach(function (vv) {
+    // lavastoviglie sempre da 60 e lavello almeno da 60: le misure da 45 non si usano
+    [[60, 60]].forEach(function (vv) {
     LS = F.ls ? { tipo: 'lavastoviglie', larghezza: vv[0] } : null; LAV = { tipo: 'lavello', larghezza: vv[1] };
     var pen45 = (F.ls && vv[0] === 45 ? 6 : 0) + (vv[1] === 45 ? 6 : 0);
     var cands = [];
@@ -1651,6 +1655,11 @@ section[id] { scroll-margin-top: 90px; }
       cands.push([W('A', len, colsLeft, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 60, bt, false, 4)]), x(FO))]);
       cands.push([W('A', len, x(FO), [free(30, 60, bt, false, 4)].concat([hob(), free(60, 90, 'cassettiera', false, 3)], lavPart(true), [F0()]), colsLeft)]);
       cands.push([W('A', len, colsAll, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), [])]);
+      if (LS) {
+        cands.push([W('A', len, colsLeft, midSeq(), x(FO))]);
+        cands.push([W('A', len, x(FO), midSeq(true), colsLeft)]);
+        cands.push([W('A', len, colsAll, midSeq(), [])]);
+      }
     } else if (kf === 'Ad angolo') {
       var LB = F.lenB || 180;
       // 1. lavello sulla parete principale, fuochi sulla seconda: il classico triangolo a L
@@ -1671,13 +1680,17 @@ section[id] { scroll-margin-top: 90px; }
       // 4. tutte le colonne in fondo alla parete principale
       cands.push([W('A', len - 60, colsAll, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), []),
                   W('B', LB, [ANG], [F0()], [])]);
+      if (LS) {
+        cands.push([W('A', len - 60, colsLeft, midSeq(), []), W('B', LB, [ANG], [F0()], x(FO))]);
+        cands.push([W('A', len - 60, colsAll, midSeq(), []), W('B', LB, [ANG], [F0()], [])]);
+      }
     } else if (PI) {
       // penisola e isola con le regole: sulla parete resta quello che il cliente non ha messo sull'isola o sulla penisola
       var hasH = !pcOn, hasL = !lvOn, PEN = kf === 'Con penisola';
       // sequenze della parete: lavello e fuochi, solo fuochi, solo lavello, niente
       var seqs = function () {
         if (hasH && hasL) return [[F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 60, bt, false, 4)]),
-                                  [free(30, 45, bt, false, 4), hob(), free(60, 90, 'cassettiera', false, 3)].concat(lavPart(true), [F0()])];
+                                  [free(30, 45, bt, false, 4), hob(), free(60, 90, 'cassettiera', false, 3)].concat(lavPart(true), [F0()])].concat(LS ? [midSeq(), midSeq(true)] : []);
         if (hasH) return [[free(30, 60, bt, true, 4), hob(), free(30, 60, 'cassettiera', false, 3)]];
         if (hasL) return [[F0()].concat(lavPart(), [free(30, 60, 'cassettiera', false, 3)]), [free(30, 60, 'cassettiera', false, 3)].concat(lavPart(true), [F0()])];
         return [[F0()]];
@@ -1782,6 +1795,12 @@ section[id] { scroll-margin-top: 90px; }
         var s0 = 0;
         for (var k = Math.min(li, hk) + 1; k < Math.max(li, hk); k++) { if (/^colonna_|^spazio$/.test(M[k].tipo)) { s0 = -1; break; } s0 += M[k].tipo === 'angolo' ? 60 : M[k].larghezza; }
         if (s0 >= 0 && s0 < 60) hobBad = true;
+      });
+      // frigo e forno affiancati: ci va il fianco isolante da 2 cm, quindi sulla parete deve esserci un riempitivo o una base da accorciare
+      built.forEach(function (w) {
+        var M = w.mods, adj = false;
+        for (var k = 0; k + 1 < M.length; k++) { var x1 = M[k].tipo, x2 = M[k + 1].tipo; if ((x1 === 'colonna_frigo' && x2 === 'colonna_forno') || (x1 === 'colonna_forno' && x2 === 'colonna_frigo')) adj = true; }
+        if (adj && !M.some(function (m) { return (m.tipo === 'raccordo' && m.larghezza >= 2) || (/^(base|cassettiera)$/.test(m.tipo) && wds(m.tipo).some(function (v) { return v <= m.larghezza - 2; })); })) hobBad = true;
       });
       if (hobBad) { if (cc.miss && (!near || cc.miss < near.miss)) near = cc; return; }
       if (!best || score < best.score) best = { score: score, walls: built };
@@ -2991,7 +3010,7 @@ section[id] { scroll-margin-top: 90px; }
     F.kdep = pi ? numv('ai-kdep', 150, 1500) : 0;
     F.h = { b: Number(document.getElementById('ai-hb').value) || 72, c: Number(document.getElementById('ai-hc').value) || 216, p: Number(document.getElementById('ai-hp').value) || 72 };
     F.ls = document.getElementById('ai-n-ls').checked; F.snack = document.getElementById('ai-n-snack').checked; F.frigo = document.getElementById('ai-frigo').value; F.forno = document.getElementById('ai-forno').value;
-    F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
+    F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 400) : 0;
     F.aps = readAps(); F.aperti = F.noPens ? '' : (document.getElementById('ai-aperti').value || 'giorno'); F.water = (function () { var wp = document.getElementById('ai-wp').value, wd = parseInt(document.getElementById('ai-wd').value, 10); return wp && wd >= 0 && wd <= 1500 ? { p: wp, da: wd } : null; })();
     if (os) {
       F.rl = numv('ai-rl', 200, 3000); F.rw = numv('ai-rw', 200, 2000);
@@ -3223,10 +3242,12 @@ section[id] { scroll-margin-top: 90px; }
     }
     if (isl || pen) {
       var need = 0, cosa = [];
-      if (!lvW) { need += 60 + (F.ls ? 45 : 0); cosa.push(TX.cosaLv); if (F.ls) cosa.push(TX.cosaLs); }
-      if (!pcW) { need += 60; cosa.push(TX.cosaPc); }
-      // piano cottura al centro: almeno 30 cm per parte; con il lavello vicino, 60 cm di piano tra i due
-      if (!pcW) need += lvW ? 60 : 90;
+      if (!lvW) { cosa.push(TX.cosaLv); if (F.ls) cosa.push(TX.cosaLs); }
+      if (!pcW) cosa.push(TX.cosaPc);
+      // tutti e due: base lavello larga (almeno 90), lavastoviglie da 60 (o una base da 60) in mezzo, base sotto i fuochi larga (almeno 75)
+      if (!lvW && !pcW) need = 90 + 60 + 75;
+      else if (!lvW) need = 60 + (F.ls ? 60 : 0);
+      else if (!pcW) need = 120; // piano cottura al centro, almeno 30 cm per parte
       var pl = raw('ai-plen');
       if (need && pl && pl < need) return { err: fmi(TX.eIsl, { cosa: cosa.length > 1 ? cosa.slice(0, -1).join(', ') + TX.cosaAnd + cosa[cosa.length - 1] : cosa[0], i: iw, m: need, n: pl }) };
       if (need && !pl) res.lenP = Math.max(need, isl ? 180 : 150);
@@ -3316,11 +3337,40 @@ section[id] { scroll-margin-top: 90px; }
       if (left - kw > 0) fillB(left - kw); mods.push({ t: t, w: hw }); fillB(L - hw - left);
       row.mods = mods; row.hobC = true; return true;
     }
+    function sinkHob(row, t) {
+      // lavello e fuochi tutti e due sull'isola o sulla penisola, come li monta il negozio: lavello da 90 su base larga (120 o 90),
+      // lavastoviglie da 60 in mezzo (fa da piano libero tra i due), piano cottura da 60 su base larga (90 o 75).
+      // Il lavello sta almeno 30 cm dentro dalla sua testa e il piano cottura almeno 40 cm dentro dalla sua; sulla penisola
+      // il piano cottura va dalla parte del muro (lì il piano continua) e il lavello verso la testa libera.
+      var L = row.L, ls = row.mods.some(function (m) { return m.t === 'lavastoviglie'; }), pen = row.kind === 'penisola';
+      var BS2 = (PC.base || []).map(function (x) { return x[0]; }), best = null;
+      var remOf = function (p) { if (!p) return 0; var f = bestFill(p, BS2); return p - f.reduce(function (a, v) { return a + v; }, 0); };
+      [120, 90].forEach(function (lv) { [90, 75, 120, 60].forEach(function (hb) {
+        var core = lv + 60 + hb, rest = L - core; if (rest < 0) return;
+        for (var a = 0; a <= rest; a += 5) {
+          var b = rest - a; if ((a && a < 15) || (b && b < 15)) continue;
+          var sinkM, hobM;
+          if (pen) { hobM = 99; sinkM = b + (lv - 90) / 2; } else { sinkM = a + (lv - 90) / 2; hobM = b + (hb - 60) / 2; }
+          // prima di tutto la composizione del negozio (lavello su base da 120, fuochi su base da 90), poi lo spazio dalle teste, poi il centro
+          var sc = (lv === 120 ? 0 : 20) + (hb === 90 ? 0 : hb === 75 ? 10 : hb === 120 ? 12 : 25)
+            + Math.max(0, 40 - hobM) * 0.5 + Math.max(0, 30 - sinkM) * 0.5 + (pen ? a * 0.2 : Math.abs(a - b) * 0.05) + 3 * (remOf(a) + remOf(b));
+          if (!best || sc < best.sc) best = { sc: sc, lv: lv, hb: hb, a: a, b: b };
+        }
+      }); });
+      if (!best) return false;
+      var mods = [], fillB = function (p) { if (!p) return; var f = bestFill(p, BS2), x = p; f.forEach(function (v) { mods.push({ t: 'base', w: v }); x -= v; }); if (x > 0) mods.push({ t: 'raccordo', w: x }); };
+      var mid = { t: ls ? 'lavastoviglie' : 'cassettiera', w: 60 };
+      fillB(best.a);
+      if (pen) { mods.push({ t: t, w: best.hb }); mods.push(mid); mods.push({ t: 'lavello', w: best.lv }); }
+      else { mods.push({ t: 'lavello', w: best.lv }); mods.push(mid); mods.push({ t: t, w: best.hb }); }
+      fillB(best.b);
+      row.mods = mods; row.hobC = true; return true;
+    }
     if (F.pcPos === 'isola') {
       walls.forEach(function (w) { take(w, HOB); });
       var hobT = F.forno === 'sotto' ? 'forno_sotto' : 'piano_cottura';
       isl.mods.forEach(function (m) { if (HOB.test(m.t)) { hobT = m.t; m.t = 'base'; } });
-      if (!centerHob(isl, hobT)) put(isl, hobT, 'R');
+      if (!((isl.mods.some(function (m) { return m.t === 'lavello'; }) && sinkHob(isl, hobT)) || centerHob(isl, hobT))) put(isl, hobT, 'R');
     } else if (F.pcPos === 'parete') lost = lost.concat(take(isl, HOB));
     var keepW = [];
     if (lost.length) {
