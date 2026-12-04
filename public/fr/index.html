@@ -1459,8 +1459,13 @@ section[id] { scroll-margin-top: 90px; }
     });
     return out;
   }
+  // riempitivi del listino (da 3 a 15 cm): base, colonna (alto come le colonne) e pensile, all'altezza scelta
+  var RIEMP = { b: { 36: '2560BA', 42: '2757BA', 48: '2565BA', 60: '2005BA', 72: '2010BA', 78: '2020BA', 96: '2000BA' }, c: { 132: '5001CO', 138: '5017CO', 204: '5005CO', 216: '5019CO', 228: '5505CO' }, p: { 24: '0001PE', 48: '0101PE', 60: '0500PE', 72: '0010PE', 78: '0002PE', 96: '1010PE', 132: '1014PE' } };
   function pcLine(m) {
-    if (m.t === 'raccordo') return 'Riempitivo ' + m.w + ' cm';
+    if (m.t === 'raccordo') {
+      var k = m.pens ? 'p' : m.alto ? 'c' : 'b', h = HSEL[k], cd = RIEMP[k][h];
+      return (m.pens ? 'Riempitivo pensile con anta' : m.alto ? 'Riempitivo colonna con anta' : 'Riempitivo base con anta') + ' H. ' + h + ' L. ' + m.w + (cd ? ' (' + cd + ')' : '') + (m.w > 15 ? ' (oltre 15 cm: da dividere o da sostituire con un fianco)' : '');
+    }
     if (m.t === 'spazio') return 'Parete libera ' + m.w + ' cm';
     var t = m.t === 'colonna_forno' && m.micro ? 'colonna_forno_micro' : m.t;
     var x = (pcList(t) || []).filter(function (y) { return y[0] === m.w; })[0];
@@ -1750,6 +1755,11 @@ section[id] { scroll-margin-top: 90px; }
         i = j;
       }
       row.mods = out;
+      row.mods.forEach(function (m, k) {
+        if (m.t !== 'raccordo') return;
+        var a = row.mods[k - 1], b = row.mods[k + 1];
+        if ((a && /^colonna_/.test(a.t)) || (b && /^colonna_/.test(b.t))) m.alto = true;
+      });
     });
   }
   // la lavastoviglie va sempre accanto al lavello: si scambia con una base libera della stessa larghezza vicina al lavello
@@ -1783,7 +1793,7 @@ section[id] { scroll-margin-top: 90px; }
     function gap(a, z) {
       var w = z - a; if (w <= 0) return;
       bestFill(w, P).forEach(function (v) { out.push({ t: 'pensile', w: v, s: a }); a += v; });
-      if (z - a >= 1) out.push({ t: 'raccordo', w: z - a, s: a });
+      if (z - a >= 1) out.push({ t: 'raccordo', w: z - a, s: a, pens: true });
     }
     runs.forEach(function (r) {
       if (!r.real || r.s1 - r.s0 < 30) return;
