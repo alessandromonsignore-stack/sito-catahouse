@@ -1570,6 +1570,9 @@ section[id] { scroll-margin-top: 90px; }
     if (rest > 0) mods.push({ tipo: 'raccordo', larghezza: rest }); // il riempitivo va in fondo, contro il muro
     if (S.raccStart && rest > 0) { // il riempitivo va dalla parte dell'angolo
       var r = mods.pop(); mods.splice(S.start.length, 0, r);
+    } else if (rest > 15 && S.end.some(function (m) { return /^colonna_/.test(m.tipo); })) {
+      // un avanzo grande non va dietro le colonne contro il muro: resta nella zona di lavoro, prima delle colonne
+      var r3 = mods.pop(); mods.splice(mods.length - S.end.length, 0, r3);
     }
     var def = seq.reduce(function (a, it) { return a + (it.fix ? 0 : Math.max(0, it.min - it.w) * it.wt); }, 0);
     return { mods: mods, short: short, winOk: winOk, hobWin: hobWin || colWin, def: def + (rest ? 2 + rest / 3 : 0) };
@@ -1602,7 +1605,8 @@ section[id] { scroll-margin-top: 90px; }
   }
   function composeKitchen(len, F) {
     var kf = F.kf;
-    if (!/^(Lineare|Ad angolo|A U)$/.test(kf)) return null;
+    if (!/^(Lineare|Ad angolo|A U|Con penisola|Con isola)$/.test(kf)) return null;
+    var PI = kf === 'Con penisola' || kf === 'Con isola', pcOn = PI && F.pcPos === 'isola', lvOn = PI && F.lvPos === 'isola';
     HSEL = { b: F.h.b, c: F.h.c, p: F.h.p };
     var on = function (id) { var e = document.getElementById(id); return !!(e && e.checked); };
     var cass = on('ai-n-cass'), disp = on('ai-n-disp');
@@ -1662,6 +1666,43 @@ section[id] { scroll-margin-top: 90px; }
       // 4. tutte le colonne in fondo alla parete principale
       cands.push([W('A', len - 60, colsAll, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), []),
                   W('B', LB, [ANG], [F0()], [])]);
+    } else if (PI) {
+      // penisola e isola con le regole: sulla parete resta quello che il cliente non ha messo sull'isola o sulla penisola
+      var hasH = !pcOn, hasL = !lvOn, PEN = kf === 'Con penisola';
+      // sequenze della parete: lavello e fuochi, solo fuochi, solo lavello, niente
+      var seqs = function () {
+        if (hasH && hasL) return [[F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 60, bt, false, 4)]),
+                                  [free(30, 45, bt, false, 4), hob(), free(60, 90, 'cassettiera', false, 3)].concat(lavPart(true), [F0()])];
+        if (hasH) return [[free(30, 60, bt, true, 4), hob(), free(30, 60, 'cassettiera', false, 3)]];
+        if (hasL) return [[F0()].concat(lavPart(), [free(30, 60, 'cassettiera', false, 3)]), [free(30, 60, 'cassettiera', false, 3)].concat(lavPart(true), [F0()])];
+        return [[F0()]];
+      };
+      var rev = function (q) { return q.slice().reverse(); };
+      if (!F.lenB) {
+        seqs().forEach(function (q) {
+          // colonne tutte da una parte; la penisola si attacca dall'altra con la base angolo
+          cands.push([W('A', len, colsAll, q, PEN ? [ANG] : [])]);
+          cands.push([W('A', len, PEN ? [ANG] : [], rev(q), colsAll)]);
+        });
+        // senza colonne forno: il forno in colonna resta accanto ai fuochi
+        // frigo e dispensa da una parte, forno in colonna dall'altra vicino ai fuochi
+        if (FO && hasH) seqs().forEach(function (q) {
+          cands.push([W('A', len, colsLeft, q, PEN ? [FO, ANG] : [FO])]);
+          cands.push([W('A', len, PEN ? [ANG, FO] : [FO], rev(q), colsLeft)]);
+        });
+      } else {
+        var LBp = F.lenB;
+        // parete A (meno l'angolo) e parete B che comincia con la base angolo; la penisola si attacca all'inizio della A
+        var aSeq = hasL ? [F0()].concat(lavPart(), [free(30, 60, 'cassettiera', false, 3)]) : [F0()];
+        var bSeq = hasH ? [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)] : [F0()];
+        cands.push([W('A', len - 60, PEN ? [ANG] : [], aSeq, []), W('B', LBp, [ANG], bSeq, colsAll)]);
+        if (hasH && hasL) cands.push([W('A', len - 60, PEN ? [ANG] : [], seqs()[0], []), W('B', LBp, [ANG], [F0()], colsAll)]);
+        if (!PEN) {
+          cands.push([W('A', len - 60, colsAll, aSeq, []), W('B', LBp, [ANG], bSeq, [])]);
+          if (hasH && hasL) cands.push([W('A', len - 60, colsAll, seqs()[0], []), W('B', LBp, [ANG], [F0()], [])]);
+          if (FO && hasH) cands.push([W('A', len - 60, colsLeft, aSeq, []), W('B', LBp, [ANG], bSeq, x(FO))]);
+        } else if (FO && hasH) cands.push([W('A', len - 60, colsLeft.concat([ANG]), aSeq, []), W('B', LBp, [ANG], bSeq, x(FO))]);
+      }
     } else {
       var LB2 = F.lenB || 180, LC = F.lenC || 180;
       [false, true].forEach(function (rv) {
@@ -1709,7 +1750,7 @@ section[id] { scroll-margin-top: 90px; }
         [-1, 1].forEach(function (d) {
           var free = 0, j = k + d;
           while (j >= 0 && j < M.length && !/^colonna_|^spazio$/.test(M[j].tipo) && free < 30) { free += M[j].tipo === 'angolo' ? 60 : M[j].tipo === 'raccordo' ? M[j].larghezza * 0.5 : M[j].larghezza; j += d; }
-          if (j < 0 && w.p === 'C') free += 60; if (j >= M.length && w.p === 'A' && kf !== 'Lineare') free += 60;
+          if (j < 0 && w.p === 'C') free += 60; if (j >= M.length && w.p === 'A' && (kf === 'Ad angolo' || kf === 'A U' || (PI && F.lenB))) free += 60;
           if (free < 30) hobBad = true;
         });
       }); });
@@ -1721,7 +1762,31 @@ section[id] { scroll-margin-top: 90px; }
       if (hobBad) return;
       if (!best || score < best.score) best = { score: score, walls: built };
     });
+    if (!best && PI && !F._retry) {
+      // sulla parete non ci sta tutto: come farebbe il progettista, fuochi e poi lavello vanno sulla penisola o sull'isola
+      var k0 = [F.pcPos, F.lvPos], tries = [];
+      if (!pcOn) tries.push(['isola', F.lvPos]);
+      if (!lvOn) tries.push([F.pcPos, 'isola']);
+      if (!pcOn && !lvOn) tries.push(['isola', 'isola']);
+      for (var ti = 0; ti < tries.length; ti++) {
+        F.pcPos = tries[ti][0]; F.lvPos = tries[ti][1]; F._retry = true;
+        var rr = composeKitchen(len, F); F._retry = false;
+        if (rr && !rr.err) {
+          var mv = []; if (F.pcPos !== k0[0]) mv.push(TX.cosaPc); if (F.lvPos !== k0[1]) mv.push(TX.cosaLv);
+          var IFk = kf === 'Con isola' ? TX.islF : TX.penF;
+          rr.avvisi = [fmt(TX.wKeep, { cosa: mv.join(TX.cosaAnd), sulla: IFk.sulla })];
+          return rr;
+        }
+      }
+      F.pcPos = k0[0]; F.lvPos = k0[1];
+    }
     if (!best) return { err: (TX.rk || {}).short || 'Con queste misure non ci stanno tutti i mobili scelti.' };
+    var piRow = null;
+    if (PI) {
+      var PL = F.lenP || (kf === 'Con isola' ? 180 : 150), pm = [];
+      var r2 = freeFill(PL, 'cassettiera', pm); if (r2 > 0) pm.push({ tipo: 'raccordo', larghezza: r2 });
+      piRow = { nome: kf === 'Con isola' ? TX.isl : TX.pen, lunghezza: PL, moduli: pm };
+    }
     var names = { A: TX.wallA, B: TX.wallB, C: TX.wallC };
     var order = kf === 'A U' ? ['A', 'B', 'C'] : ['A', 'B'];
     var pareti = order.map(function (p) { return best.walls.filter(function (w) { return w.p === p; })[0]; }).filter(Boolean).map(function (w) {
@@ -1731,7 +1796,7 @@ section[id] { scroll-margin-top: 90px; }
     var t = (R.t || {})[kf] || kf;
     return {
       titolo: t + (FR || FO ? R.wCols || '' : ''),
-      pareti: pareti, penisola: null, isola: null, soggiorno: null, divano: null, tavolo: null,
+      pareti: pareti, penisola: kf === 'Con penisola' ? piRow : null, isola: kf === 'Con isola' ? piRow : null, soggiorno: null, divano: null, tavolo: null,
       spiegazione: R.expl || '', consigli: (R.tips || []).slice(0, 2), regole: true
     };
   }
@@ -1773,8 +1838,14 @@ section[id] { scroll-margin-top: 90px; }
           else {
             // nessuna dispensa da mettere in mezzo: tra frigo e forno va il fianco isolante (pannello Sp. 1,8 cm, listino Complementi)
             row.mods.splice(k + 1, 0, { t: 'raccordo', w: 2, alto: true, iso: true });
-            var rq = row.mods.filter(function (m) { return m.t === 'raccordo' && !m.iso && m.w >= 4; }).sort(function (a, b) { return b.w - a.w; })[0];
-            if (rq) rq.w -= 2; else plan.note.push(row.nome + ': fianco isolante tra colonna frigo e colonna forno, la parete va verificata di 2 cm');
+            var rq = row.mods.filter(function (m) { return m.t === 'raccordo' && !m.iso && m.w >= 2; }).sort(function (a, b) { return b.w - a.w; })[0];
+            if (rq) { rq.w -= 2; if (!rq.w) row.mods.splice(row.mods.indexOf(rq), 1); }
+            else {
+              // nessun riempitivo da accorciare: una base libera passa alla misura più piccola del listino e il resto diventa riempitivo
+              var bq = null; row.mods.forEach(function (m, mi) { if (!/^(base|cassettiera|estraibile)$/.test(m.t)) return; var w2 = ((PC[m.t] || []).map(function (x) { return x[0]; }).filter(function (v) { return v <= m.w - 2; }).sort(function (x, y) { return y - x; }))[0]; if (w2 && (!bq || m.w - w2 < bq.d)) bq = { m: m, i: mi, w2: w2, d: m.w - w2 }; });
+              if (bq) { bq.m.w = bq.w2; if (bq.d - 2 > 0) row.mods.splice(bq.i + 1, 0, { t: 'raccordo', w: bq.d - 2 }); if (bq.i < k) k++; }
+              else plan.note.push(row.nome + ': fianco isolante tra colonna frigo e colonna forno, la parete va verificata di 2 cm');
+            }
             k++;
           }
         }
@@ -1876,24 +1947,28 @@ section[id] { scroll-margin-top: 90px; }
         out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: YC - 78 - YP });
       });
       out = out.concat(bp);
-    } else if (st === 'altea1') {
+    } else if (/^(altea1|altea2|altea3|altea4|domino8)$/.test(st)) {
+      // Altea 1 (angolo), Altea 2 e 3 (isola), Altea 4 (penisola), Domino 8 (U con le mensole): stessa costruzione, cambiano le parti
       // Altea 1 su due muri, pulita: marmo basso (45 cm), boiserie in legno da lì fino a 2,50 m,
       // mensola a giorno H. 24 subito sopra il marmo, pensili H. 72 sopra la mensola:
       // parete del piano cottura = pensile angolo + pensile cappa centrato (120 se ci sta) + al massimo un pensile chiuso fino all'angolo;
       // altra parete = due elementi a giorno H. 72 accanto all'angolo
       var hobWall = row.mods.some(function (m) { return /^(piano_cottura|forno_sotto)$/.test(m.t); });
-      var y72 = YC - 72, y24 = YC - 96, marble = 45;
+      var y72 = YC - 72, y24 = YC - 96, marble = st === 'altea4' ? y72 - YP : 45;
+      // Altea 4: la base angolo della Parete A è dove si attacca la penisola, lì niente pensile ad angolo
+      var penJ = st === 'altea4' && row.wi === 0, strip24 = /^(altea1|altea2|altea3)$/.test(st), D8 = st === 'domino8';
       segs.forEach(function (g) {
         var e = ext(g);
         out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: marble });
-        out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: 250 - (YP + marble), y: YP + marble });
+        if (st === 'altea4') out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: 72, y: y72 });
+        else out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: 250 - (YP + marble), y: YP + marble });
         var pieces = [];
         // pensile angolo: sul muro che ha la base angolo, all'inizio o in fondo
-        var angS = row.mods[0] && row.mods[0].t === 'angolo' && g.a === 0, angE = row.mods.length && row.mods[row.mods.length - 1].t === 'angolo' && g.b === sx;
+        var angS = !penJ && !D8 && row.mods[0] && row.mods[0].t === 'angolo' && g.a === 0, angE = !penJ && !D8 && row.mods.length && row.mods[row.mods.length - 1].t === 'angolo' && g.b === sx;
         if (angS) pieces.push({ t: 'pensile_angolo', w: 67, s: 0 });
         if (angE) pieces.push({ t: 'pensile_angolo', w: 67, s: sx - 67 });
-        var lo = angS ? 67 : (row.pcS && g.a === 0 ? 7 : g.a), hi = angE ? sx - 67 : (row.pcE && g.b === sx ? sx - 7 : g.b);
-        var ap = row.aperti || 'giorno', cornerAtEnd = angE || (row.pcE && g.b === sx);
+        var lo = angS ? 67 : (!D8 && row.pcS && g.a === 0 ? 7 : g.a), hi = angE ? sx - 67 : (!D8 && row.pcE && g.b === sx ? sx - 7 : g.b);
+        var ap = D8 ? 'mensole' : (row.aperti || 'giorno'), cornerAtEnd = angE || (row.pcE && g.b === sx);
         // pensili chiusi su tutto il tratto a..b, senza buchi
         function closed(a, b) {
           var w = b - a; if (w < 3) return;
@@ -1908,10 +1983,10 @@ section[id] { scroll-margin-top: 90px; }
           // a pari avanzo finale vince il 60, poi il 75, poi il 45
           var best = null;
           [60, 75, 45].forEach(function (v, k) {
-            var n = Math.floor(w / v); if (!n) return; var r = w - n * v, e = [45, 30, 15].filter(function (q) { return q <= r && q < v; })[0] || 0, fr = r - e;
+            var n = Math.floor(w / v); if (!n) return; var r = w - n * v, e = [45, 30].filter(function (q) { return q <= r && q < v; })[0] || 0, fr = r - e;
             if (!best || fr < best.fr) best = { v: v, n: n, e: e, fr: fr };
           });
-          if (!best) { var sm = [30, 15].filter(function (v) { return v <= w; })[0]; return sm ? [sm] : []; }
+          if (!best) { var sm = [30].filter(function (v) { return v <= w; })[0]; return sm ? [sm] : []; }
           var out2 = []; for (var i = 0; i < best.n; i++) out2.push(best.v);
           if (best.e) out2.push(best.e);
           return out2;
@@ -1919,14 +1994,14 @@ section[id] { scroll-margin-top: 90px; }
         // atEnd: i pezzi partono dalla fine del tratto (lato angolo o colonna) e l'avanzo va dall'altra parte
         function giorno(a, b, atEnd) {
           var ws = giornoW(b - a), tot = ws.reduce(function (p, v) { return p + v; }, 0), rest = b - a - tot, x = a;
-          if (!ws.length) { mensole(a, b); return; }
+          if (!ws.length) { if (b - a >= 3) pieces.push({ t: 'raccordo', pens: true, w: b - a, s: a }); return; }
           if (atEnd) { ws.reverse(); if (rest >= 3) { pieces.push({ t: 'raccordo', pens: true, w: rest, s: x }); } x += rest; }
           ws.forEach(function (v) { pieces.push({ t: 'pensile_giorno', w: v, s: x, black: true }); x += v; });
           if (!atEnd && rest >= 3) pieces.push({ t: 'raccordo', pens: true, w: rest, s: x });
         }
         // mensole tagliate a misura (max 3 m per pezzo) sul pannello
         function mensole(a, b) {
-          var w = b - a; if (w < 3) return; if (w < 20) { pieces.push({ t: 'raccordo', pens: true, w: w, s: a }); return; }
+          var w = b - a; if (w < 3) return; if (w < 30) { pieces.push({ t: 'raccordo', pens: true, w: w, s: a }); return; }
           var n = Math.ceil(w / 300), x = a;
           for (var i = 0; i < n; i++) { var wi = i < n - 1 ? Math.round(w / n) : b - x; pieces.push({ t: 'mensole', w: wi, s: x }); x += wi; }
         }
@@ -1947,18 +2022,29 @@ section[id] { scroll-margin-top: 90px; }
           var cw = [120, 90, 75, 60].filter(function (v) { var a = Math.round(hs + hw / 2 - v / 2); return a >= lo && a + v <= hi; })[0];
           if (cw) {
             var ca = Math.round(hs + hw / 2 - cw / 2); pieces.push({ t: 'pensile_cappa', w: cw, s: ca });
+            // Altea 4 e Domino 8: parti aperte da tutte e due le parti della cappa
+            if (st === 'altea4' || D8) { aperti(lo, ca, false); aperti(ca + cw, hi, true); }
             // lato angolo: pensili chiusi; lato opposto (verso le colonne o la fine): le parti aperte, come in Altea 1
-            if (angS || (row.pcS && g.a === 0)) { closed(lo, ca); aperti(ca + cw, hi, true); }
-            else if (cornerAtEnd) { aperti(lo, ca, false); closed(ca + cw, hi); }
+            // se dal lato scelto per le parti aperte non c'è spazio, vanno dall'altro lato (accanto alle colonne)
+            else if ((angS || (row.pcS && g.a === 0) || !cornerAtEnd) && (hi - ca - cw >= 45 || ca - lo < 45)) { closed(lo, ca); aperti(ca + cw, hi, true); }
+            else if (!cornerAtEnd) { aperti(lo, ca, false); closed(ca + cw, hi); }
+            else if (ca - lo >= 45 || hi - ca - cw < 45) { aperti(lo, ca, false); closed(ca + cw, hi); }
             else { closed(lo, ca); aperti(ca + cw, hi, true); }
-          } else closed(lo, hi);
+          } else if (st === 'altea4' || D8) aperti(lo, hi, false); else closed(lo, hi);
+        } else if (/^(altea2|altea3)$/.test(st) && hi - lo >= 150) {
+          // isola: sulla parete metà pensili chiusi (dal lato dell'angolo) e metà parti aperte (verso le colonne)
+          var W2 = hi - lo, cl = [240, 180, 150, 120, 90, 60].filter(function (v) { return v <= W2 * 0.55; })[0] || 60;
+          var openFirst = cornerAtEnd || (!angS && !(row.pcS && g.a === 0) && endKind(g.a, -1) === 'col');
+          if (openFirst) { aperti(lo, hi - cl, false); closed(hi - cl, hi); } else { closed(lo, lo + cl); aperti(lo + cl, hi, true); }
         } else {
           // parete senza piano cottura: tutte parti aperte, i pensili a giorno dal lato dell'angolo
           aperti(lo, hi, !!cornerAtEnd);
         }
-        pieces.forEach(function (q) { q.h = 72; q.y = y72; out.push(q); });
+        // Domino 8: due mensole lunghe a 55 e 90 cm dal piano (a portata di mano), il resto è pannello
+        pieces.forEach(function (q) { if (D8 && q.t === 'mensole') { q.y = YP + 55; q.h = 70; } else { q.h = 72; q.y = y72; } out.push(q); });
         // fascia a giorno H. 24 sotto pensili chiusi ed elementi a giorno (non sotto angolo e mensole), senza buchi
         var runs24 = [], r24 = null;
+        if (!strip24) pieces = [];
         pieces.slice().sort(function (x, y) { return x.s - y.s; }).forEach(function (q) {
           var ok = q.t !== 'pensile_angolo' && q.t !== 'mensole';
           if (ok && r24 && Math.abs(r24.b - q.s) < 1) r24.b = q.s + q.w;
@@ -1978,7 +2064,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function pensOf(row) {
     if (row.kind !== 'parete' || row.noUp) return [];
-    if (row.style && !row._inTpl) return tplPens(row);
+    if (row.style && row.style !== 'zoe2' && !row._inTpl) return tplPens(row);
     var fins = finsOf(row), s = 0, runs = [], cur = null, out = [];
     row.mods.forEach(function (m) {
       var s0 = s; s += m.w;
@@ -2037,7 +2123,8 @@ section[id] { scroll-margin-top: 90px; }
         if (f.t === 'pensile') ends.push({ p: f, k: side(r.s0, -1), d: -1 });
         if (l !== f && l.t === 'pensile') ends.push({ p: l, k: side(r.s1, 1), d: 1 });
       });
-      var GW = { 72: [15, 30, 45, 60, 75], 78: [15, 30, 45, 60, 75], 48: [45, 60, 75], 60: [45, 60, 75] }[HSEL.p] || [];
+      // niente elementi a giorno da 15: sono troppo stretti, lì va un raccordo
+      var GW = { 72: [30, 45, 60, 75], 78: [30, 45, 60, 75], 48: [45, 60, 75], 60: [45, 60, 75] }[HSEL.p] || [];
       // estremità della fila: pensili a giorno, mensole o una cosa e l'altra, secondo la scelta del cliente
       var kinds = row.aperti === 'mensole' ? ['m', 'm'] : row.aperti === 'entrambi' ? ['g', 'm'] : ['g', 'g'], n = 0;
       function setK(p, k) {
@@ -2072,10 +2159,13 @@ section[id] { scroll-margin-top: 90px; }
         // le finestre interrompono schienale e pannello
         var cuts = fins.filter(function (f) { return !f.door && f.da < b && f.da + f.w > a; }).sort(function (x, y) { return x.da - y.da; }), cur = a;
         cuts.concat([{ da: b, w: 0 }]).forEach(function (f) {
-          if (f.da - cur >= 5) { extra.push({ t: 'retro', s: cur, w: f.da - cur, h: row.boi ? 65 : null }); if (row.boi) extra.push({ t: 'boipan', s: cur, w: f.da - cur }); }
+          var zo = row.style === 'zoe2';
+          if (f.da - cur >= 5) { extra.push({ t: 'retro', s: cur, w: f.da - cur, h: row.boi && !zo ? 65 : null }); if (row.boi && !zo) extra.push({ t: 'boipan', s: cur, w: f.da - cur }); }
           cur = Math.max(cur, f.da + f.w);
         });
       });
+      // Zoe 2: rivestimento fino ai pensili, pannello in legno solo dietro le parti aperte
+      if (row.style === 'zoe2') out.forEach(function (q) { if (q.t === 'mensole' || q.t === 'pensile_giorno') extra.push({ t: 'boipan', s: q.s, w: q.w, h: HSEL.p, y: 14 + HSEL.c - HSEL.p }); });
       out = extra.concat(out.sort(function (x, y) { return x.s - y.s; }));
     }
     return out;
@@ -2295,7 +2385,7 @@ section[id] { scroll-margin-top: 90px; }
     F = F || {};
     var walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
     // la misura della parete è da muro a muro: nell'angolo i 60 cm li occupa la parete accanto
-    var cut0 = (F.kf === 'Ad angolo' || F.kf === 'A U') ? 60 : 0;
+    var cut0 = (F.kf === 'Ad angolo' || F.kf === 'A U' || (/penisola|isola/.test(F.kf || '') && F.lenB)) ? 60 : 0;
     if (len && walls[0]) fitRow(walls[0], len - cut0, false);
     var sg = np.rows.filter(function (r) { return r.kind === 'soggiorno'; })[0];
     if (sg && sogg) fitRow(sg, sogg, true);
@@ -2766,7 +2856,7 @@ section[id] { scroll-margin-top: 90px; }
     }
     if (plan.warn) wallComp.insertAdjacentHTML('beforeend', '<p class="note">' + esc(TX.tight) + '</p>');
     if (plan.h && (plan.h.b !== 72 || plan.h.c !== 216 || plan.h.p !== 72 || plan.rows.some(function (r) { return r.kind === 'parete'; }))) {
-      var hS = { b: plan.h.b, c: plan.h.c, p: plan.rows.some(function (r) { return r.style === 'altea5'; }) ? 78 : plan.rows.some(function (r) { return r.style === 'altea1'; }) ? 72 : plan.h.p };
+      var hS = { b: plan.h.b, c: plan.h.c, p: plan.rows.some(function (r) { return r.style === 'altea5'; }) ? 78 : plan.rows.some(function (r) { return /^(altea1|altea2|altea3|altea4|domino8)$/.test(r.style); }) ? 72 : plan.h.p };
       wallComp.insertAdjacentHTML('afterbegin', '<p><b>' + esc(TX.heightsT) + '</b>: ' + esc(fmt(TX.heightsV, hS)) + '</p>');
       window.__pcProg += ' | Altezze scelte: basi H. ' + hS.b + ', colonne H. ' + hS.c + ', pensili H. ' + hS.p + ' (codici del listino Prima Cucine 2026 per queste altezze)';
     }
@@ -2960,8 +3050,8 @@ section[id] { scroll-margin-top: 90px; }
       tidyRows(np);
       np.regole = !!rp;
       np.h = F.h; np.micro = F.forno === 'micro';
-      np.style = rp ? (F.kf === 'Lineare' ? 'altea5' : F.kf === 'Ad angolo' ? 'altea1' : null) : null;
-      np.avvisi = (chk.warn || []).concat(posW);
+      np.style = rp ? (F.kf === 'Lineare' ? 'altea5' : F.kf === 'Ad angolo' ? 'altea1' : F.kf === 'A U' ? (F.aperti === 'mensole' ? 'domino8' : 'zoe2') : F.kf === 'Con penisola' ? 'altea4' : F.kf === 'Con isola' ? (F.lvPos === 'isola' && F.pcPos !== 'isola' ? 'altea3' : 'altea2') : null) : null;
+      np.avvisi = (chk.warn || []).concat(posW, (rp && rp.avvisi) || []);
       await withSofa(np);
       render(np, TX.tagYours);
       lastPlan.cucina = [np, TX.tagYours];
@@ -3852,7 +3942,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function show3d(plan) {
     K3.scene = build3d(plan);
-    if (plan.style) { KR.fin = plan.style === 'altea5' ? { ante: 3, top: 2, man: 3 } : { ante: 4, top: 1, man: 3 }; krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
+    if (plan.style) { KR.fin = ({ altea5: { ante: 3, top: 2, man: 3 }, altea1: { ante: 4, top: 1, man: 3 }, domino8: { ante: 0, top: 2, man: 3 }, zoe2: { ante: 2, top: 0, man: 3 }, altea4: { ante: 0, top: 1, man: 3 }, altea2: { ante: 1, top: 2, man: 3 }, altea3: { ante: 2, top: 1, man: 3 } })[plan.style] || { ante: 4, top: 1, man: 3 }; krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
     window.__krDesc = KR.desc = { h: plan.h || { b: 72, c: 216, p: 72 }, runs: K3.scene.runs || [], fin: KR.fin, walls: (K3.scene.walls || []).filter(function (w) { return w[0][1] === 0 && w[1][1] === 0; }) };
     krProg(); krSync();
     YAW0 = K3.scene.yaw0 != null ? K3.scene.yaw0 : 0.5;
