@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prova 3D realistico | CataHouse group</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #171513; color: #f1ebe2; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding: 14px 18px 8px; }
+  header small { color: #c8a46e; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; }
+  header h1 { margin: 4px 0 0; font-weight: 400; font-size: 22px; }
+  #k3r { position: relative; height: min(68vh, 640px, 95vw); margin: 8px 12px; border: 1px solid #3a342c; border-radius: 6px; overflow: hidden; touch-action: none; }
+  #k3r canvas { display: block; width: 100%; height: 100%; }
+  .hint { position: absolute; left: 12px; bottom: 10px; font-size: 11px; letter-spacing: .14em; color: #6d6255; text-transform: uppercase; pointer-events: none; }
+  .fin { padding: 6px 14px 22px; }
+  .fin p { margin: 12px 0 6px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #c8a46e; }
+  .fin button { background: transparent; color: #f1ebe2; border: 1px solid #4a4238; border-radius: 4px; padding: 9px 12px; margin: 0 6px 6px 0; font-size: 14px; cursor: pointer; }
+  .fin button[aria-pressed="true"] { background: #c8a46e; color: #171513; border-color: #c8a46e; }
+</style>
+</head>
+<body>
+<header><small>Prova · non è il sito vero</small><h1>Cucina ad angolo 300 × 240 · stile Noah</h1></header>
+<div id="k3r"><span class="hint">Trascina per ruotare</span></div>
+<div class="fin">
+  <p>Ante</p>
+  <button data-k="ante" data-v="Rovere naturale" aria-pressed="true">Rovere naturale</button><button data-k="ante" data-v="Laccato bianco opaco" aria-pressed="false">Laccato bianco opaco</button><button data-k="ante" data-v="Grigio antracite" aria-pressed="false">Grigio antracite</button><button data-k="ante" data-v="Verde salvia" aria-pressed="false">Verde salvia</button>
+  <p>Top</p>
+  <button data-k="top" data-v="Cemento" aria-pressed="true">Cemento</button><button data-k="top" data-v="Marmo bianco" aria-pressed="false">Marmo bianco</button><button data-k="top" data-v="Fenix nero" aria-pressed="false">Fenix nero</button><button data-k="top" data-v="Rovere" aria-pressed="false">Rovere</button>
+</div>
+<script src="/cucina3d-prova.js"></script>
+</body>
+</html>
