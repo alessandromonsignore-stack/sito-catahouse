@@ -1631,39 +1631,39 @@ section[id] { scroll-margin-top: 90px; }
     } else if (kf === 'Ad angolo') {
       var LB = F.lenB || 180;
       // 1. lavello sulla parete principale, fuochi sulla seconda: il classico triangolo a L
-      cands.push([W('A', len, colsLeft, [F0()].concat(lavPart(), [free(30, 60, 'cassettiera', false, 3)]), []),
+      cands.push([W('A', len - 60, colsLeft, [F0()].concat(lavPart(), [free(30, 60, 'cassettiera', false, 3)]), []),
                   W('B', LB, [ANG], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], x(FO))]);
       // 2. lavello e fuochi sulla parete principale, seconda parete di basi
-      cands.push([W('A', len, colsLeft, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), []),
+      cands.push([W('A', len - 60, colsLeft, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), []),
                   W('B', LB, [ANG], [F0()], x(FO))]);
       // 3. lavello sulla seconda parete (finestra lì), fuochi sulla principale
-      cands.push([W('A', len, x(FO), [free(30, 45, bt, true, 4), hob(), free(30, 60, 'cassettiera', false, 3)], []),
+      cands.push([W('A', len - 60, x(FO), [free(30, 45, bt, true, 4), hob(), free(30, 60, 'cassettiera', false, 3)], []),
                   W('B', LB, [ANG], [free(30, 60, 'cassettiera', false, 3)].concat(lavPart(true), [F0()]), colsLeft)]);
       // 5. finestra sulla seconda parete: colonne tutte in fondo alla principale con i fuochi, lavello sotto la finestra
-      cands.push([W('A', len, colsAll, [F0(), hob(), free(60, 90, 'cassettiera', false, 3)], []),
+      cands.push([W('A', len - 60, colsAll, [F0(), hob(), free(60, 90, 'cassettiera', false, 3)], []),
                   W('B', LB, [ANG], [free(0, 30)].concat(lavPart(true), [F0()]), [])]);
       // 6. forno in colonna accanto ai fuochi all'inizio della principale, lavello verso l'angolo, frigo e dispensa in fondo alla seconda
-      cands.push([W('A', len, x(FO), [free(30, 45, bt, true, 4), hob(), free(30, 60, 'cassettiera', false, 3)].concat(lavPart()), []),
+      cands.push([W('A', len - 60, x(FO), [free(30, 45, bt, true, 4), hob(), free(30, 60, 'cassettiera', false, 3)].concat(lavPart()), []),
                   W('B', LB, [ANG], [F0()], cols([DP, FR]))]);
       // 4. tutte le colonne in fondo alla parete principale
-      cands.push([W('A', len, colsAll, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), []),
+      cands.push([W('A', len - 60, colsAll, [F0()].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, false, 4)]), []),
                   W('B', LB, [ANG], [F0()], [])]);
     } else {
       var LB2 = F.lenB || 180, LC = F.lenC || 180;
       [false, true].forEach(function (rv) {
       // U: Parete A al centro (comincia con l'angolo verso la C), B a destra (comincia con l'angolo), C a sinistra (dall'angolo verso fuori)
-      cands.push([W('C', LC, [], [F0()], colsLeft, true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
+      cands.push([W('C', LC - 60, [], [F0()], colsLeft, true),
+                  W('A', len - 60, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
                   W('B', LB2, [ANG], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], x(FO))]);
-      cands.push([W('C', LC, [], [F0()], colsLeft, true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, true, 4)]), []),
+      cands.push([W('C', LC - 60, [], [F0()], colsLeft, true),
+                  W('A', len - 60, [ANG], [free(30, 45)].concat(lavPart(rv), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, true, 4)]), []),
                   W('B', LB2, [ANG], [F0()], x(FO))]);
       // fuochi sulla parete di sinistra: il forno in colonna va vicino ai fuochi, il frigo dalla parte del lavello
-      cands.push([W('C', LC, [], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], x(FO), true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
+      cands.push([W('C', LC - 60, [], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], x(FO), true),
+                  W('A', len - 60, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
                   W('B', LB2, [ANG], [F0()], cols([DP, FR]))]);
-      cands.push([W('C', LC, [], [F0()], colsAll, true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
+      cands.push([W('C', LC - 60, [], [F0()], colsAll, true),
+                  W('A', len - 60, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
                   W('B', LB2, [ANG], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], [])]);
       });
     }
@@ -1686,11 +1686,23 @@ section[id] { scroll-margin-top: 90px; }
       // c'è una finestra ma il lavello è su un'altra parete
       ['A', 'B', 'C'].forEach(function (p) { if (winOf(p) && lavWall !== p) score += 60; });
       built.forEach(function (w) { for (var k = 0; k + 1 < w.mods.length; k++) { var a = w.mods[k].tipo, b = w.mods[k + 1].tipo; if ((a === 'colonna_frigo' && b === 'colonna_forno') || (a === 'colonna_forno' && b === 'colonna_frigo')) score += 300; } });
+      var hobBad = false;
+      // il piano cottura vuole almeno 30 cm di piano libero ai lati (l'angolo conta come piano): mai attaccato a una colonna o in fondo
+      built.forEach(function (w) { var M = w.mods; M.forEach(function (m, k) {
+        if (!/^(piano_cottura|forno_sotto)$/.test(m.tipo)) return;
+        [-1, 1].forEach(function (d) {
+          var free = 0, j = k + d;
+          while (j >= 0 && j < M.length && !/^colonna_|^spazio$/.test(M[j].tipo) && free < 30) { free += M[j].tipo === 'angolo' ? 60 : M[j].tipo === 'raccordo' ? M[j].larghezza * 0.5 : M[j].larghezza; j += d; }
+          if (j < 0 && w.p === 'C') free += 60; if (j >= M.length && w.p === 'A' && kf !== 'Lineare') free += 60;
+          if (free < 30) hobBad = true;
+        });
+      }); });
       // il forno in colonna sta vicino ai fuochi: penalità se è su un'altra parete o lontano
       (function () { var hw = null, ow = null, hs = 0, os = 0;
         built.forEach(function (w) { var s = 0; w.mods.forEach(function (m) { if (m.tipo === 'piano_cottura') { hw = w; hs = s + m.larghezza / 2; } if (m.tipo === 'colonna_forno') { ow = w; os = s + m.larghezza / 2; } s += m.larghezza; }); });
         if (hw && ow) score += hw !== ow ? 150 : Math.max(0, Math.abs(hs - os) - 120) * 1.5; })();
       (window.__ckd = window.__ckd || []).push(score + ' :: ' + built.map(function (w) { return w.p + ': ' + w.mods.map(function (m) { return m.tipo.slice(0, 6) + m.larghezza; }).join(' '); }).join(' | '));
+      if (hobBad) return;
       if (!best || score < best.score) best = { score: score, walls: built };
     });
     if (!best) return { err: (TX.rk || {}).short || 'Con queste misure non ci stanno tutti i mobili scelti.' };
@@ -2056,7 +2068,9 @@ section[id] { scroll-margin-top: 90px; }
   function fitPlan(np, len, sogg, desc, F) {
     F = F || {};
     var walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
-    if (len && walls[0]) fitRow(walls[0], len, false);
+    // la misura della parete è da muro a muro: nell'angolo i 60 cm li occupa la parete accanto
+    var cut0 = (F.kf === 'Ad angolo' || F.kf === 'A U') ? 60 : 0;
+    if (len && walls[0]) fitRow(walls[0], len - cut0, false);
     var sg = np.rows.filter(function (r) { return r.kind === 'soggiorno'; })[0];
     if (sg && sogg) fitRow(sg, sogg, true);
     if (!sg && sogg >= 150) {
@@ -2093,7 +2107,7 @@ section[id] { scroll-margin-top: 90px; }
         walls = np.rows.filter(function (r) { return r.kind === 'parete'; });
       }
       var Wc = walls[2];
-      if (F.lenC) fitRow(Wc, F.lenC, false);
+      if (F.lenC) fitRow(Wc, F.lenC - 60, false);
       if (Wc.mods[0] && Wc.mods[0].t === 'angolo') { var aw = Wc.mods.shift().w, af = []; fillPart(af, aw); Wc.mods = af.concat(Wc.mods); }
       var Au = walls[0];
       if (Au.mods[0] && Au.mods[0].t !== 'angolo') {
@@ -2480,7 +2494,7 @@ section[id] { scroll-margin-top: 90px; }
     }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + (plan.tavolo.zam ? 'Zamagna ' + esc(plan.tavolo.zam.m) + ' · ' : '') + plan.tavolo.L + ' × ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' (' + esc(TX.extTo.replace('{n}', plan.tavolo.zam.x)) + ')' : '') + ' · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' + (plan.tavolo.zam ? '<p><b>' + esc(TX.chairs) + '</b>: ' + esc(TX.chairsTxt) + '</p>' : '') : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     var noteTxt = (plan.note || []).length ? ' | NOTE: ' + plan.note.join('; ') : '';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
-      var nIt = 0; return (r.kind === 'parete' ? 'Parete ' + String(r.nome).trim().slice(-1) : ({ penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind)) + ' ' + r.L + ' cm' + finsTxt(r) + ': ' + r.mods.map(pcLine).join(' + ') + (pensOf(r).length ? ' + Pensili: ' + pensOf(r).map(pcLine).join(' + ') : '');
+      var nIt = 0; return (r.kind === 'parete' ? 'Parete ' + String(r.nome).trim().slice(-1) : ({ penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind)) + ' ' + (r.pcS || r.pcE ? (r.L + (r.pcS ? 60 : 0) + (r.pcE ? 60 : 0)) + ' cm (mobili ' + r.L + ' cm + angolo)' : r.L + ' cm') + finsTxt(r) + ': ' + r.mods.map(pcLine).join(' + ') + (pensOf(r).length ? ' + Pensili: ' + pensOf(r).map(pcLine).join(' + ') : '');
     }).join(' | ') + (plan.rows.some(function (r) { return r.kind === 'soggiorno' && !r.noUp; }) ? ' | Pensili soggiorno H. 36 prof. 35 con ribalta sopra le basi sospese (0480PE-0483PE)' : '') +
       (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
       (plan.tavolo ? ' | Zona pranzo' + (plan.tavolo.room ? '' : ' ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm') + ': tavolo ' + (plan.tavolo.zam ? 'Zamagna ' + plan.tavolo.zam.m + ' ' + plan.tavolo.zam.c + ' ' : '') + plan.tavolo.L + ' x ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' allungabile a ' + plan.tavolo.zam.x : '') + (plan.tavolo.room ? ' (posizione nella pianta)' : plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
