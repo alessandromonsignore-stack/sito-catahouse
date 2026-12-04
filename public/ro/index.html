@@ -27,7 +27,8 @@
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link rel="apple-touch-icon" href="../img/favicon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "CataHouse group Arredamenti", "slogan": "Mobila o alegi tu. Șurubelnița o ținem noi.", "description": "Showroom de mobilă în Alba Adriatica: bucătării, livinguri, dormitoare și mobilier pe măsură, cu livrare și montaj făcute de echipa noastră.", "url": "https://catahousegroup.it/ro/", "image": "https://catahousegroup.it/img/anteprima.jpg", "logo": "https://catahousegroup.it/img/catahouse-group-logo-scuro.png", "telephone": "+39 328 180 4285", "email": "catahousegroupsrls@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Viale Mazzini 154/B", "addressLocality": "Alba Adriatica", "postalCode": "64011", "addressRegion": "TE", "addressCountry": "IT"}, "sameAs": ["https://www.facebook.com/catahousegroup.arredamenti", "https://www.instagram.com/catahousegroup.arredamenti/", "https://www.tiktok.com/@arredamenti.catahouse"], "legalName": "CATA HOUSE GROUP S.r.l.s.", "vatID": "IT02205190677"}</script>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.kr-wrap{position:relative;height:min(62vh,560px,92vw);border:1px solid rgba(200,164,110,.25);border-radius:6px;overflow:hidden;touch-action:none;background:#f3efe9}.kr{position:absolute;inset:0}.kr canvas{display:block;width:100%;height:100%}.kr-wrap .k3-hint{color:#7a6e60}.kr-fin{margin:10px 0 4px}.kr-fin p{margin:10px 0 6px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c8a46e}.kr-fin button{background:transparent;color:inherit;border:1px solid rgba(200,164,110,.35);border-radius:4px;padding:8px 11px;margin:0 6px 6px 0;font:inherit;font-size:.86rem;cursor:pointer}.kr-fin button[aria-pressed="true"]{background:#c8a46e;color:#171513;border-color:#c8a46e}
+</style>
 <style>
 /* Layout: showroom di sera — fondo nero caldo, luce d'ottone sul disegno, titoli geometrici come il marchio, rosso solo nei punti */
 :root {
@@ -975,15 +976,17 @@ section[id] { scroll-margin-top: 90px; }
             <h3 class="ai-title" id="ai-title"></h3>
           </div>
           <div class="k3-bar">
-            <div class="seg" id="ai-view" role="group" aria-label="Tipul desenului"><button type="button" data-view="3d" aria-pressed="true">Vedere 3D</button><button type="button" data-view="2d" aria-pressed="false">Elevații</button><button type="button" data-view="plan" aria-pressed="false">Plan</button></div>
-            <div class="k3-ctrl" id="k3-ctrl">
+            <div class="seg" id="ai-view" role="group" aria-label="Tipul desenului"><button type="button" data-view="real" aria-pressed="true">Realist</button><button type="button" data-view="3d" aria-pressed="false">Vedere 3D</button><button type="button" data-view="2d" aria-pressed="false">Elevații</button><button type="button" data-view="plan" aria-pressed="false">Plan</button></div>
+            <div class="k3-ctrl" id="k3-ctrl" hidden>
               <button type="button" class="k3-btn" data-rot="-1" aria-label="Rotește la stânga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5v5h5"/><path d="M4.2 9.5A8.5 8.5 0 1 1 5 16.8"/></svg></button>
               <button type="button" class="k3-btn" data-rot="1" aria-label="Rotește la dreapta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.5v5h-5"/><path d="M19.8 9.5A8.5 8.5 0 1 0 19 16.8"/></svg></button>
               <button type="button" class="k3-btn" data-rot="0" aria-label="Înapoi la vederea inițială"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></button>
               <button type="button" class="k3-btn" id="k3-wire" aria-pressed="false">Wireframe</button>
             </div>
           </div>
-          <div class="k3-wrap" id="k3-wrap">
+          <div class="kr-wrap" id="kr-wrap"><div class="kr" id="kr"></div><p class="k3-hint">Trage pentru a roti</p></div>
+          <div class="kr-fin" id="kr-fin"><p>Uși</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Stejar natural</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gri antracit</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Verde salvie</button></div><p>Blat</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Ciment</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marmură albă</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix negru</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Stejar</button></div></div>
+          <div class="k3-wrap" id="k3-wrap" hidden>
             <svg id="k3d" role="img" tabindex="0" aria-label="Vedere 3D a bucătăriei propuse"></svg>
             <p class="k3-hint" id="k3-hint">Trage pentru a roti</p>
           </div>
@@ -3030,7 +3033,8 @@ section[id] { scroll-margin-top: 90px; }
   // altezze scelte dal cliente (listino Prima Cucine): basi H. 72/78, colonne H. 204/216/228, pensili H. 36-96 allineati alle colonne
   function setH(hh) { hh = hh || {}; var b = hh.b || 72, c = hh.c || 216, p = hh.p || 72; HB = b + 14; HT = HB + 4; HH = c; HW = c - p; WALLH = Math.max(250, c + 30); }
   var QUOTE = false; // true per rimostrare le quote nel 3D
-  var K3 = { yaw: YAW0, pitch: PITCH0, wire: false, mode: '3d', scene: null, raf: 0, anim: 0, fresh: false, inView: false };
+  var KR = { state: null, desc: null, fin: { ante: 0, top: 0 } };
+  var K3 = { yaw: YAW0, pitch: PITCH0, wire: false, mode: 'real', scene: null, raf: 0, anim: 0, fresh: false, inView: false };
   var reduce3 = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var FACES = [
     { k: '+x', n: [1, 0, 0], v: function (b) { return [[b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x1, b.y1, b.z1], [b.x1, b.y0, b.z1]]; } },
@@ -3048,6 +3052,7 @@ section[id] { scroll-margin-top: 90px; }
   // Una "fila" di mobili: origine O, direzione dei moduli u, direzione verso la stanza n (d = profondità dal muro)
   function mkRun(O, u, n) {
     return {
+      O: O, u: u,
       P: function (s, y, d) { return [O[0] + u[0] * s + n[0] * d, y, O[2] + u[2] * s + n[2] * d]; },
       F: n[0] > 0 ? '+x' : n[0] < 0 ? '-x' : n[2] > 0 ? '+z' : '-z',
       n: n
@@ -3155,6 +3160,7 @@ section[id] { scroll-margin-top: 90px; }
   }
 
   function addRun3(S, R, row, kind) {
+    (S.runs = S.runs || []).push({ O: R.O, u: R.u, n: R.n, kind: kind, L: row.L, mods: row.mods.map(function (m) { return { t: m.t, w: m.w, alto: !!m.alto, micro: !!m.micro }; }), pens: kind === 'wall' && !row.noUp ? pensOf(row) : [], fins: kind === 'wall' ? finsOf(row).map(function (f) { return { da: f.da, w: f.w, terra: !!f.terra, door: !!f.door }; }) : [] });
     var wall = kind === 'wall', segs = [], s = 0, tall = false;
     row.mods.forEach(function (m) {
       var ty = m.t === 'spazio' ? 'gap' : isCol(m.t) || m.alto ? 'col' : 'base', g = segs[segs.length - 1];
@@ -3537,6 +3543,8 @@ section[id] { scroll-margin-top: 90px; }
   }
   function show3d(plan) {
     K3.scene = build3d(plan);
+    KR.desc = { h: plan.h || { b: 72, c: 216, p: 72 }, runs: K3.scene.runs || [], walls: (K3.scene.walls || []).filter(function (w) { return w[0][1] === 0 && w[1][1] === 0; }) };
+    krSync();
     YAW0 = K3.scene.yaw0 != null ? K3.scene.yaw0 : 0.5;
     PITCH0 = K3.scene.pitch0 || 0.42;
     YMIN = K3.scene.room ? YAW0 - Math.PI : -1.15; YMAX = K3.scene.room ? YAW0 + Math.PI : 1.15;
@@ -3580,9 +3588,37 @@ section[id] { scroll-margin-top: 90px; }
     k3.classList.toggle('wire', K3.wire);
     draw3d();
   });
+  // ---- 3D realistico: si carica solo quando serve, con le finiture che si cambiano al volo ----
+  var krWrap = document.getElementById('kr-wrap'), krFin = document.getElementById('kr-fin'), krBtn = k3View.querySelector('[data-view="real"]');
+  function krOff() { krBtn.hidden = true; if (K3.mode === 'real') k3View.querySelector('[data-view="3d"]').click(); }
+  function krLoad() {
+    if (KR.state) return; KR.state = 'loading';
+    var sc = document.createElement('script'); sc.src = '/cucina3d.js'; sc.async = true;
+    sc.onload = function () { try { window.CH3D.init(document.getElementById('kr')); KR.state = 'ok'; krSync(); } catch (e) { KR.state = 'ko'; krOff(); } };
+    sc.onerror = function () { KR.state = 'ko'; krOff(); };
+    document.head.appendChild(sc);
+  }
+  function krSync() {
+    if (!KR.desc) return;
+    var has = KR.desc.runs.length > 0;
+    krBtn.hidden = !has || KR.state === 'ko';
+    if (!has && K3.mode === 'real') { k3View.querySelector('[data-view="3d"]').click(); return; }
+    if (has && K3.mode === 'real' && KR.vis) krLoad();
+    if (KR.state === 'ok' && has) window.CH3D.show(KR.desc);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { KR.vis = true; krSync(); } }); }, { rootMargin: '600px 0px' }).observe(krWrap); else KR.vis = true;
+  krFin.querySelectorAll('[data-fk]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-fk'), i = +b.getAttribute('data-fi');
+      krFin.querySelectorAll('[data-fk="' + k + '"]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      KR.fin[k] = i; if (window.CH3D) window.CH3D.setFin(k, i);
+      window.__pcProg = String(window.__pcProg || '').replace(/ \| Finiture scelte dal cliente:.*$/, '') + ' | Finiture scelte dal cliente: ante ' + (window.CH3D ? window.CH3D.ante[KR.fin.ante] : KR.fin.ante) + ', top ' + (window.CH3D ? window.CH3D.top[KR.fin.top] : KR.fin.top);
+    });
+  });
   k3View.querySelectorAll('button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       K3.mode = btn.getAttribute('data-view');
+      var isR = K3.mode === 'real'; krWrap.hidden = !isR; krFin.hidden = !isR; if (isR) krSync();
       k3View.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
       var is3 = K3.mode === '3d';
       k3Wrap.hidden = !is3; k3Ctrl.hidden = !is3; k2Wrap.hidden = K3.mode !== '2d'; planWrap.hidden = K3.mode !== 'plan';
