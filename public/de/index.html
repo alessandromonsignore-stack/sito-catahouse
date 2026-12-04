@@ -3338,22 +3338,20 @@ section[id] { scroll-margin-top: 90px; }
       row.mods = mods; row.hobC = true; return true;
     }
     function sinkHob(row, t) {
-      // lavello e fuochi tutti e due sull'isola o sulla penisola, come li monta il negozio: lavello da 90 su base larga (120 o 90),
-      // lavastoviglie da 60 in mezzo (fa da piano libero tra i due), piano cottura da 60 su base larga (90 o 75).
-      // Il lavello sta almeno 30 cm dentro dalla sua testa e il piano cottura almeno 40 cm dentro dalla sua; sulla penisola
-      // il piano cottura va dalla parte del muro (lì il piano continua) e il lavello verso la testa libera.
+      // lavello e fuochi tutti e due sull'isola o sulla penisola: lavello su base da 90, lavastoviglie da 60 in mezzo,
+      // piano cottura da 60 su base larga (90 o 75). Nel 3D lavello e fuochi stanno verso la lavastoviglie (mai sopra di lei).
+      // Lavello almeno 30 cm dalla sua testa, fuochi almeno 30 cm dalla testa o dall'angolo (penisola), il più possibile in equilibrio.
       var L = row.L, ls = row.mods.some(function (m) { return m.t === 'lavastoviglie'; }), pen = row.kind === 'penisola';
       var BS2 = (PC.base || []).map(function (x) { return x[0]; }), best = null;
       var remOf = function (p) { if (!p) return 0; var f = bestFill(p, BS2); return p - f.reduce(function (a, v) { return a + v; }, 0); };
-      [120, 90].forEach(function (lv) { [90, 75, 120, 60].forEach(function (hb) {
+      [90].forEach(function (lv) { [90, 75, 120, 60].forEach(function (hb) {
         var core = lv + 60 + hb, rest = L - core; if (rest < 0) return;
         for (var a = 0; a <= rest; a += 5) {
           var b = rest - a; if ((a && a < 15) || (b && b < 15)) continue;
-          var sinkM, hobM;
-          if (pen) { hobM = 99; sinkM = b + (lv - 90) / 2; } else { sinkM = a + (lv - 90) / 2; hobM = b + (hb - 60) / 2; }
-          // prima di tutto la composizione del negozio (lavello su base da 120, fuochi su base da 90), poi lo spazio dalle teste, poi il centro
-          var sc = (lv === 120 ? 0 : 20) + (hb === 90 ? 0 : hb === 75 ? 10 : hb === 120 ? 12 : 25)
-            + Math.max(0, 40 - hobM) * 0.5 + Math.max(0, 30 - sinkM) * 0.5 + (pen ? a * 0.2 : Math.abs(a - b) * 0.05) + 3 * (remOf(a) + remOf(b));
+          // distanze vere dal bordo: vasca 72 nella base da 90 spostata verso la lavastoviglie, fuochi 58 spostati verso la lavastoviglie
+          var sinkD = (pen ? b : a) + (lv - 72) - 4, hobD = (pen ? a : b) + (hb - 58) - 3;
+          var sc = (hb === 90 ? 0 : hb === 75 ? 10 : hb === 120 ? 12 : 25)
+            + Math.max(0, 30 - sinkD) * 0.5 + Math.max(0, 30 - hobD) * 0.5 + Math.abs(sinkD - hobD) * 0.05 + 3 * (remOf(a) + remOf(b));
           if (!best || sc < best.sc) best = { sc: sc, lv: lv, hb: hb, a: a, b: b };
         }
       }); });
