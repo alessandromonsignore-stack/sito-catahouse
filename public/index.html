@@ -3238,7 +3238,7 @@ section[id] { scroll-margin-top: 90px; }
       if (!f.terra) S.wins.push([R.P(f0 - 4, WY0 - 2, 0), R.P(f0 - 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 5), R.P(f1 + 4, WY0 - 2, 0)]);
       if (S.pw) S.pw.push({ a: R.P(f0, 0, 0), b: R.P(f1, 0, 0), t: f.door ? 'door' : f.terra ? 'terra' : 'win', n: R.n });
     });
-    if (S.dims) { var off = wall ? -35 : -55, d0 = R.P(0, 0, off), d1 = R.P(row.L, 0, off); S.dims.push({ a: [d0[0], d0[2]], b: [d1[0], d1[2]], t: String(row.L) }); }
+    if (S.dims) { var off = wall ? -35 : -55, sA = wall && row.pcS ? -60 : 0, sB = row.L + (wall && row.pcE ? 60 : 0), d0 = R.P(sA, 0, off), d1 = R.P(sB, 0, off); S.dims.push({ a: [d0[0], d0[2]], b: [d1[0], d1[2]], t: String(sB - sA) }); }
     if (QUOTE) runDims(S, R, row, kind, tall ? HH : HT);
     return tall;
   }
