@@ -1610,19 +1610,22 @@ section[id] { scroll-margin-top: 90px; }
                   W('B', LB, [ANG], [F0()], [])]);
     } else {
       var LB2 = F.lenB || 180, LC = F.lenC || 180;
+      [false, true].forEach(function (rv) {
       // U: Parete A al centro (comincia con l'angolo verso la C), B a destra (comincia con l'angolo), C a sinistra (dall'angolo verso fuori)
       cands.push([W('C', LC, [], [F0()], colsLeft, true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(), [free(30, 60, 'cassettiera', true)]), []),
+                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
                   W('B', LB2, [ANG], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], x(FO))]);
       cands.push([W('C', LC, [], [F0()], colsLeft, true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, true, 4)]), []),
+                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(60, 90, 'cassettiera', false, 3), hob(), free(30, 45, bt, true, 4)]), []),
                   W('B', LB2, [ANG], [F0()], x(FO))]);
-      cands.push([W('C', LC, [], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], colsLeft, true),
-                  W('A', len, [ANG], [free(30, 45, 'cassettiera', false, 2)].concat(lavPart(true), [free(30, 60, bt, true, 4)]), []),
-                  W('B', LB2, [ANG], [F0()], x(FO))]);
+      // fuochi sulla parete di sinistra: il forno in colonna va vicino ai fuochi, il frigo dalla parte del lavello
+      cands.push([W('C', LC, [], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], x(FO), true),
+                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
+                  W('B', LB2, [ANG], [F0()], cols([DP, FR]))]);
       cands.push([W('C', LC, [], [F0()], colsAll, true),
-                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(), [free(30, 60, 'cassettiera', true)]), []),
+                  W('A', len, [ANG], [free(30, 45)].concat(lavPart(rv), [free(30, 60, 'cassettiera', true)]), []),
                   W('B', LB2, [ANG], [free(30, 45, 'cassettiera', false, 2), hob(), free(30, 60, bt, true, 4)], [])]);
+      });
     }
     cands.forEach(function (c, ci) { allC.push({ c: c, pen: pen45 + ci }); });
     });
@@ -3137,6 +3140,8 @@ section[id] { scroll-margin-top: 90px; }
     if (wall) pensOf(row).forEach(function (p) {
       tall = true;
       var u = box3(S, R, p.s, p.s + p.w, 0, p.t === 'raccordo' ? 33 : 35, HW, HH, 'up');
+      // pensile angolo 67 x 67: il pezzo che gira nell'angolo, verso la parete accanto
+      if (p.t === 'pensile_angolo' && p.s === 0) box3(S, R, 0, 35, 35, 60, HW, HH, 'up');
       if (p.t === 'pensile_cappa') dec(u, R.F, [R.P(p.s, HW + 8, 35), R.P(p.s + p.w, HW + 8, 35)]);
       else if (p.t !== 'raccordo') dec(u, R.F, [R.P(p.s + 4, HW + 6, 35), R.P(p.s + Math.min(14, p.w - 4), HW + 6, 35)]);
     });
@@ -3342,7 +3347,7 @@ section[id] { scroll-margin-top: 90px; }
       addRun3(S, mkRun([0, 0, 60], [0, 0, 1], [1, 0, 0]), Cw, 'wall');
       var zEc = 60 + Cw.L + 40;
       S.walls.push([[0, 0, 0], [0, 0, zEc]], [[0, WALLH, 0], [0, WALLH, zEc]], [[0, 0, zEc], [0, WALLH, zEc]]);
-      S.yaw0 = 0; S.pitch0 = 0.72;
+      S.yaw0 = 0.38; S.pitch0 = 0.55;
     }
     if (pen) { var sg = penLeft ? 1 : -1; addRun3(S, mkRun([xa + sg * 30, 0, zF], [0, 0, 1], [sg, 0, 0]), pen, 'pen'); }
     if (isl) {
