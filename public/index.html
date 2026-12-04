@@ -1812,7 +1812,8 @@ section[id] { scroll-margin-top: 90px; }
   // angoli: chi ha la base angolo ha anche il pensile angolo 67x67, che occupa 67 cm anche sulla parete accanto
   function cornerCuts(plan) {
     var W = plan.rows.filter(function (r) { return r.kind === 'parete'; }), A = W[0], B = W[1], C = W[2], D = 67 - 60;
-    W.forEach(function (r) { r.pcS = 0; r.pcE = 0; });
+    W.forEach(function (r) { r.pcS = 0; r.pcE = 0; r.cnS = 0; r.cnE = 0; });
+    if (A && B) { A.cnE = 1; B.cnS = 1; } if (A && C) { A.cnS = 1; C.cnS = 1; }
     function first(r) { return r.mods[0] && r.mods[0].t; } function last(r) { return r.mods.length && r.mods[r.mods.length - 1].t; }
     if (A && B) { if (first(B) === 'angolo' && last(A) !== 'angolo') A.pcE = D; else if (last(A) === 'angolo') B.pcS = D; }
     if (A && C && first(A) === 'angolo') C.pcS = D;
@@ -1852,7 +1853,7 @@ section[id] { scroll-margin-top: 90px; }
         if (c) out.push({ t: 'sopracol', w: c, s: o.a, h: 36, y: YC });
         if (o.m.w - (c || 0) >= 3) out.push({ t: 'raccordo', pens: true, w: o.m.w - (c || 0), s: o.a + (c || 0), h: 36, y: YC });
       });
-      var bp = basePens(60).map(function (q) { q.h = 60; q.y = YC - 60; q.dark = true; return q; });
+      var bp = basePens(78).map(function (q) { q.h = 78; q.y = YC - 78; q.dark = true; return q; });
       segs.forEach(function (g) {
         var mid = (g.a + g.b) / 2, c = bp.filter(function (q) { return q.t === 'pensile' && [45, 60, 75].indexOf(q.w) >= 0 && q.s >= g.a && q.s < g.b; }).sort(function (x, y) { return Math.abs(x.s + x.w / 2 - mid) - Math.abs(y.s + y.w / 2 - mid); })[0];
         var ap = row.aperti || 'giorno';
@@ -1872,7 +1873,7 @@ section[id] { scroll-margin-top: 90px; }
         bp.filter(function (q) { return q.t === 'mensole' && q.s >= g.a && q.s < g.b; }).forEach(function (q) { out.push({ t: 'boipan', s: q.s, w: q.w, h: q.h, y: q.y }); });
         var e = ext(g);
         lay(g.a, g.b, [120, 90, 75, 60, 45], 36, YC);
-        out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: YC - 60 - YP });
+        out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: YC - 78 - YP });
       });
       out = out.concat(bp);
     } else if (st === 'altea1') {
@@ -2021,8 +2022,8 @@ section[id] { scroll-margin-top: 90px; }
       //  - pensili a giorno alle estremità della fila dei pensili (massimo 2 per parete)
       var pos = [], sx = 0; row.mods.forEach(function (m) { pos.push({ m: m, a: sx, b: sx + m.w }); sx += m.w; });
       function side(at, dir) {
-        if (dir < 0 && at <= 0) return row.pcS ? 'corner' : (row.mods[0] && row.mods[0].t === 'angolo' ? 'corner' : 'open');
-        if (dir > 0 && at >= sx) return row.pcE ? 'corner' : 'open';
+        if (dir < 0 && at <= 0) return row.pcS || row.cnS ? 'corner' : (row.mods[0] && row.mods[0].t === 'angolo' ? 'corner' : 'open');
+        if (dir > 0 && at >= sx) return row.pcE || row.cnE ? 'corner' : 'open';
         var q = pos.filter(function (o) { return dir < 0 ? o.b === at : o.a === at; })[0];
         if (!q) return 'corner';
         return /^colonna_|^boiserie_alta$/.test(q.m.t) || q.m.alto ? 'col' : 'other';
@@ -2050,7 +2051,8 @@ section[id] { scroll-margin-top: 90px; }
       var okE = ends.filter(function (e) { return e.k === 'col' || e.k === 'open'; }).slice(0, 2);
       if (!okE.length) {
         // nessuna estremità libera: il pensile più lontano dalla cappa
-        var cap = out.filter(function (q) { return q.t === 'pensile_cappa'; })[0], cand = out.filter(function (q) { return q.t === 'pensile'; });
+        // mai il pensile che sta nell'angolo
+        var cap = out.filter(function (q) { return q.t === 'pensile_cappa'; })[0], cand = out.filter(function (q) { return q.t === 'pensile' && !((row.cnS || row.pcS) && q.s <= (row.pcS || 0) + 0.5) && !((row.cnE || row.pcE) && q.s + q.w >= sx - (row.pcE || 0) - 0.5); });
         if (cand.length >= 2) { cand.sort(function (x, y) { return cap ? Math.abs(y.s - cap.s) - Math.abs(x.s - cap.s) : 0; }); okE = [{ p: cand[0], d: cand[0].s + cand[0].w / 2 < sx / 2 ? -1 : 1 }]; }
       }
       if (row.aperti === 'entrambi' && okE.length === 1 && okE[0].p.w >= 75) {
@@ -2764,8 +2766,9 @@ section[id] { scroll-margin-top: 90px; }
     }
     if (plan.warn) wallComp.insertAdjacentHTML('beforeend', '<p class="note">' + esc(TX.tight) + '</p>');
     if (plan.h && (plan.h.b !== 72 || plan.h.c !== 216 || plan.h.p !== 72 || plan.rows.some(function (r) { return r.kind === 'parete'; }))) {
-      wallComp.insertAdjacentHTML('afterbegin', '<p><b>' + esc(TX.heightsT) + '</b>: ' + esc(fmt(TX.heightsV, plan.h)) + '</p>');
-      window.__pcProg += ' | Altezze scelte: basi H. ' + plan.h.b + ', colonne H. ' + plan.h.c + ', pensili H. ' + plan.h.p + ' (codici del listino Prima Cucine 2026 per queste altezze)';
+      var hS = { b: plan.h.b, c: plan.h.c, p: plan.rows.some(function (r) { return r.style === 'altea5'; }) ? 78 : plan.rows.some(function (r) { return r.style === 'altea1'; }) ? 72 : plan.h.p };
+      wallComp.insertAdjacentHTML('afterbegin', '<p><b>' + esc(TX.heightsT) + '</b>: ' + esc(fmt(TX.heightsV, hS)) + '</p>');
+      window.__pcProg += ' | Altezze scelte: basi H. ' + hS.b + ', colonne H. ' + hS.c + ', pensili H. ' + hS.p + ' (codici del listino Prima Cucine 2026 per queste altezze)';
     }
     (plan.avvisi || []).forEach(function (w) { wallComp.insertAdjacentHTML('beforeend', '<p class="ai-warn"><b>' + esc(TX.warnT) + ':</b> ' + esc(w) + '</p>'); });
   }
@@ -2858,7 +2861,7 @@ section[id] { scroll-margin-top: 90px; }
     F.h = { b: Number(document.getElementById('ai-hb').value) || 72, c: Number(document.getElementById('ai-hc').value) || 216, p: Number(document.getElementById('ai-hp').value) || 72 };
     F.ls = document.getElementById('ai-n-ls').checked; F.snack = document.getElementById('ai-n-snack').checked; F.frigo = document.getElementById('ai-frigo').value; F.forno = document.getElementById('ai-forno').value;
     F.lenP = /penisola|isola/.test(F.kf) ? numv('ai-plen', 90, 300) : 0;
-    F.aps = readAps(); F.aperti = F.noPens ? '' : (document.getElementById('ai-aperti').value || 'giorno'); if (F.aperti && F.h.p === 72) F.h.p = 60; F.water = (function () { var wp = document.getElementById('ai-wp').value, wd = parseInt(document.getElementById('ai-wd').value, 10); return wp && wd >= 0 && wd <= 1500 ? { p: wp, da: wd } : null; })();
+    F.aps = readAps(); F.aperti = F.noPens ? '' : (document.getElementById('ai-aperti').value || 'giorno'); F.water = (function () { var wp = document.getElementById('ai-wp').value, wd = parseInt(document.getElementById('ai-wd').value, 10); return wp && wd >= 0 && wd <= 1500 ? { p: wp, da: wd } : null; })();
     if (os) {
       F.rl = numv('ai-rl', 200, 3000); F.rw = numv('ai-rw', 200, 2000);
       if (!(F.rl && F.rw)) { F.rl = 0; F.rw = 0; }
