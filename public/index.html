@@ -3419,18 +3419,18 @@ section[id] { scroll-margin-top: 90px; }
         ext(S, [side < 0 ? -3 : LA + 3, 0, 60], [dx + 7 * side, 0, 60]);
       }
       }
-      var xR = B ? cornerX : LA + 40, xL = walls[2] ? 0 : QUOTE ? -76 : -40;
+      var xR = B ? cornerX : LA, xL = 0;
       S.walls.push([[xL, 0, 0], [xR, 0, 0]], [[xL, WALLH, 0], [xR, WALLH, 0]], [[xL, 0, 0], [xL, WALLH, 0]], [[xR, 0, 0], [xR, WALLH, 0]]);
     }
     if (B) {
       addRun3(S, mkRun([cornerX, 0, bStart], [0, 0, 1], [-1, 0, 0]), B, 'wall');
-      var zE = bStart + B.L + 40;
+      var zE = bStart + B.L;
       S.walls.push([[cornerX, 0, 0], [cornerX, 0, zE]], [[cornerX, WALLH, 0], [cornerX, WALLH, zE]], [[cornerX, 0, zE], [cornerX, WALLH, zE]]);
     }
     var Cw = walls[2] || null;
     if (Cw && A) {
       addRun3(S, mkRun([0, 0, 60], [0, 0, 1], [1, 0, 0]), Cw, 'wall');
-      var zEc = 60 + Cw.L + 40;
+      var zEc = 60 + Cw.L;
       S.walls.push([[0, 0, 0], [0, 0, zEc]], [[0, WALLH, 0], [0, WALLH, zEc]], [[0, 0, zEc], [0, WALLH, zEc]]);
       S.yaw0 = 0.38; S.pitch0 = 0.55;
     }
