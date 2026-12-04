@@ -987,7 +987,7 @@ section[id] { scroll-margin-top: 90px; }
             </div>
           </div>
           <div class="kr-wrap" id="kr-wrap"><div class="kr" id="kr"></div><p class="k3-hint">Trage pentru a roti</p></div>
-          <div class="kr-fin" id="kr-fin"><p>Uși</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Stejar natural</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gri antracit</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Verde salvie</button></div><p>Blat</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Ciment</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marmură albă</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix negru</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Stejar</button></div><p>Mânere</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Negru</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Inox</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Auriu bronz</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Profil gola (fără mânere)</button></div></div>
+          <div class="kr-fin" id="kr-fin"><p>Uși</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Stejar natural</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gri antracit</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Verde salvie</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Verde pădure lucios</button></div><p>Blat</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Ciment</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marmură albă</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix negru</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Stejar</button></div><p>Mânere</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Negru</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Inox</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Auriu bronz</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Profil gola (fără mânere)</button></div></div>
           <div class="k3-wrap" id="k3-wrap" hidden>
             <svg id="k3d" role="img" tabindex="0" aria-label="Vedere 3D a bucătăriei propuse"></svg>
             <p class="k3-hint" id="k3-hint">Trage pentru a roti</p>
@@ -1861,33 +1861,43 @@ section[id] { scroll-margin-top: 90px; }
       });
       out = out.concat(bp);
     } else if (st === 'altea1') {
-      var bp = basePens(48), keep = [];
+      // Altea 1 su due muri, pulita: marmo basso (45 cm), boiserie in legno da lì fino a 2,50 m,
+      // mensola a giorno H. 24 subito sopra il marmo, pensili H. 72 sopra la mensola:
+      // parete del piano cottura = pensile angolo + pensile cappa centrato (120 se ci sta) + al massimo un pensile chiuso fino all'angolo;
+      // altra parete = due elementi a giorno H. 72 accanto all'angolo
+      var hobWall = row.mods.some(function (m) { return /^(piano_cottura|forno_sotto)$/.test(m.t); });
+      var y72 = YC - 72, y24 = YC - 96, marble = 45;
       segs.forEach(function (g) {
-        var e = ext(g), L = g.b - g.a;
-        out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: 65 });
-        out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: YC + 10 - (YP + 65), y: YP + 65 });
-        // elementi a giorno H. 72 verso le colonne (o l'estremità libera), circa un terzo del tratto
-        var kl = endKind(g.a, -1), kr = endKind(g.b, 1), side = kr === 'col' ? 1 : kl === 'col' ? -1 : kr === 'open' ? 1 : kl === 'open' ? -1 : 0;
-        var inG = bp.filter(function (q) { return q.s >= g.a && q.s < g.b; });
-        var hot = inG.filter(function (q) { return q.t === 'pensile_cappa' || q.t === 'pensile_scolapiatti'; });
-        var z = L >= 300 ? 120 : L >= 170 ? 60 : 0, za = side > 0 ? g.b - z : g.a, zb = za + z;
-        if (!side || hot.some(function (q) { return q.s < zb && q.s + q.w > za; })) z = 0;
-        if (z) [60, 60].slice(0, z / 60).forEach(function (v, i) { out.push({ t: 'pensile_giorno', w: v, s: za + i * 60, h: 72, y: YC - 72, black: true }); });
-        if (row.wi === 1 && !hot.length) {
-          // seconda parete: solo cappa e scolapiatti, il resto resta boiserie a vista
-          hot.forEach(function (q) { q.h = 48; q.y = YC - 48; keep.push(q); });
-          return;
+        var e = ext(g);
+        out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: marble });
+        out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: 250 - (YP + marble), y: YP + marble });
+        var pieces = [];
+        // pensile angolo: sul muro che ha la base angolo, all'inizio o in fondo
+        var angS = row.mods[0] && row.mods[0].t === 'angolo' && g.a === 0, angE = row.mods.length && row.mods[row.mods.length - 1].t === 'angolo' && g.b === sx;
+        if (angS) pieces.push({ t: 'pensile_angolo', w: 67, s: 0 });
+        if (angE) pieces.push({ t: 'pensile_angolo', w: 67, s: sx - 67 });
+        var lo = angS ? 67 : (row.pcS && g.a === 0 ? 7 : g.a), hi = angE ? sx - 67 : (row.pcE && g.b === sx ? sx - 7 : g.b);
+        if (hobWall) {
+          var hs = 0, hw = 0, x0 = 0; pos.forEach(function (o) { if (/^(piano_cottura|forno_sotto)$/.test(o.m.t)) { hs = o.a; hw = o.m.w; } });
+          var cw = [120, 90, 75, 60].filter(function (v) { var a = Math.round(hs + hw / 2 - v / 2); return a >= lo && a + v <= hi; })[0];
+          if (cw) {
+            var ca = Math.round(hs + hw / 2 - cw / 2); pieces.push({ t: 'pensile_cappa', w: cw, s: ca });
+            // tra angolo e cappa un solo pezzo chiuso, se lo spazio è giusto
+            var near = (angS || row.pcS) ? [lo, ca] : [ca + cw, hi];
+            var gw = near[1] - near[0], f = [120, 90, 75, 60, 45, 30].filter(function (v) { return v <= gw; })[0];
+            if (gw >= 30 && f) { pieces.push({ t: 'pensile', w: f, s: (angS || row.pcS) ? near[1] - f : near[0] }); }
+          }
+        } else {
+          // due elementi a giorno accanto all'angolo
+          var gw2 = hi - lo, ow = [60, 45].filter(function (v) { return 2 * v <= gw2; })[0];
+          if (ow) { var sA = (angE || row.pcE) ? hi - 2 * ow : lo; pieces.push({ t: 'pensile_giorno', w: ow, s: sA, black: true }, { t: 'pensile_giorno', w: ow, s: sA + ow, black: true }); }
         }
-        // pensili chiusi H. 48 nel resto del tratto, con la mensola a giorno H. 24 sotto
-        var ra = z && side < 0 ? zb : g.a, rb = z && side > 0 ? za : g.b;
-        if (row.pcE && rb === g.b) rb -= 7; if (row.pcS && ra === g.a) ra += 7;
-        var cur = ra;
-        hot.filter(function (q) { return q.s >= ra && q.s + q.w <= rb; }).sort(function (x, y) { return x.s - y.s; }).concat([{ s: rb, w: 0, end: true }]).forEach(function (q) {
-          if (q.s - cur >= 45) { var f = bestFill(q.s - cur, [120, 90, 60, 45]), x = cur; f.forEach(function (v) { out.push({ t: 'pensile', w: v, s: x, h: 48, y: YC - 48 }); out.push({ t: 'oriz24', w: v, s: x, h: 24, y: YC - 72 }); x += v; }); }
-          if (!q.end) { q.h = 48; q.y = YC - 48; keep.push(q); cur = q.s + q.w; }
+        pieces.forEach(function (q) { q.h = 72; q.y = y72; out.push(q); });
+        // mensola a giorno H. 24 sotto tutti i pezzi diritti (non sotto l'angolo)
+        pieces.filter(function (q) { return q.t !== 'pensile_angolo'; }).forEach(function (q) {
+          var f2 = bestFill(q.w, [120, 90, 60, 45]), x2 = q.s; f2.forEach(function (v) { out.push({ t: 'oriz24', w: v, s: x2, h: 24, y: y24 }); x2 += v; });
         });
       });
-      out = out.concat(keep);
     }
     return out.sort(function (x, y) { return (x.t === 'retro' || x.t === 'boipan' ? -1 : 0) - (y.t === 'retro' || y.t === 'boipan' ? -1 : 0) || x.s - y.s; });
   }
@@ -3749,7 +3759,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function show3d(plan) {
     K3.scene = build3d(plan);
-    if (plan.style) { KR.fin = plan.style === 'altea5' ? { ante: 3, top: 2, man: 3 } : { ante: 3, top: 1, man: 3 }; krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
+    if (plan.style) { KR.fin = plan.style === 'altea5' ? { ante: 3, top: 2, man: 3 } : { ante: 4, top: 1, man: 3 }; krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
     KR.desc = { h: plan.h || { b: 72, c: 216, p: 72 }, runs: K3.scene.runs || [], fin: KR.fin, walls: (K3.scene.walls || []).filter(function (w) { return w[0][1] === 0 && w[1][1] === 0; }) };
     krProg(); krSync();
     YAW0 = K3.scene.yaw0 != null ? K3.scene.yaw0 : 0.5;
