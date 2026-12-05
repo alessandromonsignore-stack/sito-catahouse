@@ -59,6 +59,9 @@
 #kr-som .gal-strip span{font-size:.74rem}
 #kr-som .gal-strip button.on{border-color:#e9dcc6!important;border-width:2px!important}
 #kr-som .gal-strip button.sel{background:#c8a46e!important;color:#171513!important}
+#sofa-back{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;background:#c8a46e;color:#171513;border:0;border-radius:999px;padding:13px 22px;font:inherit;font-weight:600;font-size:.95rem;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer;transition:transform .3s}
+#sofa-back.on{transform:translate(-50%,0)}
+@media (max-width:760px){#sofa-back{bottom:84px;font-size:.85rem;padding:11px 16px;white-space:nowrap}}
 </style>
 <style>
 /* Layout: showroom di sera — fondo nero caldo, luce d'ottone sul disegno, titoli geometrici come il marchio, rosso solo nei punti */
@@ -4248,7 +4251,7 @@ section[id] { scroll-margin-top: 90px; }
   // colori del rivestimento scelto: foto del tessuto vero sul bottone
   function krSof() { var F = SOFD[KR.fin.sof != null ? KR.fin.sof : 2]; krFin.querySelectorAll('[data-fk="soc"]').forEach(function (b, i) { var c = F.c[i]; b.hidden = !c; if (!c) return; b.style.backgroundImage = 'url(/tex/divano/' + c[1] + ')'; b.textContent = "Farbe " + c[0]; b.setAttribute('aria-pressed', i === (KR.fin.soc || 0) ? 'true' : 'false'); }); }
   var SOFL_IT = {"forma": "Divano: forma", "forme": ["Lineare", "Penisola a sinistra", "Penisola a destra"], "model": "Divano: modello", "pen": "Divano: tipo di penisola", "vers": "Divano: versione", "head": "Poggiatesta", "headUp": "poggiatesta alzati", "headDown": "Abbassati", "headUpB": "Alzati", "yes": "Sì", "no": "No", "relax": "Relax", "relax1": "1 sistema relax su richiesta", "relaxN": "{n} sistemi relax su richiesta", "none": "Nessuno", "feet": "Piedini", "std": "di serie", "pouf": "Pouff", "comp": "Componibile {n} pezzi", "runner": "Seduta che si allunga in avanti", "verif": "(quantità da verificare)", "titolo": "Il divano", "ptipi": {"pouf": "Penisola con pouff", "pen": "Penisola", "panch": "Penisola senza schienale", "lin": "Divano dritto"}, "relaxOn": "con sistemi relax (posti da definire col cliente, fino a {n})", "mat": {"metallo": "Metallo", "legno": "Legno", "sosp": "Nascosti (divano sospeso)"}, "poufQ": "Pouff quadrato", "poufR": "Pouff rotondo", "riv": "Divano: rivestimento", "rtipi": {"pelle": "Pelle", "eco": "Ecopelle", "tess": "Tessuto", "vel": "Velluto", "pet": "Tessuto pet (antigraffio)"}, "colore": "Divano: colore", "col": {"nero": "nero", "cromo": "cromo", "marrone": "marrone", "wengè": "wengè", "naturale": "naturale", "bianco": "bianco", "bronzo": "bronzo", "oro": "oro", "grigio": "grigio", "titanio": "titanio", "champagne": "champagne", "rame": "rame"}};
-  var SOFLX, SOFL = {"forma": "Sofa: Form", "forme": ["Gerade", "Recamiere links", "Recamiere rechts"], "model": "Sofa: Modell", "pen": "Sofa: Art der Recamiere", "vers": "Sofa: Ausführung", "head": "Kopfstützen", "headUp": "Kopfstützen hochgestellt", "headDown": "Abgesenkt", "headUpB": "Hochgestellt", "yes": "Ja", "no": "Nein", "relax": "Relax", "relax1": "1 Relaxsystem auf Anfrage", "relaxN": "{n} Relaxsysteme auf Anfrage", "none": "Keine", "feet": "Füße", "std": "Serie", "pouf": "Hocker", "comp": "Modular, {n} Elemente", "runner": "Sitz, der sich nach vorn zieht", "verif": "(Menge zu prüfen)", "titolo": "Das Sofa", "ptipi": {"pouf": "Recamiere mit Hocker", "pen": "Recamiere", "panch": "Recamiere ohne Lehne", "lin": "Gerades Sofa"}, "relaxOn": "mit Relaxfunktion (Plätze mit dem Kunden festlegen, bis {n})", "mat": {"metallo": "Metall", "legno": "Holz", "sosp": "Unsichtbar (schwebendes Sofa)"}, "poufQ": "Eckiger Hocker", "poufR": "Runder Hocker", "riv": "Sofa: Bezug", "rtipi": {"pelle": "Leder", "eco": "Kunstleder", "tess": "Stoff", "vel": "Samt", "pet": "Kratzfester Stoff"}, "colore": "Sofa: Farbe", "col": {"nero": "schwarz", "cromo": "verchromt", "marrone": "braun", "wengè": "Wenge", "naturale": "natur", "bianco": "weiß", "bronzo": "Bronze", "oro": "gold", "grigio": "grau", "titanio": "Titan", "champagne": "Champagner", "rame": "Kupfer"}, "prev": "Vorheriges Sofa", "next": "Nächstes Sofa", "scegli": "Dieses Sofa wählen", "scelto": "Ihr Sofa"}; SOFLX = SOFL;
+  var SOFLX, SOFL = {"forma": "Sofa: Form", "forme": ["Gerade", "Recamiere links", "Recamiere rechts"], "model": "Sofa: Modell", "pen": "Sofa: Art der Recamiere", "vers": "Sofa: Ausführung", "head": "Kopfstützen", "headUp": "Kopfstützen hochgestellt", "headDown": "Abgesenkt", "headUpB": "Hochgestellt", "yes": "Ja", "no": "Nein", "relax": "Relax", "relax1": "1 Relaxsystem auf Anfrage", "relaxN": "{n} Relaxsysteme auf Anfrage", "none": "Keine", "feet": "Füße", "std": "Serie", "pouf": "Hocker", "comp": "Modular, {n} Elemente", "runner": "Sitz, der sich nach vorn zieht", "verif": "(Menge zu prüfen)", "titolo": "Das Sofa", "ptipi": {"pouf": "Recamiere mit Hocker", "pen": "Recamiere", "panch": "Recamiere ohne Lehne", "lin": "Gerades Sofa"}, "relaxOn": "mit Relaxfunktion (Plätze mit dem Kunden festlegen, bis {n})", "mat": {"metallo": "Metall", "legno": "Holz", "sosp": "Unsichtbar (schwebendes Sofa)"}, "poufQ": "Eckiger Hocker", "poufR": "Runder Hocker", "riv": "Sofa: Bezug", "rtipi": {"pelle": "Leder", "eco": "Kunstleder", "tess": "Stoff", "vel": "Samt", "pet": "Kratzfester Stoff"}, "colore": "Sofa: Farbe", "col": {"nero": "schwarz", "cromo": "verchromt", "marrone": "braun", "wengè": "Wenge", "naturale": "natur", "bianco": "weiß", "bronzo": "Bronze", "oro": "gold", "grigio": "grau", "titanio": "Titan", "champagne": "Champagner", "rame": "Kupfer"}, "prev": "Vorheriges Sofa", "next": "Nächstes Sofa", "scegli": "Dieses Sofa wählen", "scelto": "Ihr Sofa", "back": "↓ Zurück zur Sofa-Auswahl"}; SOFLX = SOFL;
   // configuratore del divano Samoa: forma, modello (tutti quelli che ci stanno), tipo di penisola, poggiatesta, relax, piedi e pouff
   // come nel listino del modello scelto; il progetto e il 3D si ridisegnano a ogni scelta
   function sofaPulito(d) { return window.CHSofa.cap(String(d || '').replace(/\s*\d[\d, o]*sistem[ai] relax su richiesta/i, '').replace(/\bDX-SX\b/g, '').replace(/\s+/g, ' ').trim()); }
@@ -4344,7 +4347,7 @@ section[id] { scroll-margin-top: 90px; }
     else if (a === 'fnext') { GAL.f++; galRedraw(P); }
     else if (a[0] === 'f') { GAL.f = +a.slice(1); galRedraw(P); }
     else if (a[0] === 'i') { GAL.i = +a.slice(1); GAL.f = 0; galRedraw(P); }
-    else if (a === 'pick') { P.sofaO = null; sofaApplica(P, GAL.i); render(P, lp[1]); }
+    else if (a === 'pick') { P.sofaO = null; sofaApplica(P, GAL.i); render(P, lp[1]); sofaShow(); }
   });
   // col dito: scorri a destra o a sinistra sulla foto per cambiare divano
   (function () {
@@ -4378,21 +4381,39 @@ section[id] { scroll-margin-top: 90px; }
     h += '<p>' + esc(SOFL.colore) + '</p><div class="kr-sw">' + sw + '</div>';
     box.innerHTML = h;
   }
+  // dopo una scelta sul divano: la pagina sale al disegno 3D e inquadra il divano, poi un pulsante riporta giù alle scelte
+  var sofaShowT = null;
+  function sofaShow() {
+    var w = document.getElementById('kr-wrap'); if (!w) return;
+    var y = w.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    var tries = 0;
+    clearInterval(sofaShowT);
+    sofaShowT = setInterval(function () {
+      tries++;
+      try { if (tries >= 3 && window.CH3D && window.CH3D._sofaC && KR.state === 'ok') { var c = window.CH3D._sofaC(); if (isFinite(c[0])) { window.CH3D._look([c[0], 40, c[2]], [0.35, 0.55, -0.75], 300); clearInterval(sofaShowT); } } } catch (e) {}
+      if (tries > 25) clearInterval(sofaShowT);
+    }, 200);
+    var b = document.getElementById('sofa-back');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'sofa-back'; b.textContent = SOFL.back; b.addEventListener('click', function () { var s = document.getElementById('kr-som'); if (s) window.scrollTo({ top: s.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' }); b.classList.remove('on'); }); document.body.appendChild(b); }
+    b.classList.add('on');
+    clearTimeout(b.__t); b.__t = setTimeout(function () { b.classList.remove('on'); }, 15000);
+  }
   function sofaFin(fi, ci) { KR.fin.sof = fi; KR.fin.soc = ci; if (window.CH3D) { window.CH3D.setFin('sof', fi); window.CH3D.setFin('soc', ci); } krProg(); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#kr-som [data-so]'); if (!b) return;
     var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAll) return;
     var k = b.getAttribute('data-so'), v = b.getAttribute('data-sv'), P = lp[0], o = sofaO(P);
-    if (k === 'rt') { var t = SOFT_TIPI.filter(function (x) { return x[0] === v; })[0]; sofaFin(t[1][0], 0); krSom(P); return; }
-    if (k === 'col') { var q = v.split(':'); sofaFin(+q[0], +q[1]); krSom(P); return; }
-    if (k === 'mod') { P.sofaO = null; sofaApplica(P, +v); render(P, lp[1]); return; }
+    if (k === 'rt') { var t = SOFT_TIPI.filter(function (x) { return x[0] === v; })[0]; sofaFin(t[1][0], 0); krSom(P); sofaShow(); return; }
+    if (k === 'col') { var q = v.split(':'); sofaFin(+q[0], +q[1]); krSom(P); sofaShow(); return; }
+    if (k === 'mod') { P.sofaO = null; sofaApplica(P, +v); render(P, lp[1]); sofaShow(); return; }
     if (k === 'forma') {
       if (!P.divano) return; var m = P.sofa && P.sofa.modello; P.divano.forma = v; P.sofaO = null;
-      withSofa(P).then(function () { var i = -1; (P.sofaAll || []).forEach(function (r, j) { if (i < 0 && r.modello === m) i = j; }); sofaApplica(P, i < 0 ? 0 : i); render(P, lp[1]); });
+      withSofa(P).then(function () { var i = -1; (P.sofaAll || []).forEach(function (r, j) { if (i < 0 && r.modello === m) i = j; }); sofaApplica(P, i < 0 ? 0 : i); render(P, lp[1]); sofaShow(); });
       return;
     }
     o[k] = k === 'tipo' ? v : +v;
-    sofaApplica(P); render(P, lp[1]);
+    sofaApplica(P); render(P, lp[1]); sofaShow();
   });
   function sofaOpt3d(s) {
     var o = s && s.opt; if (!o) return null;
