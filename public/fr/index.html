@@ -987,7 +987,7 @@ section[id] { scroll-margin-top: 90px; }
             </div>
           </div>
           <div class="kr-wrap" id="kr-wrap"><div class="kr" id="kr"></div><p class="k3-hint">Faites glisser pour tourner</p></div>
-          <div class="kr-fin" id="kr-fin"><p>Portes</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Chêne naturel</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Laqué blanc mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gris anthracite</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Vert sauge</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Vert forêt brillant</button></div><p>Plan de travail</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Béton</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marbre blanc</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix noir</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Chêne</button></div><p>Poignées</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Noir</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Inox</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Or bruni</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Gorge (sans poignées)</button></div></div>
+          <div class="kr-fin" id="kr-fin"><p>Portes</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Chêne naturel</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Laqué blanc mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gris anthracite</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Vert sauge</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Vert forêt brillant</button></div><p>Deux couleurs</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">Une couleur</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Meubles bas d’une autre couleur</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Colonnes d’une autre couleur</button></div><p class="kr-a2" hidden>Deuxième couleur</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Chêne naturel</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Laqué blanc mat</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Gris anthracite</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Vert sauge</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Vert forêt brillant</button></div><p>Plan de travail</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Béton</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marbre blanc</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix noir</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Chêne</button></div><p>Poignées</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Noir</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Inox</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Or bruni</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Gorge (sans poignées)</button></div></div>
           <div class="k3-wrap" id="k3-wrap" hidden>
             <svg id="k3d" role="img" tabindex="0" aria-label="Vue 3D de la cuisine proposée"></svg>
             <p class="k3-hint" id="k3-hint">Faites glisser pour tourner</p>
@@ -3536,7 +3536,7 @@ section[id] { scroll-margin-top: 90px; }
   // altezze scelte dal cliente (listino Prima Cucine): basi H. 72/78, colonne H. 204/216/228, pensili H. 36-96 allineati alle colonne
   function setH(hh) { hh = hh || {}; var b = hh.b || 72, c = hh.c || 216, p = hh.p || 72; HB = b + 14; HT = HB + 4; HH = c; HW = c - p; WALLH = Math.max(250, c + 30); }
   var QUOTE = false; // true per rimostrare le quote nel 3D
-  var KR = { state: null, desc: null, fin: { ante: 0, top: 0, man: 0 } }, krFin = document.getElementById('kr-fin');
+  var KR = { state: null, desc: null, fin: { ante: 0, top: 0, man: 0, two: 0, ante2: 2 } }, krFin = document.getElementById('kr-fin');
   var K3 = { yaw: YAW0, pitch: PITCH0, wire: false, mode: 'real', scene: null, raf: 0, anim: 0, fresh: false, inView: false };
   var reduce3 = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var FACES = [
@@ -4057,7 +4057,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   function show3d(plan) {
     K3.scene = build3d(plan);
-    if (plan.style) { KR.fin = ({ altea5: { ante: 3, top: 2, man: 3 }, altea1: { ante: 4, top: 1, man: 3 }, domino8: { ante: 0, top: 2, man: 3 }, zoe2: { ante: 2, top: 0, man: 3 }, altea4: { ante: 0, top: 1, man: 3 }, altea2: { ante: 1, top: 2, man: 3 }, altea3: { ante: 2, top: 1, man: 3 } })[plan.style] || { ante: 4, top: 1, man: 3 }; krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
+    if (plan.style) { KR.fin = ({ altea5: { ante: 3, top: 2, man: 3, two: 1, ante2: 2 }, altea1: { ante: 4, top: 1, man: 3 }, domino8: { ante: 0, top: 2, man: 3 }, zoe2: { ante: 2, top: 0, man: 3 }, altea4: { ante: 0, top: 1, man: 3 }, altea2: { ante: 1, top: 2, man: 3 }, altea3: { ante: 2, top: 1, man: 3 } })[plan.style] || { ante: 4, top: 1, man: 3 }; if (KR.fin.two == null) { KR.fin.two = 0; KR.fin.ante2 = KR.fin.ante === 2 ? 1 : 2; } krTwo(); krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
     KR.desc = { h: plan.h || { b: 72, c: 216, p: 72 }, runs: K3.scene.runs || [], fin: KR.fin, walls: (K3.scene.walls || []).filter(function (w) { return w[0][1] === 0 && w[1][1] === 0; }) };
     krProg(); krSync();
     YAW0 = K3.scene.yaw0 != null ? K3.scene.yaw0 : 0.5;
@@ -4122,8 +4122,10 @@ section[id] { scroll-margin-top: 90px; }
       KR.desc.runs.forEach(function (R) { R.mods.forEach(function (m) { if (/^colonna_/.test(m.t) || m.alto) { if (m.t !== 'raccordo') ver += (KR.desc.h.c || 216); } else if (m.t !== 'spazio') { lin += m.w; if (/^(cassettiera|piano_cottura|cestoni)$/.test(m.t)) mid += m.w; } }); });
       mt = 'Apertura con gola Linear (listino Complementi): gola sottotop per basi 10070 m ' + (lin / 100).toFixed(2).replace('.', ',') + (mid ? ', gola intermedia orizzontale 10071 m ' + (mid / 100).toFixed(2).replace('.', ',') : '') + (ver ? ', gola verticale per colonne 10072/10073 m ' + (ver / 100).toFixed(2).replace('.', ',') : '') + ' (metri da verificare)';
     }
-    window.__pcProg = String(window.__pcProg || '').replace(/ \| Finiture scelte dal cliente:.*$/, '') + ' | Finiture scelte dal cliente: ante ' + (window.CH3D ? window.CH3D.ante[KR.fin.ante] : KR.fin.ante) + ', top ' + (window.CH3D ? window.CH3D.top[KR.fin.top] : KR.fin.top) + ' | ' + mt;
+    window.__pcProg = String(window.__pcProg || '').replace(/ \| Finiture scelte dal cliente:.*$/, '') + ' | Finiture scelte dal cliente: ante ' + (window.CH3D ? window.CH3D.ante[KR.fin.ante] : KR.fin.ante) + ', top ' + (window.CH3D ? window.CH3D.top[KR.fin.top] : KR.fin.top) + (KR.fin.two ? ', ' + (KR.fin.two === 1 ? 'basi' : 'colonne') + ' in ' + (window.CH3D ? window.CH3D.ante[KR.fin.ante2] : KR.fin.ante2) + ' (due colori)' : '') + ' | ' + mt;
   }
+  // due colori: la riga del secondo colore si vede solo se il cliente sceglie basi o colonne di un altro colore
+  function krTwo() { krFin.querySelectorAll('.kr-a2').forEach(function (e) { e.hidden = !KR.fin.two; }); }
   function krSync() {
     if (!KR.desc) return;
     var has = KR.desc.runs.length > 0;
@@ -4137,7 +4139,7 @@ section[id] { scroll-margin-top: 90px; }
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-fk'), i = +b.getAttribute('data-fi');
       krFin.querySelectorAll('[data-fk="' + k + '"]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-      KR.fin[k] = i; if (window.CH3D) window.CH3D.setFin(k, i); krProg();
+      KR.fin[k] = i; if (window.CH3D) window.CH3D.setFin(k, i); if (k === 'two') krTwo(); krProg();
 
     });
   });
