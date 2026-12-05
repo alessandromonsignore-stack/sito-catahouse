@@ -4383,7 +4383,9 @@ section[id] { scroll-margin-top: 90px; }
   }
   // dopo una scelta sul divano: la pagina sale al disegno 3D e inquadra il divano, poi un pulsante riporta giù alle scelte
   var sofaShowT = null;
+  function sofaLook() { try { var c = window.CH3D._sofaC(); if (isFinite(c[0])) window.CH3D._look([c[0], 40, c[2]], [0.35, 0.55, -0.75], 300); } catch (e) {} }
   function sofaShow() {
+    KR.fs = Date.now();
     var w = document.getElementById('kr-wrap'); if (!w) return;
     var y = w.getBoundingClientRect().top + window.pageYOffset - 90;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -4474,7 +4476,7 @@ section[id] { scroll-margin-top: 90px; }
     krBtn.hidden = !has || KR.state === 'ko';
     if (!has && K3.mode === 'real') { k3View.querySelector('[data-view="3d"]').click(); return; }
     if (has && K3.mode === 'real' && KR.vis) krLoad();
-    if (KR.state === 'ok' && has) window.CH3D.show(KR.desc);
+    if (KR.state === 'ok' && has) { window.CH3D.show(KR.desc); if (KR.fs && Date.now() - KR.fs < 8000) sofaLook(); }
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { KR.vis = true; krSync(); } }); }, { rootMargin: '600px 0px' }).observe(krWrap); else KR.vis = true;
   krFin.querySelectorAll('[data-fk]').forEach(function (b) {
