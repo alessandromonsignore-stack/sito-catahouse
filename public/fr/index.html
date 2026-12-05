@@ -38,6 +38,27 @@
 #kr-som .kr-img{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:112px;vertical-align:top;padding:6px}
 #kr-som .kr-img img{width:100px;height:62px;object-fit:contain;background:#fff;border-radius:3px}
 #kr-som .kr-img span{font-size:.78rem;line-height:1.2;text-align:center}
+#kr-som{min-width:0;max-width:100%}
+#kr-som .gal{margin:4px 0 10px;width:100%;max-width:min(760px,calc(100vw - 40px));min-width:0}
+#kr-som .gal-big{position:relative;background:#f3f0ea;border-radius:8px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#kr-som .gal-big img{width:100%;height:100%;object-fit:cover;cursor:pointer;user-select:none}
+#kr-som .gal-big img.gal-dis{object-fit:contain;background:#fff}
+#kr-som .gal-ar{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;margin:0;padding:0;background:rgba(23,21,19,.6);color:#fff;font-size:30px;line-height:44px;cursor:pointer}
+#kr-som .gal-prev{left:10px}#kr-som .gal-next{right:10px}
+#kr-som .gal-dots{position:absolute;z-index:3;bottom:10px;left:0;right:0;text-align:center}
+#kr-som .gal-dots button{width:11px;height:11px;border-radius:50%;padding:0;margin:0 4px;border:1px solid #fff;background:rgba(255,255,255,.35)}
+#kr-som .gal-dots button.on{background:#fff}
+#kr-som .gal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+#kr-som .gal-bar b{font-size:1.25rem;letter-spacing:.02em;display:block}
+#kr-som .gal-bar small{opacity:.6;font-size:.75rem}
+#kr-som .gal-pick{background:#c8a46e!important;color:#171513!important;border-color:#c8a46e!important;font-weight:600;padding:11px 16px!important}
+#kr-som .gal-ok{color:#c8a46e;font-weight:600}
+#kr-som .gal-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-behavior:smooth}
+#kr-som .gal-strip button{flex:0 0 auto;width:118px;padding:4px!important;margin:0!important;display:flex;flex-direction:column;align-items:center;gap:4px}
+#kr-som .gal-strip img{width:108px;height:72px;object-fit:cover;border-radius:3px;background:#fff}
+#kr-som .gal-strip span{font-size:.74rem}
+#kr-som .gal-strip button.on{border-color:#e9dcc6!important;border-width:2px!important}
+#kr-som .gal-strip button.sel{background:#c8a46e!important;color:#171513!important}
 </style>
 <style>
 /* Layout: showroom di sera — fondo nero caldo, luce d'ottone sul disegno, titoli geometrici come il marchio, rosso solo nei punti */
@@ -4227,7 +4248,7 @@ section[id] { scroll-margin-top: 90px; }
   // colori del rivestimento scelto: foto del tessuto vero sul bottone
   function krSof() { var F = SOFD[KR.fin.sof != null ? KR.fin.sof : 2]; krFin.querySelectorAll('[data-fk="soc"]').forEach(function (b, i) { var c = F.c[i]; b.hidden = !c; if (!c) return; b.style.backgroundImage = 'url(/tex/divano/' + c[1] + ')'; b.textContent = "col. " + c[0]; b.setAttribute('aria-pressed', i === (KR.fin.soc || 0) ? 'true' : 'false'); }); }
   var SOFL_IT = {"forma": "Divano: forma", "forme": ["Lineare", "Penisola a sinistra", "Penisola a destra"], "model": "Divano: modello", "pen": "Divano: tipo di penisola", "vers": "Divano: versione", "head": "Poggiatesta", "headUp": "poggiatesta alzati", "headDown": "Abbassati", "headUpB": "Alzati", "yes": "Sì", "no": "No", "relax": "Relax", "relax1": "1 sistema relax su richiesta", "relaxN": "{n} sistemi relax su richiesta", "none": "Nessuno", "feet": "Piedini", "std": "di serie", "pouf": "Pouff", "comp": "Componibile {n} pezzi", "runner": "Seduta che si allunga in avanti", "verif": "(quantità da verificare)", "titolo": "Il divano", "ptipi": {"pouf": "Penisola con pouff", "pen": "Penisola", "panch": "Penisola senza schienale", "lin": "Divano dritto"}, "relaxOn": "con sistemi relax (posti da definire col cliente, fino a {n})", "mat": {"metallo": "Metallo", "legno": "Legno", "sosp": "Nascosti (divano sospeso)"}, "poufQ": "Pouff quadrato", "poufR": "Pouff rotondo", "riv": "Divano: rivestimento", "rtipi": {"pelle": "Pelle", "eco": "Ecopelle", "tess": "Tessuto", "vel": "Velluto", "pet": "Tessuto pet (antigraffio)"}, "colore": "Divano: colore", "col": {"nero": "nero", "cromo": "cromo", "marrone": "marrone", "wengè": "wengè", "naturale": "naturale", "bianco": "bianco", "bronzo": "bronzo", "oro": "oro", "grigio": "grigio", "titanio": "titanio", "champagne": "champagne", "rame": "rame"}};
-  var SOFLX, SOFL = {"forma": "Canapé : forme", "forme": ["Droit", "Méridienne à gauche", "Méridienne à droite"], "model": "Canapé : modèle", "pen": "Canapé : type de méridienne", "vers": "Canapé : version", "head": "Têtières", "headUp": "têtières relevées", "headDown": "Baissées", "headUpB": "Relevées", "yes": "Oui", "no": "Non", "relax": "Relax", "relax1": "1 système relax sur demande", "relaxN": "{n} systèmes relax sur demande", "none": "Aucun", "feet": "Pieds", "std": "de série", "pouf": "Pouf", "comp": "Modulable, {n} éléments", "runner": "Assise qui s'avance", "verif": "(quantité à vérifier)", "titolo": "Le canapé", "ptipi": {"pouf": "Méridienne avec pouf", "pen": "Méridienne", "panch": "Méridienne sans dossier", "lin": "Canapé droit"}, "relaxOn": "avec relax (places à définir avec le client, jusqu'à {n})", "mat": {"metallo": "Métal", "legno": "Bois", "sosp": "Cachés (canapé suspendu)"}, "poufQ": "Pouf carré", "poufR": "Pouf rond", "riv": "Canapé : revêtement", "rtipi": {"pelle": "Cuir", "eco": "Similicuir", "tess": "Tissu", "vel": "Velours", "pet": "Tissu anti-griffes"}, "colore": "Canapé : couleur", "col": {"nero": "noir", "cromo": "chromé", "marrone": "marron", "wengè": "wengé", "naturale": "naturel", "bianco": "blanc", "bronzo": "bronze", "oro": "doré", "grigio": "gris", "titanio": "titane", "champagne": "champagne", "rame": "cuivre"}}; SOFLX = SOFL;
+  var SOFLX, SOFL = {"forma": "Canapé : forme", "forme": ["Droit", "Méridienne à gauche", "Méridienne à droite"], "model": "Canapé : modèle", "pen": "Canapé : type de méridienne", "vers": "Canapé : version", "head": "Têtières", "headUp": "têtières relevées", "headDown": "Baissées", "headUpB": "Relevées", "yes": "Oui", "no": "Non", "relax": "Relax", "relax1": "1 système relax sur demande", "relaxN": "{n} systèmes relax sur demande", "none": "Aucun", "feet": "Pieds", "std": "de série", "pouf": "Pouf", "comp": "Modulable, {n} éléments", "runner": "Assise qui s'avance", "verif": "(quantité à vérifier)", "titolo": "Le canapé", "ptipi": {"pouf": "Méridienne avec pouf", "pen": "Méridienne", "panch": "Méridienne sans dossier", "lin": "Canapé droit"}, "relaxOn": "avec relax (places à définir avec le client, jusqu'à {n})", "mat": {"metallo": "Métal", "legno": "Bois", "sosp": "Cachés (canapé suspendu)"}, "poufQ": "Pouf carré", "poufR": "Pouf rond", "riv": "Canapé : revêtement", "rtipi": {"pelle": "Cuir", "eco": "Similicuir", "tess": "Tissu", "vel": "Velours", "pet": "Tissu anti-griffes"}, "colore": "Canapé : couleur", "col": {"nero": "noir", "cromo": "chromé", "marrone": "marron", "wengè": "wengé", "naturale": "naturel", "bianco": "blanc", "bronzo": "bronze", "oro": "doré", "grigio": "gris", "titanio": "titane", "champagne": "champagne", "rame": "cuivre"}, "prev": "Canapé précédent", "next": "Canapé suivant", "scegli": "Choisir ce canapé", "scelto": "Votre canapé"}; SOFLX = SOFL;
   // configuratore del divano Samoa: forma, modello (tutti quelli che ci stanno), tipo di penisola, poggiatesta, relax, piedi e pouff
   // come nel listino del modello scelto; il progetto e il 3D si ridisegnano a ogni scelta
   function sofaPulito(d) { return window.CHSofa.cap(String(d || '').replace(/\s*\d[\d, o]*sistem[ai] relax su richiesta/i, '').replace(/\bDX-SX\b/g, '').replace(/\s+/g, ' ').trim()); }
@@ -4255,7 +4276,7 @@ section[id] { scroll-margin-top: 90px; }
     pied.sort(function (a, b) { return (b.pz === 'DI SERIE') - (a.pz === 'DI SERIE'); });
     // stessi piedi per il cliente (es. due modelli in metallo nero): ne resta uno solo
     var seen = {}; pied = pied.filter(function (a) { var n = piedeNome(a); if (seen[n]) return false; seen[n] = 1; return true; });
-    return { head: uniq(function (a) { return /^POGGIATESTA/i.test(a.d || ''); }), piedi: pied, pouf: uniq(function (a) { return /^POUFF/i.test(a.d || '') && a.L; }) };
+    return { head: uniq(function (a) { return /^POGGIATESTA/i.test(a.d || ''); }), piedi: pied, pouf: (function () { var sh = {}; return uniq(function (a) { return /^POUFF/i.test(a.d || '') && a.L && !/CONTENITORE|LETTO/i.test(a.d); }).filter(function (a) { var k = /ROTOND/i.test(a.d) ? 'r' : 'q'; if (sh[k]) return false; sh[k] = 1; return true; }); })() };
   }
   // nome semplice del piede: materiale e colore
   function piedeNome(a) {
@@ -4296,6 +4317,41 @@ section[id] { scroll-margin-top: 90px; }
   }
   // rivestimenti per tipo: tessuto, tessuto antimacchia (pet), velluto, pelle, ecopelle
   var SOFT_TIPI = [['pelle', [5]], ['eco', [6]], ['tess', [0, 1]], ['vel', [4]], ['pet', [2, 3]]];
+  var SAMOA_SLUG = {"8J. BELOW":"below","8J. CITY":"city","8J. CLOCK":"clock","8J. DANCE":"dance-divano","8J. GHOST":"ghost","8J. NICE":"nice-divano","8J. RACE":"race","8J. SWIFT":"swift","ALTER":"alter-special-alter","ALTER SPECIAL":"alter-special-alter","AMBER":"amber","ANOUK":"anouk","ARES":"ares","ARIEL":"ariel","ASTOR":"astor","ATENA":"atena","ATENA SPECIAL":"atena","AVALON":"avalon","AXEL":"axel","BART":"bart","BEAUTY":"beauty","BEST":"best","BLANK MINIMAL / OPEN":"blank-minimal-blank-open","BOSS":"boss","CAMBER":"camber","CHERRY":"cherry","CLASS":"class","CLIFF":"cliff","CLIMB":"climb","COMFORT":"comfort","CRISP":"crisp-crisp-fly","CRISP FLY":"crisp-crisp-fly","DAFNE":"dafne","DALTON":"dalton","DEEP REAL / REAL HIT":"deep-real-real-hit","DEEP VIBE / VIBE HIT":"deep-vibe-vibe-hit","DIVA":"diva","DOMUS":"domus","DOUBLE":"double","DRESS":"dress","ELITE":"elite-special-elite","ELITE SPECIAL":"elite-special-elite","FLORES":"flores","GINNY":"ginny","GLAMMY":"glammy","GLIDE":"glide","GLOBE":"globe","GRACE":"grace","GROUND":"ground","HILL":"hill","JACK TIDY-JACK TOP":"jack-tidy-jack-top","LIVING BRIGHT":"living-bright-living-chic-living-minimal","LIVING CHIC":"living-bright-living-chic-living-minimal","LIVING MINIMAL":"living-bright-living-chic-living-minimal","LOFT":"loft-special-loft","LOFT SPECIAL":"loft-special-loft","LOGAN":"logan","LOVE":"love","MADISON":"madison","MAX":"max","MEDEA":"medea-special-medea","MEDEA SPECIAL":"medea-special-medea","MONO":"mono","NEWPORT":"newport-special-newport","NEWPORT SPECIAL":"newport-special-newport","NIXON":"nixon","PEPPY":"peppy-special-peppy","PEPPY SPECIAL":"peppy-special-peppy","PETRA":"petra-special-petra","PETRA SPECIAL":"petra-special-petra","PLACE":"place","PLANET":"planet","PULL":"pull","QUICK":"quick-special-quick","QUICK SPECIAL":"quick-special-quick","ROCK":"rock","ROYAL":"royal-special-royal","ROYAL SPECIAL":"royal-special-royal","SASSY":"sassy","SAX":"sax","SHAPE":"shape","SHEER":"sheer-special-sheer","SHEER SPECIAL":"sheer-special-sheer","SKILL":"skill-special-skill","SKILL SPECIAL":"skill-special-skill","SMILE":"smile","SOFTY":"softy","SOUND FLY":"sound-fly-sound-tidy","SOUND TIDY":"sound-fly-sound-tidy","SPACE ACTION":"space-action","SPACE EXPRESS":"space-express","SPACE FLY":"space-fly","SPACE LOOK":"space-look","SPACE SPARK":"space-spark","SPACE SPEED":"space-speed","SPACE TIME":"space-time","SPACE VISION":"space-vision","SPIN":"spin","STAR":"star","STEP":"step-special-step","STEP SPECIAL":"step-special-step","STILL":"still","SUN":"sun","SWING BENT":"swing-bent","SWING SLICK":"swing-slick","SWING TENDER":"swing-tender","TARGET":"target","TITAN":"titan","TOTAL":"total","TOUCH":"touch","URBAN":"urban","WAY":"way-special-way","WAY SPECIAL":"way-special-way","WISE":"wise","WONDER":"wonder","YOUNG":"young-special-young","YOUNG SPECIAL":"young-special-young","ZIPPY":"zippy-special-zippy","ZIPPY SPECIAL":"zippy-special-zippy","ZOOM":"zoom"}, SAMOA_FOTO = {"camber":3,"beauty":1,"sheer-special-sheer":3,"young-special-young":3,"space-look":3,"ares":3,"alter-special-alter":3,"wonder":3,"space-time":3,"anouk":3,"peppy-special-peppy":3,"class":3,"star":3,"rock":3,"smile":3,"climb":2,"dafne":3,"clock":3,"ghost":3,"nice-divano":3,"nixon":3,"domus":3,"city":3,"madison":3,"best":3,"urban":2,"diva":3,"sun":2,"love":2,"boss":3,"zippy-special-zippy":3,"deep-real-real-hit":3,"dalton":3,"ground":3,"shape":3,"wise":3,"planet":1,"deep-vibe-vibe-hit":3,"space-vision":3,"cherry":3,"newport-special-newport":3,"jack-tidy-jack-top":3,"hill":3,"ginny":3,"cliff":3,"bart":3,"dance-divano":3,"still":1,"crisp-crisp-fly":3,"max":3,"medea-special-medea":3,"space-speed":3,"double":3,"globe":1,"astor":3,"swing-slick":3,"target":3,"spin":3,"sound-fly-sound-tidy":3,"dress":2,"titan":3,"glammy":3,"flores":1,"logan":3,"space-action":3,"swift":3,"softy":1,"glide":3,"pull":3,"space-express":3,"royal-special-royal":3,"space-fly":3,"quick-special-quick":3,"swing-tender":3,"place":3,"race":3,"touch":3,"blank-minimal-blank-open":3,"grace":3,"comfort":3,"avalon":3,"amber":1,"zoom":3,"below":3,"axel":2,"sax":3,"atena":3,"elite-special-elite":3,"loft-special-loft":3,"sassy":3,"way-special-way":3,"petra-special-petra":2,"total":3,"step-special-step":3,"mono":3,"living-bright-living-chic-living-minimal":3,"swing-bent":3,"ariel":1,"space-spark":3,"skill-special-skill":3};
+  // vetrina dei divani: foto vere del catalogo Samoa, si scorre col dito o con le frecce e si sceglie
+  function galSlug(m) { return SAMOA_SLUG[m] || ''; }
+  function galFoto(m, i) { var s = galSlug(m), n = SAMOA_FOTO[s] || 0; return n ? '/divani/' + s + '-' + (i % n) + '.jpg' : ''; }
+  function galN(m) { return SAMOA_FOTO[galSlug(m)] || 0; }
+  var GAL = { i: 0, f: 0 };
+  function galHtml(plan) {
+    var all = plan.sofaAll, cur = plan.sofaMi || 0, i = Math.max(0, Math.min(GAL.i, all.length - 1)), m = all[i].modello, n = galN(m), img = galFoto(m, GAL.f) , dis = sofaImg(m);
+    var h = '<div class="gal" id="gal"><div class="gal-big">' +
+      (img ? '<img src="' + img + '" alt="' + esc(window.CHSofa.cap(m)) + '" draggable="false" data-gal="fnext">' : '<img class="gal-dis" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(dis) + '" alt="">') +
+      '<button type="button" class="gal-ar gal-prev" data-gal="prev" aria-label="' + esc(SOFL.prev) + '">‹</button><button type="button" class="gal-ar gal-next" data-gal="next" aria-label="' + esc(SOFL.next) + '">›</button>' +
+      (n > 1 ? '<div class="gal-dots">' + Array.apply(null, Array(n)).map(function (_, k) { return '<button type="button" data-gal="f' + k + '" aria-label="' + (k + 1) + '"' + (k === GAL.f % n ? ' class="on"' : '') + '></button>'; }).join('') + '</div>' : '') +
+      '</div><div class="gal-bar"><div><b>' + esc(window.CHSofa.cap(m)) + '</b></div>' +
+      (i === cur ? '<span class="gal-ok">✓ ' + esc(SOFL.scelto) + '</span>' : '<button type="button" class="gal-pick" data-gal="pick">' + esc(SOFL.scegli) + '</button>') + '</div>' +
+      '<div class="gal-strip">' + all.map(function (r, k) { var t = galFoto(r.modello, 0); return '<button type="button" data-gal="i' + k + '" class="' + (k === i ? 'on' : '') + (k === cur ? ' sel' : '') + '" title="' + esc(window.CHSofa.cap(r.modello)) + '">' + (t ? '<img loading="lazy" src="' + t + '" alt="">' : '<img loading="lazy" class="gal-dis" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(sofaImg(r.modello)) + '" alt="">') + '<span>' + esc(window.CHSofa.cap(r.modello)) + '</span></button>'; }).join('') + '</div></div>';
+    return h;
+  }
+  function galRedraw(plan) { var g = document.getElementById('gal'); if (!g) return; var tmp = document.createElement('div'); tmp.innerHTML = galHtml(plan); var sl = g.querySelector('.gal-strip').scrollLeft; g.replaceWith(tmp.firstChild); var ng = document.getElementById('gal'), st = ng.querySelector('.gal-strip'), on = st.querySelector('.on'); st.scrollLeft = sl; if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }
+  function galGo(d) { var lp = lastPlan.soggiorno; if (!lp) return; var n = lp[0].sofaAll.length; GAL.i = (GAL.i + d + n) % n; GAL.f = 0; galRedraw(lp[0]); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#gal [data-gal]'); if (!b) return;
+    var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAll) return;
+    var a = b.getAttribute('data-gal'), P = lp[0];
+    if (a === 'prev') galGo(-1); else if (a === 'next') galGo(1);
+    else if (a === 'fnext') { GAL.f++; galRedraw(P); }
+    else if (a[0] === 'f') { GAL.f = +a.slice(1); galRedraw(P); }
+    else if (a[0] === 'i') { GAL.i = +a.slice(1); GAL.f = 0; galRedraw(P); }
+    else if (a === 'pick') { P.sofaO = null; sofaApplica(P, GAL.i); render(P, lp[1]); }
+  });
+  // col dito: scorri a destra o a sinistra sulla foto per cambiare divano
+  (function () {
+    var x0 = null, y0 = 0;
+    document.addEventListener('touchstart', function (e) { var g = e.target.closest && e.target.closest('#gal .gal-big'); x0 = g ? e.touches[0].clientX : null; y0 = g ? e.touches[0].clientY : 0; }, { passive: true });
+    document.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) galGo(dx < 0 ? 1 : -1); }, { passive: true });
+  })();
   function krSom(plan) {
     var box = document.getElementById('kr-som'); if (!box) return;
     var all = (plan && plan.sofaAll) || [];
@@ -4305,7 +4361,8 @@ section[id] { scroll-margin-top: 90px; }
     function bt(k, v, on, txt, img) { return '<button type="button" class="' + (img != null ? 'kr-img' : '') + '" data-so="' + k + '" data-sv="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (img ? '<img loading="lazy" alt="" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(img) + '">' : '') + '<span>' + esc(txt) + '</span></button>'; }
     var h = '<h4 class="kr-h">' + esc(SOFL.titolo) + '</h4>';
     h += row(SOFL.forma, ['lineare', 'penisola-sx', 'penisola-dx'].map(function (f, i) { return bt('forma', f, s.forma === f, SOFL.forme[i]); }).join(''));
-    h += row(SOFL.model, all.map(function (r, i) { return bt('mod', i, i === (plan.sofaMi || 0), window.CHSofa.cap(r.modello), sofaImg(r.modello)); }).join(''));
+    if (GAL.p !== plan || GAL.mi !== plan.sofaMi) { GAL.p = plan; GAL.mi = plan.sofaMi; GAL.i = plan.sofaMi || 0; GAL.f = 0; }
+    h += '<p>' + esc(SOFL.model) + '</p>' + galHtml(plan);
     if (S.ord.length > 1 || (S.ord[0] && S.ord[0] !== 'lin')) h += row(SOFL.pen, S.ord.map(function (k) { return bt('tipo', k, k === S.tipo, SOFL.ptipi[k], S.tipi[k].img); }).join(''));
     if (S.hasRun) h += row(SOFL.runner, bt('run', 0, !S.run, SOFL.no) + bt('run', 1, !!S.run, SOFL.yes));
     if (acc.head.length) h += row(SOFL.head, bt('head', 0, !o.head, SOFL.no) + bt('head', 1, !!o.head, SOFL.yes));
