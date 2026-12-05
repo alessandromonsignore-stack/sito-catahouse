@@ -39,6 +39,8 @@
 #kr-som .kr-img img{width:100px;height:62px;object-fit:contain;background:#fff;border-radius:3px}
 #kr-som .kr-img span{font-size:.78rem;line-height:1.2;text-align:center}
 #kr-som{min-width:0;max-width:100%}
+.kr-wrap.kr-stick{position:sticky;z-index:6;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+@media (max-width:760px){.kr-wrap{height:min(62vh,74vw)}}
 #kr-som .gal{margin:4px 0 10px;width:100%;max-width:min(760px,calc(100vw - 40px));min-width:0}
 #kr-som .gal-big{position:relative;background:#f3f0ea;border-radius:8px;overflow:hidden;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 #kr-som .gal-big img{width:100%;height:100%;object-fit:cover;cursor:pointer;user-select:none}
@@ -1021,7 +1023,7 @@ section[id] { scroll-margin-top: 90px; }
             </div>
           </div>
           <div class="kr-wrap" id="kr-wrap"><div class="kr" id="kr"></div><p class="k3-hint">Trage pentru a roti</p></div>
-          <div class="kr-fin" id="kr-fin"><p>Uși</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Stejar natural</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gri antracit</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Verde salvie</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Verde pădure lucios</button></div><p>Două culori</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">O singură culoare</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Corpurile de jos în altă culoare</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Coloanele în altă culoare</button></div><p class="kr-a2" hidden>A doua culoare</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Stejar natural</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Gri antracit</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Verde salvie</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Verde pădure lucios</button></div><p>Blat</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Ciment</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marmură albă</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix negru</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Stejar</button></div><p class="kr-sg" hidden>Scaune: structură</p><div class="kr-sg" hidden><button type="button" data-fk="ss" data-fi="0" aria-pressed="false">Alb mat</button><button type="button" data-fk="ss" data-fi="1" aria-pressed="false">Gri plumb mat</button><button type="button" data-fk="ss" data-fi="2" aria-pressed="true">Negru mat</button></div><p class="kr-sg" hidden>Scaune: șezut</p><div class="kr-sg" hidden><button type="button" data-fk="sd" data-fi="0" aria-pressed="false">Alb</button><button type="button" data-fk="sd" data-fi="1" aria-pressed="true">Grej</button><button type="button" data-fk="sd" data-fi="2" aria-pressed="false">Galben</button><button type="button" data-fk="sd" data-fi="3" aria-pressed="false">Gri deschis</button><button type="button" data-fk="sd" data-fi="4" aria-pressed="false">Gri grafit</button><button type="button" data-fk="sd" data-fi="5" aria-pressed="false">Negru</button></div><p class="kr-tv" hidden>Masă și blat de bar</p><div class="kr-tv" hidden><button type="button" data-fk="tav" data-fi="0" aria-pressed="true">Ca blatul</button><button type="button" data-fk="tav" data-fi="1" aria-pressed="false">Stejar vintage</button><button type="button" data-fk="tav" data-fi="2" aria-pressed="false">Nuc canaletto</button><button type="button" data-fk="tav" data-fi="3" aria-pressed="false">Stejar negru</button><button type="button" data-fk="tav" data-fi="4" aria-pressed="false">Alb mat</button><button type="button" data-fk="tav" data-fi="5" aria-pressed="false">Negru</button></div><p class="kr-bo" hidden>Boiserie</p><div class="kr-bo" hidden><button type="button" data-fk="boi" data-fi="0" aria-pressed="false">Stejar alb</button><button type="button" data-fk="boi" data-fi="1" aria-pressed="false">Stejar vintage</button><button type="button" data-fk="boi" data-fi="2" aria-pressed="true">Nuc canaletto</button><button type="button" data-fk="boi" data-fi="3" aria-pressed="false">Stejar negru</button><button type="button" data-fk="boi" data-fi="4" aria-pressed="false">Verde salvie</button><button type="button" data-fk="boi" data-fi="5" aria-pressed="false">Cânepă</button></div><p>Mânere</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Negru</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Inox</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Auriu bronz</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Profil gola (fără mânere)</button></div><div class="kr-dv" id="kr-som" hidden></div><div class="kr-tz" id="kr-tz" hidden></div></div>
+          <div class="kr-fin" id="kr-fin"><div class="kr-dv" id="kr-som" hidden></div><p>Uși</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Stejar natural</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Gri antracit</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Verde salvie</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Verde pădure lucios</button></div><p>Două culori</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">O singură culoare</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Corpurile de jos în altă culoare</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Coloanele în altă culoare</button></div><p class="kr-a2" hidden>A doua culoare</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Stejar natural</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Lăcuit alb mat</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Gri antracit</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Verde salvie</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Verde pădure lucios</button></div><p>Blat</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Ciment</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Marmură albă</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix negru</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Stejar</button></div><p class="kr-sg" hidden>Scaune: structură</p><div class="kr-sg" hidden><button type="button" data-fk="ss" data-fi="0" aria-pressed="false">Alb mat</button><button type="button" data-fk="ss" data-fi="1" aria-pressed="false">Gri plumb mat</button><button type="button" data-fk="ss" data-fi="2" aria-pressed="true">Negru mat</button></div><p class="kr-sg" hidden>Scaune: șezut</p><div class="kr-sg" hidden><button type="button" data-fk="sd" data-fi="0" aria-pressed="false">Alb</button><button type="button" data-fk="sd" data-fi="1" aria-pressed="true">Grej</button><button type="button" data-fk="sd" data-fi="2" aria-pressed="false">Galben</button><button type="button" data-fk="sd" data-fi="3" aria-pressed="false">Gri deschis</button><button type="button" data-fk="sd" data-fi="4" aria-pressed="false">Gri grafit</button><button type="button" data-fk="sd" data-fi="5" aria-pressed="false">Negru</button></div><p class="kr-tv" hidden>Masă și blat de bar</p><div class="kr-tv" hidden><button type="button" data-fk="tav" data-fi="0" aria-pressed="true">Ca blatul</button><button type="button" data-fk="tav" data-fi="1" aria-pressed="false">Stejar vintage</button><button type="button" data-fk="tav" data-fi="2" aria-pressed="false">Nuc canaletto</button><button type="button" data-fk="tav" data-fi="3" aria-pressed="false">Stejar negru</button><button type="button" data-fk="tav" data-fi="4" aria-pressed="false">Alb mat</button><button type="button" data-fk="tav" data-fi="5" aria-pressed="false">Negru</button></div><p class="kr-bo" hidden>Boiserie</p><div class="kr-bo" hidden><button type="button" data-fk="boi" data-fi="0" aria-pressed="false">Stejar alb</button><button type="button" data-fk="boi" data-fi="1" aria-pressed="false">Stejar vintage</button><button type="button" data-fk="boi" data-fi="2" aria-pressed="true">Nuc canaletto</button><button type="button" data-fk="boi" data-fi="3" aria-pressed="false">Stejar negru</button><button type="button" data-fk="boi" data-fi="4" aria-pressed="false">Verde salvie</button><button type="button" data-fk="boi" data-fi="5" aria-pressed="false">Cânepă</button></div><p>Mânere</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Negru</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Inox</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Auriu bronz</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Profil gola (fără mânere)</button></div><div class="kr-tz" id="kr-tz" hidden></div></div>
           <div class="k3-wrap" id="k3-wrap" hidden>
             <svg id="k3d" role="img" tabindex="0" aria-label="Vedere 3D a bucătăriei propuse"></svg>
             <p class="k3-hint" id="k3-hint">Trage pentru a roti</p>
@@ -4338,7 +4340,15 @@ section[id] { scroll-margin-top: 90px; }
     return h;
   }
   function galRedraw(plan) { var g = document.getElementById('gal'); if (!g) return; var tmp = document.createElement('div'); tmp.innerHTML = galHtml(plan); var sl = g.querySelector('.gal-strip').scrollLeft; g.replaceWith(tmp.firstChild); var ng = document.getElementById('gal'), st = ng.querySelector('.gal-strip'), on = st.querySelector('.on'); st.scrollLeft = sl; if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }
-  function galGo(d) { var lp = lastPlan.soggiorno; if (!lp) return; var n = lp[0].sofaAll.length; GAL.i = (GAL.i + d + n) % n; GAL.f = 0; galRedraw(lp[0]); }
+  function galGo(d) { var lp = lastPlan.soggiorno; if (!lp) return; var n = lp[0].sofaAll.length; GAL.i = (GAL.i + d + n) % n; GAL.f = 0; sofaLive(lp, GAL.i); }
+  // sfogliando le foto il divano cambia subito anche nel 3D
+  function sofaLive(lp, i) {
+    var P = lp[0], st = document.querySelector('#gal .gal-strip'), sl = st ? st.scrollLeft : 0;
+    P.sofaO = null; sofaApplica(P, i); render(P, lp[1]);
+    st = document.querySelector('#gal .gal-strip');
+    if (st) { st.scrollLeft = sl; var on = st.querySelector('.on'); if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }
+    sofaStick(); sofaFocus();
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#gal [data-gal]'); if (!b) return;
     var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAll) return;
@@ -4346,7 +4356,7 @@ section[id] { scroll-margin-top: 90px; }
     if (a === 'prev') galGo(-1); else if (a === 'next') galGo(1);
     else if (a === 'fnext') { GAL.f++; galRedraw(P); }
     else if (a[0] === 'f') { GAL.f = +a.slice(1); galRedraw(P); }
-    else if (a[0] === 'i') { GAL.i = +a.slice(1); GAL.f = 0; galRedraw(P); }
+    else if (a[0] === 'i') { GAL.i = +a.slice(1); GAL.f = 0; sofaLive(lp, GAL.i); }
     else if (a === 'pick') { P.sofaO = null; sofaApplica(P, GAL.i); render(P, lp[1]); sofaShow(); }
   });
   // col dito: scorri a destra o a sinistra sulla foto per cambiare divano
@@ -4383,8 +4393,22 @@ section[id] { scroll-margin-top: 90px; }
   }
   // dopo una scelta sul divano: la pagina sale al disegno 3D e inquadra il divano, poi un pulsante riporta giù alle scelte
   var sofaShowT = null;
-  function sofaLook() { try { var c = window.CH3D._sofaC(); if (isFinite(c[0])) window.CH3D._look([c[0], 40, c[2]], [0.35, 0.55, -0.75], 300); } catch (e) {} }
+  function sofaLook() { try { var c = window.CH3D._sofaC(); if (!isFinite(c[0])) return; var w = document.getElementById('kr-wrap'), asp = w ? w.clientWidth / Math.max(1, w.clientHeight) : 1.6, m = Math.max(c[3] || 200, c[5] || 100); window.CH3D._look([c[0], 34, c[2]], [0.3, 0.62, -0.72], Math.max(210, m * (asp < 1.3 ? 1.1 : 0.95) + 40)); } catch (e) {} }
+  function sofaFocus() { KR.fs = Date.now(); [350, 1300].forEach(function (t) { setTimeout(function () { if (KR.state === 'ok') sofaLook(); }, t); }); }
+  // sul cellulare, mentre il cliente sceglie il divano, il 3D resta fermo in alto e si vede cambiare
+  function sofaStick() {
+    var w = document.getElementById('kr-wrap'), s = document.getElementById('kr-som'); if (!w || !s) return false;
+    var on = false;
+    if (window.matchMedia('(max-width:760px)').matches && !s.hidden && KR.state === 'ok' && w.offsetParent) {
+      var h = document.querySelector('header.top'), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = s.getBoundingClientRect();
+      on = r.top < window.innerHeight - 40 && r.bottom > top + w.offsetHeight + 100; w.style.top = top + 'px';
+    }
+    if (on && !w.classList.contains('kr-stick')) sofaFocus();
+    w.classList.toggle('kr-stick', on); return on;
+  }
+  (function () { var q = 0; window.addEventListener('scroll', function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; sofaStick(); }); }, { passive: true }); window.addEventListener('resize', function () { sofaStick(); }); })();
   function sofaShow() {
+    if (sofaStick()) { sofaFocus(); var bb = document.getElementById('sofa-back'); if (bb) bb.classList.remove('on'); return; }
     KR.fs = Date.now();
     var w = document.getElementById('kr-wrap'); if (!w) return;
     var y = w.getBoundingClientRect().top + window.pageYOffset - 90;
@@ -4393,7 +4417,7 @@ section[id] { scroll-margin-top: 90px; }
     clearInterval(sofaShowT);
     sofaShowT = setInterval(function () {
       tries++;
-      try { if ((tries === 6 || tries === 12) && window.CH3D && window.CH3D._sofaC && KR.state === 'ok') { var c = window.CH3D._sofaC(); if (isFinite(c[0])) window.CH3D._look([c[0], 40, c[2]], [0.35, 0.55, -0.75], 300); if (tries === 12) clearInterval(sofaShowT); } } catch (e) {}
+      try { if ((tries === 6 || tries === 12) && window.CH3D && window.CH3D._sofaC && KR.state === 'ok') { sofaLook(); if (tries === 12) clearInterval(sofaShowT); } } catch (e) {}
       if (tries > 25) clearInterval(sofaShowT);
     }, 200);
     var b = document.getElementById('sofa-back');
