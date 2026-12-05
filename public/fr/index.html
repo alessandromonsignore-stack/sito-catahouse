@@ -4453,7 +4453,9 @@ section[id] { scroll-margin-top: 90px; }
   var TZL_IT = {"tm": "Tavolo Zamagna: modello", "tp": "Tavolo: piano", "tb": "Tavolo e sedie: struttura", "sm": "Sedie Zamagna: modello ({n})", "sc": "Sedie: rivestimento", "piani": ["Rovere naturale", "Noce canaletto", "Ceramica calacatta oro", "Ceramica noir desir", "Cemento scuro", "Bianco assoluto opaco", "Vetro dekor fumé"], "basi": ["Nero industry", "Bronzo", "Champagne", "Titanio", "Corten", "Antracite", "Bianco"], "col": ["Tortora", "Grigio antracite", "Verde bosco", "Senape", "Bordeaux", "Blu notte", "Sabbia", "Nero"]};
   var TZL = {"tm": "Table Zamagna : modèle", "tp": "Table : plateau", "tb": "Table et chaises : structure", "sm": "Chaises Zamagna : modèle ({n})", "sc": "Chaises : revêtement", "piani": ["Chêne naturel", "Noyer canaletto", "Céramique calacatta or", "Céramique noir désir", "Béton foncé", "Blanc absolu mat", "Verre dekor fumé"], "basi": ["Noir industry", "Bronze", "Champagne", "Titane", "Corten", "Anthracite", "Blanc"], "col": ["Taupe", "Gris anthracite", "Vert forêt", "Moutarde", "Bordeaux", "Bleu nuit", "Sable", "Noir"], "titolo": "Le coin repas", "forma": "Table : forme", "forme": ["Ronde", "Ovale", "Carrée", "Rectangulaire"], "gambe": "Table : pieds", "sedie": "Les chaises", "poco": "Pour {p} personnes cette table est petite : {n} chaises seulement. Pour tout le monde, choisissez la table rectangulaire.", "back": "↓ Retour aux choix de la table"};
   // zona pranzo Zamagna: modello del tavolo, piano, basamento, modello e colore delle sedie (come su zamagna.it)
-  var TZ_SEDIE = [['Duke A', 'S/2238 A'], ['Duke B', 'S/2237 A'], ['Grace A', 'S/2232 A'], ['Bond', 'S/2188 A'], ['Branch', 'S/2199 A'], ['Pence', 'S/2227 A'], ['Kilt', 'S/2204 A'], ['Game', 'S/2221 A'], ['Fluid A', 'S/2248 A'], ['Futura', 'S/2288'], ['Flexa', 'S/2283']];
+  // tutte le sedie Zamagna e della collezione Temptation (senza gli sgabelli): [nome, codice, foto]
+  var TZ_SEDIE = [['Duke A', 'S/2238 A', 'duke-a'], ['Duke B', 'S/2237 A', 'duke-b'], ['Grace A', 'S/2232 A', 'grace-a'], ['Bond', 'S/2188 A', 'bond'], ['Branch', 'S/2199 A', 'branch'], ['Pence', 'S/2227 A', 'pence'], ['Kilt', 'S/2204 A', 'kilt'], ['Game', 'S/2221 A', 'game'], ['Fluid A', 'S/2248 A', 'fluid-a'], ['Futura', 'S/2288', 'futura'], ['Flexa', 'S/2283', 'flexa'], ['Kids', '', 'kids'], ['Ring', '', 'ring'],
+    ['Lisa A metallo', 'Temptation', 'lisa-a-metallo'], ['Lisa B metallo', 'Temptation', 'lisa-b-metallo'], ['Lisa A legno', 'Temptation', 'lisa-a-legno'], ['Lisa B legno', 'Temptation', 'lisa-b-legno'], ['Bloom A', 'Temptation', 'bloom-a'], ['Bloom B', 'Temptation', 'bloom-b'], ['Terry A metallo', 'Temptation', 'terry-a-metallo'], ['Terry B metallo', 'Temptation', 'terry-b-metallo'], ['Terry A legno', 'Temptation', 'terry-a-legno'], ['Terry B legno', 'Temptation', 'terry-b-legno'], ['Fleur A', 'Temptation', 'fleur-a'], ['Fleur B', 'Temptation', 'fleur-b'], ['Violetta', 'Temptation', 'violetta'], ['Dune', 'Temptation', 'dune'], ['Viola', 'Temptation', 'viola'], ['Roberta', 'Temptation', 'roberta'], ['Bianca con braccioli', 'Temptation', 'bianca-con-braccioli'], ['Bianca senza braccioli', 'Temptation', 'bianca-senza-braccioli']];
   var TZ_SC = ['#a89a88', '#4a4c4f', '#2f4a3c', '#c99a3a', '#6e2430', '#1f2b3d', '#d9d2c4', '#1b1b1b'];
   var lastRendered = null;
   function tzTav(plan) { return plan && plan.tavolo && plan.tavolo.chairs ? plan.tavolo : null; }
@@ -4466,15 +4468,27 @@ section[id] { scroll-margin-top: 90px; }
   }
   // tavolo: la forma la sceglie il cliente (tondo, ovale, quadrato, rettangolare); il modello Zamagna lo prendiamo noi
   var TZ_FORME = ['tondo', 'ovale', 'quad', 'rett'];
-  var ZTIPO_I = { Coast: 'lama', Slide: 'lama', Gateway: 'porta', Jet: 'piega', Post: 'x', Ship: 'xc', Twist: 'ragno', Circle: 'g4', Discovery: 'g4', Zenith: 'g4', Diamond: 'g4t', Freccia: 'g4t', Diapason: 'g4t', 'Alì': 'g4t', Win: 'tel', Apple: 'fil', Flight: 'v', Leo: 'v', Fusion: 'v' };
+  var ZTIPO_I = { Coast: 'lama', Slide: 'lama', Gateway: 'porta', Jet: 'piega', Post: 'x', Ship: 'xc', Twist: 'ragno', Circle: 'g4', Discovery: 'g4', Zenith: 'g4', Diamond: 'g4t', Freccia: 'g4t', Diapason: 'g4t', 'Alì': 'g4t', Win: 'tel', Apple: 'fil', Flight: 'v', Leo: 'v', Fusion: 'v', XL: 'xl' };
+  // collezione Temptation: [nome, gambe nel 3D]
+  var TZ_TEMPT = [['Elia', 'pann'], ['Ettore', 'pann'], ['Downtown', 'pann'], ['Igor', 'xc'], ['Margot', 'g4t'], ['Francis', 'lama']];
+  var TZ_BOTTE = [['Elia', 'pann'], ['Otello', 'pann'], ['Otis', 'pann'], ['Diego', 'pann'], ['Ettore', 'pann'], ['Downtown', 'pann'], ['Igor', 'xc'], ['Margot', 'g4t'], ['Francis', 'lama']];
+  function tzSlug(m) { return m.toLowerCase().replace('ì', 'i').replace(/ /g, '-'); }
   function tzForma(T) { return T.forma || 'rett'; }
   function tzPosti(T) { return (T.chairs || []).length || T.posti || 4; }
   function tzOpz(T) {
-    var f = tzForma(T), out = [], seen = {};
-    function add(t, a, b) { var tp = ZTIPO_I[t[0]] || 'g4t'; if (seen[tp]) return; seen[tp] = 1; out.push({ m: t[0], row: t, tipo: tp, a: a, b: b, img: '/tex/pranzo/t_' + f + '_' + tp + '.jpg?z1' }); }
-    if (f === 'rett') { tzModelli(T).forEach(function (t) { if (t[0] !== 'Apple' && t[0] !== 'Jet') add(t, T.a, T.b || 90); }); if (!out.length) add(['Diapason', 'T/1532', 120, 165, 90], T.a, T.b || 90); }
-    else if (f === 'quad') ZT.forEach(function (t) { if (t[2] === 90 && t[3] === 90 && t[4] === 90) add(t, 90, 90); });
-    else ZT.forEach(function (t) { if (t[0] === 'Apple' || t[0] === 'Jet') add(t, f === 'tondo' ? 120 : t[3], 120); });
+    var f = tzForma(T), out = [], seen = {}, L = T.a, P = T.b || 90, ext = !!(T.zam && T.zam.x > T.zam.L);
+    function add(m, row, a, b, x) { if (seen[m]) return; seen[m] = 1; var o = { m: m, row: row, tipo: ZTIPO_I[m.split(' ')[0]] || 'g4t', a: a, b: b, img: '/tex/pranzo/tv_' + tzSlug(m) + '.jpg?z2' }; for (var k in x || {}) o[k] = x[k]; out.push(o); }
+    if (f === 'rett') {
+      var best = {}; ZT.forEach(function (t) { if (t[0] === 'Apple' || t[0] === 'Jet' || t[2] === t[4]) return; var d = Math.abs(t[2] - L) + Math.abs(t[4] - P) + ((t[3] > t[2]) !== ext ? 30 : 0); if (!best[t[0]] || d < best[t[0]][0]) best[t[0]] = [d, t]; });
+      var cur = T.zam && T.zam.m; if (cur && best[cur]) add(cur, best[cur][1], L, P);
+      ['Circle', 'Diapason', 'Discovery', 'Diamond', 'Freccia', 'Win', 'Zenith', 'Alì', 'Coast', 'Slide', 'Gateway', 'Post', 'Ship', 'Twist', 'Flight', 'Leo', 'Fusion'].forEach(function (m) { if (best[m]) add(m, best[m][1], L, P); });
+      add('XL', null, L, P);
+      TZ_TEMPT.forEach(function (q) { ['fisso', 'allungabile'].forEach(function (v) { add(q[0] + ' ' + v, null, L, P, { tipo: q[1], tt: 1 }); }); });
+    } else if (f === 'quad') ZT.forEach(function (t) { if (t[2] === 90 && t[3] === 90 && t[4] === 90) add(t[0], t, 90, 90); });
+    else {
+      ZT.forEach(function (t) { if (t[0] === 'Apple' || t[0] === 'Jet') add(t[0], t, f === 'tondo' ? 120 : t[3], 120); });
+      if (f === 'ovale') TZ_BOTTE.forEach(function (q) { var a = Math.max(200, Math.min(260, L + 20)); add(q[0] + ' botte', null, a, a >= 220 ? 120 : 110, { tipo: q[1], tt: 1, bt: 1 }); });
+    }
     return out;
   }
   function tzCur(T) { var O = tzOpz(T), want = T.zm || (tzForma(T) === 'rett' && T.zam ? T.zam.m : ''); return O.filter(function (o) { return o.m === want; })[0] || (tzForma(T) === 'rett' ? O.filter(function (o) { return o.m === 'Diapason'; })[0] : (tzForma(T) === 'ovale' && tzPosti(T) > 6 ? O.filter(function (o) { return o.m === 'Jet'; })[0] : null)) || O[0]; }
@@ -4499,15 +4513,15 @@ section[id] { scroll-margin-top: 90px; }
   }
   function tz3d(T) {
     if (!T) return null; var o = tzCur(T), f = tzForma(T);
-    var r = { m: o ? o.m : 'Diapason', forma: f, a: T.a, b: T.b || 90, c: T.c, z0: T.z0, z1: T.z1, chairs: T.chairs, sm: (TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0])[0], tondo: f === 'tondo' };
+    var r = { m: o ? o.m : 'Diapason', tipo: o ? o.tipo : '', bt: o ? o.bt : 0, forma: f, a: T.a, b: T.b || 90, c: T.c, z0: T.z0, z1: T.z1, chairs: T.chairs, sm: (TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0])[0], tondo: f === 'tondo' };
     if (f !== 'rett' && o) tzShape(r, o, T);
     return r;
   }
   function tzTxt(plan) {
     var T = tzTav(plan); if (!T) return '';
     var o = tzCur(T), t = o && o.row, s = TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0], f = tzForma(T), r = tz3d(T);
-    var fn = { tondo: 'tondo Ø 120', ovale: 'ovale ' + (o ? o.a + ' × ' + o.b : ''), quad: 'quadrato 90 × 90', rett: 'rettangolare' }[f];
-    return ', tavolo ' + fn + ' Zamagna ' + (t ? t[0] + ' ' + t[1] + ' L. ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + ' P. ' + t[4] : '') + ' piano ' + TZL_IT.piani[KR.fin.tp != null ? KR.fin.tp : 1] + ' basamento ' + TZL_IT.basi[KR.fin.tb || 0] + ', ' + (r.chairs || []).length + ' sedie Zamagna ' + s[0] + (s[1] ? ' ' + s[1] : '') + ' struttura ' + TZL_IT.basi[KR.fin.tb || 0] + ' rivestimento ' + TZL_IT.col[KR.fin.sc || 0] + ' (colore da scegliere sul campionario)';
+    var fn = { tondo: 'tondo Ø 120', ovale: (o && o.bt ? 'a botte ' : 'ovale ') + (o ? o.a + ' × ' + o.b : ''), quad: 'quadrato 90 × 90', rett: 'rettangolare' }[f];
+    return ', tavolo ' + fn + ' Zamagna ' + (o && o.tt ? 'Temptation ' + o.m + ' (misura da definire)' : t ? t[0] + ' ' + t[1] + ' L. ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + ' P. ' + t[4] : o ? o.m : '') + ' piano ' + TZL_IT.piani[KR.fin.tp != null ? KR.fin.tp : 1] + ' basamento ' + TZL_IT.basi[KR.fin.tb || 0] + ', ' + (r.chairs || []).length + ' sedie Zamagna ' + (s[1] === 'Temptation' ? 'Temptation ' + s[0] : s[0] + (s[1] ? ' ' + s[1] : '')) + ' struttura ' + TZL_IT.basi[KR.fin.tb || 0] + ' rivestimento ' + TZL_IT.col[KR.fin.sc || 0] + ' (colore da scegliere sul campionario)';
   }
   var TZ_ICO = {
     tondo: '<circle cx="50" cy="40" r="20"/>', ovale: '<ellipse cx="50" cy="40" rx="30" ry="18"/>', quad: '<rect x="32" y="22" width="36" height="36" rx="2"/>', rett: '<rect x="18" y="26" width="64" height="28" rx="2"/>' };
@@ -4526,7 +4540,7 @@ section[id] { scroll-margin-top: 90px; }
     }).join('') + '</div>';
     if (nc < p) h += '<p class="tz-poco">' + esc(TZL.poco.replace('{p}', p).replace('{n}', nc)) + '</p>';
     if (O.length > 1) h += '<p>' + esc(TZL.gambe) + '</p><div class="tz-strip" data-k="g">' + O.map(function (o, i) { return tile('tg', i, cur && o.m === cur.m, '<img loading="lazy" src="' + o.img + '" alt="">'); }).join('') + '</div>';
-    h += '<p>' + esc(TZL.sedie) + ' (' + nc + ')</p><div class="tz-strip" data-k="s">' + TZ_SEDIE.map(function (s, i) { return tile('sm', i, i === (T.sm || 0), '<img loading="lazy" src="/tex/pranzo/s_' + i + '.jpg?z1" alt="">'); }).join('') + '</div>';
+    h += '<p>' + esc(TZL.sedie) + ' (' + nc + ')</p><div class="tz-strip" data-k="s">' + TZ_SEDIE.map(function (s, i) { return tile('sm', i, i === (T.sm || 0), '<img loading="lazy" src="/tex/pranzo/sd_' + s[2] + '.jpg?z2" alt="">'); }).join('') + '</div>';
     h += row(TZL.tp, TZL.piani.map(function (n, i) { return bt('tp', i, i === (KR.fin.tp != null ? KR.fin.tp : 1), n); }).join(''));
     h += row(TZL.tb, TZL.basi.map(function (n, i) { return bt('tb', i, i === (KR.fin.tb || 0), n); }).join(''));
     h += row(TZL.sc, TZL.col.map(function (n, i) { return bt('sc', i, i === (KR.fin.sc || 0), n, 'border-left:14px solid ' + TZ_SC[i]); }).join(''));
