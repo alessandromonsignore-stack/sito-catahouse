@@ -4017,7 +4017,15 @@ section[id] { scroll-margin-top: 90px; }
       if (plan.sofa && window.CHSofa) {
         var sw = window.CHSofa.boxes(plan.sofa, { flip: true }), dc = sog.dz ? (sog.dz.s0 + sog.dz.s1) / 2 : sog.L / 2;
         var dsv = plan.lroom ? Math.max(180, Math.min(285, plan.lroom - sw.D - 60)) : 290;
-        window.CHSofa.boxes(plan.sofa, { flip: true, x: xs + dc - sw.W / 2, z: dsv + sw.D }).boxes.forEach(function (b) { S.boxes.push(b); if (lvRun) lvRun.lv.sofa.push({ t: String(b.kind).split(' ')[1], x0: b.x0 - xs, x1: b.x1 - xs, z0: b.z0, z1: b.z1 }); });
+        var sbx = window.CHSofa.boxes(plan.sofa, { flip: true, x: xs + dc - sw.W / 2, z: dsv + sw.D }).boxes; sbx.forEach(function (b) { S.boxes.push(b); if (lvRun) lvRun.lv.sofa.push({ t: String(b.kind).split(' ')[1], x0: b.x0 - xs, x1: b.x1 - xs, z0: b.z0, z1: b.z1 }); });
+        // pouff scelto dal cliente: davanti alla parte dritta del divano
+        var po = plan.sofa.opt && plan.sofa.opt.pouf, ms = null;
+        sbx.forEach(function (b) { if (b.kind === 'sofa seat' && (!ms || b.z0 > ms.z0)) ms = b; });
+        if (po && ms) {
+          var pr = !(parseFloat(po.P) > 0), pw = po.L || 60, pd = pr ? pw : parseFloat(po.P), pcx = (function () { var a = 1e9, b = -1e9; sbx.forEach(function (q) { if (q.kind === 'sofa seat' && Math.abs(q.z0 - ms.z0) < 3) { a = Math.min(a, q.x0); b = Math.max(b, q.x1); } }); return (a + b) / 2; })(), pz1 = ms.z0 - 18, ph = parseFloat(po.H) || 43;
+          var pb = { x0: pcx - pw / 2, x1: pcx + pw / 2, y0: 0, y1: ph, z0: pz1 - pd, z1: pz1, kind: 'sofa seat', deco: [] };
+          S.boxes.push(pb); if (lvRun) lvRun.lv.pouf = { x0: pb.x0 - xs, x1: pb.x1 - xs, z0: pb.z0, z1: pb.z1, h: ph, round: pr };
+        }
         S.dims.push({ a: [xs + dc, 0], b: [xs + dc, dsv], t: String(dsv) });
       }
       if (plan.lroom) {
