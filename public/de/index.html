@@ -39,6 +39,7 @@
 #kr-som .kr-img img{width:100px;height:62px;object-fit:contain;background:#fff;border-radius:3px}
 #kr-som .kr-img span{font-size:.78rem;line-height:1.2;text-align:center}
 #kr-som{min-width:0;max-width:100%}
+#kr-tz{min-width:0;max-width:100%}#kr-tz .tz-forme,#kr-tz .tz-strip{display:flex;gap:8px;margin:0 0 6px}#kr-tz .tz-strip{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;max-width:min(760px,calc(100vw - 40px))}#kr-tz .tz-t{position:relative;flex:0 0 auto;margin:0!important;padding:4px!important;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent!important;color:inherit!important}#kr-tz .tz-t[aria-pressed="true"]{border-color:#c8a46e!important;box-shadow:0 0 0 2px #c8a46e inset;background:rgba(200,164,110,.12)!important}#kr-tz .tz-t i{position:absolute;top:4px;right:6px;font-style:normal;color:#171513;background:#c8a46e;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:.75rem;text-align:center}#kr-tz .tz-f{flex:1 1 0;min-width:0}#kr-tz .tz-f svg{width:100%;max-width:110px;height:auto}#kr-tz .tz-f span{font-size:.8rem;text-align:center;white-space:nowrap;line-height:1.2}@media (max-width:760px){#kr-tz .tz-f span{font-size:.64rem}#kr-tz .tz-f{padding:4px 2px!important}}#kr-tz .tz-pn{fill:#8a6a4a;stroke:#c8a46e;stroke-width:2}#kr-tz .tz-sd{fill:rgba(200,164,110,.55)}#kr-tz .tz-strip img{width:140px;height:100px;object-fit:cover;border-radius:3px;display:block}#kr-tz .tz-poco{text-transform:none!important;letter-spacing:0!important;font-size:.85rem!important;color:#e0c79a!important}@media (max-width:760px){#kr-tz .tz-strip img{width:112px;height:80px}}
 .kr-wrap.kr-stick{position:sticky;z-index:6;box-shadow:0 10px 22px rgba(0,0,0,.5)}
 @media (max-width:760px){.kr-wrap{height:min(62vh,74vw)}}
 #kr-som .gal{margin:4px 0 10px;width:100%;max-width:min(760px,calc(100vw - 40px));min-width:0}
@@ -1023,7 +1024,7 @@ section[id] { scroll-margin-top: 90px; }
             </div>
           </div>
           <div class="kr-wrap" id="kr-wrap"><div class="kr" id="kr"></div><p class="k3-hint">Zum Drehen ziehen</p></div>
-          <div class="kr-fin" id="kr-fin"><div class="kr-dv" id="kr-som" hidden></div><p>Fronten</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Eiche natur</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Anthrazitgrau</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Zweifarbig</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">Eine Farbe</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Unterschränke in anderer Farbe</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Hochschränke in anderer Farbe</button></div><p class="kr-a2" hidden>Zweite Farbe</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Eiche natur</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Anthrazitgrau</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Arbeitsplatte</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Beton</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Weißer Marmor</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix schwarz</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Eiche</button></div><p class="kr-sg" hidden>Hocker und Stühle: Gestell</p><div class="kr-sg" hidden><button type="button" data-fk="ss" data-fi="0" aria-pressed="false">Weiß matt</button><button type="button" data-fk="ss" data-fi="1" aria-pressed="false">Bleigrau matt</button><button type="button" data-fk="ss" data-fi="2" aria-pressed="true">Schwarz matt</button></div><p class="kr-sg" hidden>Hocker und Stühle: Sitz</p><div class="kr-sg" hidden><button type="button" data-fk="sd" data-fi="0" aria-pressed="false">Weiß</button><button type="button" data-fk="sd" data-fi="1" aria-pressed="true">Taupe</button><button type="button" data-fk="sd" data-fi="2" aria-pressed="false">Gelb</button><button type="button" data-fk="sd" data-fi="3" aria-pressed="false">Hellgrau</button><button type="button" data-fk="sd" data-fi="4" aria-pressed="false">Graphitgrau</button><button type="button" data-fk="sd" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-tv" hidden>Tisch und Theke</p><div class="kr-tv" hidden><button type="button" data-fk="tav" data-fi="0" aria-pressed="true">Wie die Arbeitsplatte</button><button type="button" data-fk="tav" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="tav" data-fi="2" aria-pressed="false">Nussbaum Canaletto</button><button type="button" data-fk="tav" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="tav" data-fi="4" aria-pressed="false">Weiß matt</button><button type="button" data-fk="tav" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-bo" hidden>Wandpaneel</p><div class="kr-bo" hidden><button type="button" data-fk="boi" data-fi="0" aria-pressed="false">Eiche weiß</button><button type="button" data-fk="boi" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="boi" data-fi="2" aria-pressed="true">Nussbaum Canaletto</button><button type="button" data-fk="boi" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="boi" data-fi="4" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="boi" data-fi="5" aria-pressed="false">Hanf</button></div><p>Griffe</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Schwarz</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Edelstahl</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Goldbronze</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Griffmulde (ohne Griffe)</button></div><div class="kr-tz" id="kr-tz" hidden></div></div>
+          <div class="kr-fin" id="kr-fin"><div class="kr-dv" id="kr-som" hidden></div><div class="kr-tz" id="kr-tz" hidden></div><p>Fronten</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Eiche natur</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Anthrazitgrau</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Zweifarbig</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">Eine Farbe</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Unterschränke in anderer Farbe</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Hochschränke in anderer Farbe</button></div><p class="kr-a2" hidden>Zweite Farbe</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Eiche natur</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Anthrazitgrau</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Arbeitsplatte</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Beton</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Weißer Marmor</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix schwarz</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Eiche</button></div><p class="kr-sg" hidden>Hocker und Stühle: Gestell</p><div class="kr-sg" hidden><button type="button" data-fk="ss" data-fi="0" aria-pressed="false">Weiß matt</button><button type="button" data-fk="ss" data-fi="1" aria-pressed="false">Bleigrau matt</button><button type="button" data-fk="ss" data-fi="2" aria-pressed="true">Schwarz matt</button></div><p class="kr-sg" hidden>Hocker und Stühle: Sitz</p><div class="kr-sg" hidden><button type="button" data-fk="sd" data-fi="0" aria-pressed="false">Weiß</button><button type="button" data-fk="sd" data-fi="1" aria-pressed="true">Taupe</button><button type="button" data-fk="sd" data-fi="2" aria-pressed="false">Gelb</button><button type="button" data-fk="sd" data-fi="3" aria-pressed="false">Hellgrau</button><button type="button" data-fk="sd" data-fi="4" aria-pressed="false">Graphitgrau</button><button type="button" data-fk="sd" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-tv" hidden>Tisch und Theke</p><div class="kr-tv" hidden><button type="button" data-fk="tav" data-fi="0" aria-pressed="true">Wie die Arbeitsplatte</button><button type="button" data-fk="tav" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="tav" data-fi="2" aria-pressed="false">Nussbaum Canaletto</button><button type="button" data-fk="tav" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="tav" data-fi="4" aria-pressed="false">Weiß matt</button><button type="button" data-fk="tav" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-bo" hidden>Wandpaneel</p><div class="kr-bo" hidden><button type="button" data-fk="boi" data-fi="0" aria-pressed="false">Eiche weiß</button><button type="button" data-fk="boi" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="boi" data-fi="2" aria-pressed="true">Nussbaum Canaletto</button><button type="button" data-fk="boi" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="boi" data-fi="4" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="boi" data-fi="5" aria-pressed="false">Hanf</button></div><p>Griffe</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Schwarz</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Edelstahl</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Goldbronze</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Griffmulde (ohne Griffe)</button></div></div>
           <div class="k3-wrap" id="k3-wrap" hidden>
             <svg id="k3d" role="img" tabindex="0" aria-label="3D-Ansicht der vorgeschlagenen Küche"></svg>
             <p class="k3-hint" id="k3-hint">Zum Drehen ziehen</p>
@@ -4347,7 +4348,7 @@ section[id] { scroll-margin-top: 90px; }
     P.sofaO = null; sofaApplica(P, i); render(P, lp[1]);
     st = document.querySelector('#gal .gal-strip');
     if (st) { st.scrollLeft = sl; var on = st.querySelector('.on'); if (on && (on.offsetLeft < st.scrollLeft || on.offsetLeft + on.offsetWidth > st.scrollLeft + st.clientWidth)) st.scrollLeft = on.offsetLeft - st.clientWidth / 2 + on.offsetWidth / 2; }
-    sofaStick(); sofaFocus();
+    sofaStick(); sofaFocus('sofa');
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#gal [data-gal]'); if (!b) return;
@@ -4393,22 +4394,24 @@ section[id] { scroll-margin-top: 90px; }
   }
   // dopo una scelta sul divano: la pagina sale al disegno 3D e inquadra il divano, poi un pulsante riporta giù alle scelte
   var sofaShowT = null;
-  function sofaLook() { try { var c = window.CH3D._sofaC(); if (!isFinite(c[0])) return; var w = document.getElementById('kr-wrap'), asp = w ? w.clientWidth / Math.max(1, w.clientHeight) : 1.6, m = Math.max(c[3] || 200, c[5] || 100); window.CH3D._look([c[0], 34, c[2]], [0.3, 0.62, -0.72], Math.max(210, m * (asp < 1.3 ? 1.1 : 0.95) + 40)); } catch (e) {} }
-  function sofaFocus() { KR.fs = Date.now(); [350, 1300].forEach(function (t) { setTimeout(function () { if (KR.state === 'ok') sofaLook(); }, t); }); }
+  function sofaLook() { try { var c = KR.fo === 'tav' && window.CH3D._tavC ? window.CH3D._tavC() : window.CH3D._sofaC(); if (!isFinite(c[0])) return; var w = document.getElementById('kr-wrap'), asp = w ? w.clientWidth / Math.max(1, w.clientHeight) : 1.6, m = Math.max(c[3] || 200, c[5] || 100); if (KR.fo === 'tav') window.CH3D._look([c[0], 50, c[2]], [0.3, 0.78, 0.55], Math.max(230, m * (asp < 1.3 ? 1.25 : 1.05) + 60)); else window.CH3D._look([c[0], 34, c[2]], [0.3, 0.62, -0.72], Math.max(210, m * (asp < 1.3 ? 1.1 : 0.95) + 40)); } catch (e) {} }
+  function sofaFocus(k) { if (k) KR.fo = k; KR.fs = Date.now(); [350, 1300].forEach(function (t) { setTimeout(function () { if (KR.state === 'ok') sofaLook(); }, t); }); }
   // sul cellulare, mentre il cliente sceglie il divano, il 3D resta fermo in alto e si vede cambiare
   function sofaStick() {
-    var w = document.getElementById('kr-wrap'), s = document.getElementById('kr-som'); if (!w || !s) return false;
-    var on = false;
-    if (window.matchMedia('(max-width:760px)').matches && !s.hidden && KR.state === 'ok' && w.offsetParent) {
-      var h = document.querySelector('header.top'), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0, r = s.getBoundingClientRect();
-      on = r.top < window.innerHeight - 40 && r.bottom > top + w.offsetHeight + 100; w.style.top = top + 'px';
+    var w = document.getElementById('kr-wrap'); if (!w) return false;
+    var on = false, kk = '';
+    if (window.matchMedia('(max-width:760px)').matches && KR.state === 'ok' && w.offsetParent) {
+      var h = document.querySelector('header.top'), top = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+      [['kr-som', 'sofa'], ['kr-tz', 'tav']].forEach(function (q) { var s = document.getElementById(q[0]); if (on || !s || s.hidden) return; var r = s.getBoundingClientRect(); if (r.top < window.innerHeight - 40 && r.bottom > top + w.offsetHeight + 100) { on = true; kk = q[1]; } });
+      w.style.top = top + 'px';
     }
-    if (on && !w.classList.contains('kr-stick')) sofaFocus();
+    if (on && (!w.classList.contains('kr-stick') || KR.fo !== kk)) sofaFocus(kk);
     w.classList.toggle('kr-stick', on); return on;
   }
   (function () { var q = 0; window.addEventListener('scroll', function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; sofaStick(); }); }, { passive: true }); window.addEventListener('resize', function () { sofaStick(); }); })();
-  function sofaShow() {
-    if (sofaStick()) { sofaFocus(); var bb = document.getElementById('sofa-back'); if (bb) bb.classList.remove('on'); return; }
+  function sofaShow(k) {
+    k = k || 'sofa'; KR.fo = k;
+    if (sofaStick()) { sofaFocus(k); var bb = document.getElementById('sofa-back'); if (bb) bb.classList.remove('on'); return; }
     KR.fs = Date.now();
     var w = document.getElementById('kr-wrap'); if (!w) return;
     var y = w.getBoundingClientRect().top + window.pageYOffset - 90;
@@ -4421,8 +4424,8 @@ section[id] { scroll-margin-top: 90px; }
       if (tries > 25) clearInterval(sofaShowT);
     }, 200);
     var b = document.getElementById('sofa-back');
-    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'sofa-back'; b.textContent = SOFL.back; b.addEventListener('click', function () { var s = document.getElementById('kr-som'); if (s) window.scrollTo({ top: s.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' }); b.classList.remove('on'); }); document.body.appendChild(b); }
-    b.classList.add('on');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'sofa-back'; b.addEventListener('click', function () { var s = document.getElementById(KR.fo === 'tav' ? 'kr-tz' : 'kr-som'); if (s) window.scrollTo({ top: s.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' }); b.classList.remove('on'); }); document.body.appendChild(b); }
+    b.textContent = k === 'tav' ? TZL.back : SOFL.back; b.classList.add('on');
     clearTimeout(b.__t); b.__t = setTimeout(function () { b.classList.remove('on'); }, 15000);
   }
   function sofaFin(fi, ci) { KR.fin.sof = fi; KR.fin.soc = ci; if (window.CH3D) { window.CH3D.setFin('sof', fi); window.CH3D.setFin('soc', ci); } krProg(); }
@@ -4448,7 +4451,7 @@ section[id] { scroll-margin-top: 90px; }
       piede: !o.piede ? '' : /sospes|ABS/i.test(d) ? 'sosp' : /cromo|nichel(?! nero)|acciaio|alluminio/i.test(d) ? 'cromo' : /legno|naturale|rovere|noce|faggio/i.test(d) && !/weng/i.test(d) ? 'legno' : 'scuro' };
   }
   var TZL_IT = {"tm": "Tavolo Zamagna: modello", "tp": "Tavolo: piano", "tb": "Tavolo e sedie: struttura", "sm": "Sedie Zamagna: modello ({n})", "sc": "Sedie: rivestimento", "piani": ["Rovere naturale", "Noce canaletto", "Ceramica calacatta oro", "Ceramica noir desir", "Cemento scuro", "Bianco assoluto opaco", "Vetro dekor fumé"], "basi": ["Nero industry", "Bronzo", "Champagne", "Titanio", "Corten", "Antracite", "Bianco"], "col": ["Tortora", "Grigio antracite", "Verde bosco", "Senape", "Bordeaux", "Blu notte", "Sabbia", "Nero"]};
-  var TZL = {"tm": "Zamagna-Tisch: Modell", "tp": "Tisch: Platte", "tb": "Tisch und Stühle: Gestell", "sm": "Zamagna-Stühle: Modell ({n})", "sc": "Stühle: Bezug", "piani": ["Eiche natur", "Nussbaum Canaletto", "Keramik Calacatta Gold", "Keramik Noir Desir", "Dunkler Beton", "Absolutweiß matt", "Rauchglas Dekor"], "basi": ["Schwarz Industry", "Bronze", "Champagner", "Titan", "Corten", "Anthrazit", "Weiß"], "col": ["Taupe", "Anthrazit", "Waldgrün", "Senf", "Bordeaux", "Nachtblau", "Sand", "Schwarz"], "titolo": "Der Essbereich"};
+  var TZL = {"tm": "Zamagna-Tisch: Modell", "tp": "Tisch: Platte", "tb": "Tisch und Stühle: Gestell", "sm": "Zamagna-Stühle: Modell ({n})", "sc": "Stühle: Bezug", "piani": ["Eiche natur", "Nussbaum Canaletto", "Keramik Calacatta Gold", "Keramik Noir Desir", "Dunkler Beton", "Absolutweiß matt", "Rauchglas Dekor"], "basi": ["Schwarz Industry", "Bronze", "Champagner", "Titan", "Corten", "Anthrazit", "Weiß"], "col": ["Taupe", "Anthrazit", "Waldgrün", "Senf", "Bordeaux", "Nachtblau", "Sand", "Schwarz"], "titolo": "Der Essbereich", "forma": "Tisch: Form", "forme": ["Rund", "Oval", "Quadratisch", "Rechteckig"], "gambe": "Tisch: Beine", "sedie": "Die Stühle", "poco": "Für {p} Personen ist dieser Tisch klein: {n} Stühle passen. Für alle wählen Sie den rechteckigen Tisch.", "back": "↓ Zurück zur Tischauswahl"};
   // zona pranzo Zamagna: modello del tavolo, piano, basamento, modello e colore delle sedie (come su zamagna.it)
   var TZ_SEDIE = [['Duke A', 'S/2238 A'], ['Duke B', 'S/2237 A'], ['Grace A', 'S/2232 A'], ['Bond', 'S/2188 A'], ['Branch', 'S/2199 A'], ['Pence', 'S/2227 A'], ['Kilt', 'S/2204 A'], ['Game', 'S/2221 A'], ['Fluid A', 'S/2248 A'], ['Futura', 'S/2288'], ['Flexa', 'S/2283']];
   var TZ_SC = ['#a89a88', '#4a4c4f', '#2f4a3c', '#c99a3a', '#6e2430', '#1f2b3d', '#d9d2c4', '#1b1b1b'];
@@ -4461,34 +4464,81 @@ section[id] { scroll-margin-top: 90px; }
     if (!out.length) ZT.forEach(function (t) { if (seen[t[0]]) return; var best = ZT.filter(function (u) { return u[0] === t[0]; }).sort(function (u, v) { return Math.abs(u[2] - L) + Math.abs(u[4] - P) - Math.abs(v[2] - L) - Math.abs(v[4] - P); })[0]; seen[t[0]] = 1; out.push(best); });
     return out;
   }
-  function tzSel(T) { var M = tzModelli(T), m = T.zm || (T.zam && T.zam.m); return M.filter(function (t) { return t[0] === m; })[0] || M.filter(function (t) { return t[0] === 'Diapason'; })[0] || M[0]; }
+  // tavolo: la forma la sceglie il cliente (tondo, ovale, quadrato, rettangolare); il modello Zamagna lo prendiamo noi
+  var TZ_FORME = ['tondo', 'ovale', 'quad', 'rett'];
+  var ZTIPO_I = { Coast: 'lama', Slide: 'lama', Gateway: 'porta', Jet: 'piega', Post: 'x', Ship: 'xc', Twist: 'ragno', Circle: 'g4', Discovery: 'g4', Zenith: 'g4', Diamond: 'g4t', Freccia: 'g4t', Diapason: 'g4t', 'Alì': 'g4t', Win: 'tel', Apple: 'fil', Flight: 'v', Leo: 'v', Fusion: 'v' };
+  function tzForma(T) { return T.forma || 'rett'; }
+  function tzPosti(T) { return (T.chairs || []).length || T.posti || 4; }
+  function tzOpz(T) {
+    var f = tzForma(T), out = [], seen = {};
+    function add(t, a, b) { var tp = ZTIPO_I[t[0]] || 'g4t'; if (seen[tp]) return; seen[tp] = 1; out.push({ m: t[0], row: t, tipo: tp, a: a, b: b, img: '/tex/pranzo/t_' + f + '_' + tp + '.jpg' }); }
+    if (f === 'rett') { tzModelli(T).forEach(function (t) { if (t[0] !== 'Apple' && t[0] !== 'Jet') add(t, T.a, T.b || 90); }); if (!out.length) add(['Diapason', 'T/1532', 120, 165, 90], T.a, T.b || 90); }
+    else if (f === 'quad') ZT.forEach(function (t) { if (t[2] === 90 && t[3] === 90 && t[4] === 90) add(t, 90, 90); });
+    else ZT.forEach(function (t) { if (t[0] === 'Apple' || t[0] === 'Jet') add(t, f === 'tondo' ? 120 : t[3], 120); });
+    return out;
+  }
+  function tzCur(T) { var O = tzOpz(T), want = T.zm || (tzForma(T) === 'rett' && T.zam ? T.zam.m : ''); return O.filter(function (o) { return o.m === want; })[0] || (tzForma(T) === 'rett' ? O.filter(function (o) { return o.m === 'Diapason'; })[0] : (tzForma(T) === 'ovale' && tzPosti(T) > 6 ? O.filter(function (o) { return o.m === 'Jet'; })[0] : null)) || O[0]; }
+  function tzSel(T) { var o = tzCur(T); return o ? o.row : null; }
+  // sedie intorno al tavolo tondo, ovale o quadrato (al centro dello stesso posto del tavolo rettangolare)
+  function tzShape(r, o, T) {
+    var f = r.forma, p = tzPosti(T), zc = (T.z0 + T.z1) / 2, c = T.c, a = o.a, b = o.b, ch = [], i, n;
+    r.a = a; r.b = b; r.z0 = zc - b / 2; r.z1 = zc + b / 2;
+    if (f === 'quad') {
+      n = Math.min(p, 4);
+      [{ x: c, z: r.z0 - 18, dx: 0, dz: 1 }, { x: c, z: r.z1 + 18, dx: 0, dz: -1 }, { x: c + a / 2 + 18, z: zc, dx: -1, dz: 0 }, { x: c - a / 2 - 18, z: zc, dx: 1, dz: 0 }].slice(0, n).forEach(function (q) { ch.push(q); });
+    } else if (f === 'tondo') {
+      n = Math.min(p, 5);
+      for (i = 0; i < n; i++) { var t = -Math.PI / 2 + i * 2 * Math.PI / n + (n === 4 ? Math.PI / 4 : 0), rr = a / 2 + 16; ch.push({ x: c + Math.cos(t) * rr, z: zc + Math.sin(t) * rr, dx: -Math.cos(t), dz: -Math.sin(t) }); }
+    } else {
+      n = Math.min(p, a >= 200 ? 8 : 6);
+      var heads = n >= 4 ? 2 : 0, side = n - heads, k1 = Math.ceil(side / 2), k2 = side - k1;
+      [[k1, -1], [k2, 1]].forEach(function (s) { for (i = 0; i < s[0]; i++) { var xr = ((i + 0.5) / s[0] - 0.5) * (a - 80), ze = b / 2 * Math.sqrt(Math.max(0, 1 - Math.pow(xr / (a / 2), 2))); ch.push({ x: c + xr, z: zc + s[1] * (ze + 16), dx: 0, dz: -s[1] }); } });
+      if (heads) { ch.push({ x: c + a / 2 + 16, z: zc, dx: -1, dz: 0 }); ch.push({ x: c - a / 2 - 16, z: zc, dx: 1, dz: 0 }); }
+    }
+    r.chairs = ch;
+  }
   function tz3d(T) {
-    if (!T) return null; var t = tzSel(T);
-    return { m: t ? t[0] : 'Diapason', a: T.a, b: T.b || 90, c: T.c, z0: T.z0, z1: T.z1, chairs: T.chairs, sm: (TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0])[0], tondo: !!(t && (t[0] === 'Apple' || t[0] === 'Jet') && T.a === (T.b || 90)) };
+    if (!T) return null; var o = tzCur(T), f = tzForma(T);
+    var r = { m: o ? o.m : 'Diapason', forma: f, a: T.a, b: T.b || 90, c: T.c, z0: T.z0, z1: T.z1, chairs: T.chairs, sm: (TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0])[0], tondo: f === 'tondo' };
+    if (f !== 'rett' && o) tzShape(r, o, T);
+    return r;
   }
   function tzTxt(plan) {
     var T = tzTav(plan); if (!T) return '';
-    var t = tzSel(T), s = TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0];
-    return ', tavolo Zamagna ' + (t ? t[0] + ' ' + t[1] + ' L. ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + ' P. ' + t[4] : '') + ' piano ' + TZL_IT.piani[KR.fin.tp != null ? KR.fin.tp : 1] + ' basamento ' + TZL_IT.basi[KR.fin.tb || 0] + ', ' + (T.chairs || []).length + ' sedie Zamagna ' + s[0] + (s[1] ? ' ' + s[1] : '') + ' struttura ' + TZL_IT.basi[KR.fin.tb || 0] + ' rivestimento ' + TZL_IT.col[KR.fin.sc || 0] + ' (colore da scegliere sul campionario)';
+    var o = tzCur(T), t = o && o.row, s = TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0], f = tzForma(T), r = tz3d(T);
+    var fn = { tondo: 'tondo Ø 120', ovale: 'ovale ' + (o ? o.a + ' × ' + o.b : ''), quad: 'quadrato 90 × 90', rett: 'rettangolare' }[f];
+    return ', tavolo ' + fn + ' Zamagna ' + (t ? t[0] + ' ' + t[1] + ' L. ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + ' P. ' + t[4] : '') + ' piano ' + TZL_IT.piani[KR.fin.tp != null ? KR.fin.tp : 1] + ' basamento ' + TZL_IT.basi[KR.fin.tb || 0] + ', ' + (r.chairs || []).length + ' sedie Zamagna ' + s[0] + (s[1] ? ' ' + s[1] : '') + ' struttura ' + TZL_IT.basi[KR.fin.tb || 0] + ' rivestimento ' + TZL_IT.col[KR.fin.sc || 0] + ' (colore da scegliere sul campionario)';
   }
+  var TZ_ICO = {
+    tondo: '<circle cx="50" cy="40" r="20"/>', ovale: '<ellipse cx="50" cy="40" rx="30" ry="18"/>', quad: '<rect x="32" y="22" width="36" height="36" rx="2"/>', rett: '<rect x="18" y="26" width="64" height="28" rx="2"/>' };
+  var TZ_DOT = { tondo: [[50, 13], [77, 40], [50, 67], [23, 40]], ovale: [[38, 15], [62, 15], [38, 65], [62, 65], [13, 40], [87, 40]], quad: [[50, 15], [50, 65], [75, 40], [25, 40]], rett: [[35, 18], [65, 18], [35, 62], [65, 62], [10, 40], [90, 40]] };
   function krTz(plan) {
     var box = document.getElementById('kr-tz'); if (!box) return;
     var T = tzTav(plan); box.hidden = !T; if (!T) { box.innerHTML = ''; return; }
-    var M = tzModelli(T), cur = tzSel(T);
+    var keep = {}; box.querySelectorAll('.tz-strip').forEach(function (e) { keep[e.getAttribute('data-k')] = e.scrollLeft; });
+    var f = tzForma(T), O = tzOpz(T), cur = tzCur(T), r = tz3d(T), p = tzPosti(T), nc = (r.chairs || []).length;
     function row(l, h) { return '<p>' + esc(l) + '</p><div>' + h + '</div>'; }
     function bt(k, i, on, txt, sty) { return '<button type="button" data-tf="' + k + '" data-ti="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (sty ? ' style="' + sty + '"' : '') + '>' + esc(txt) + '</button>'; }
-    var h = '<h4 class="kr-h">' + esc(TZL.titolo || '') + '</h4>' + row(TZL.tm, M.map(function (t, i) { return bt('tm', i, cur && t[0] === cur[0], t[0] + ' · ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + '×' + t[4]); }).join(''));
+    function tile(k, i, on, inner, cls) { return '<button type="button" class="tz-t' + (cls ? ' ' + cls : '') + '" data-tf="' + k + '" data-ti="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + inner + (on ? '<i>✓</i>' : '') + '</button>'; }
+    var h = '<h4 class="kr-h">' + esc(TZL.titolo || '') + '</h4>';
+    h += '<p>' + esc(TZL.forma) + '</p><div class="tz-forme">' + TZ_FORME.map(function (k, i) {
+      return tile('tf', i, k === f, '<svg viewBox="0 0 100 80" aria-hidden="true"><g class="tz-sd">' + TZ_DOT[k].map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="5"/>'; }).join('') + '</g><g class="tz-pn">' + TZ_ICO[k] + '</g></svg><span>' + esc(TZL.forme[i]) + '</span>', 'tz-f');
+    }).join('') + '</div>';
+    if (nc < p) h += '<p class="tz-poco">' + esc(TZL.poco.replace('{p}', p).replace('{n}', nc)) + '</p>';
+    if (O.length > 1) h += '<p>' + esc(TZL.gambe) + '</p><div class="tz-strip" data-k="g">' + O.map(function (o, i) { return tile('tg', i, cur && o.m === cur.m, '<img loading="lazy" src="' + o.img + '" alt="">'); }).join('') + '</div>';
+    h += '<p>' + esc(TZL.sedie) + ' (' + nc + ')</p><div class="tz-strip" data-k="s">' + TZ_SEDIE.map(function (s, i) { return tile('sm', i, i === (T.sm || 0), '<img loading="lazy" src="/tex/pranzo/s_' + i + '.jpg" alt="">'); }).join('') + '</div>';
     h += row(TZL.tp, TZL.piani.map(function (n, i) { return bt('tp', i, i === (KR.fin.tp != null ? KR.fin.tp : 1), n); }).join(''));
     h += row(TZL.tb, TZL.basi.map(function (n, i) { return bt('tb', i, i === (KR.fin.tb || 0), n); }).join(''));
-    h += row(TZL.sm.replace('{n}', (T.chairs || []).length), TZ_SEDIE.map(function (s, i) { return bt('sm', i, i === (T.sm || 0), s[0]); }).join(''));
     h += row(TZL.sc, TZL.col.map(function (n, i) { return bt('sc', i, i === (KR.fin.sc || 0), n, 'border-left:14px solid ' + TZ_SC[i]); }).join(''));
     box.innerHTML = h;
+    box.querySelectorAll('.tz-strip').forEach(function (e) { var k = e.getAttribute('data-k'); if (keep[k] != null) e.scrollLeft = keep[k]; else { var on = e.querySelector('[aria-pressed="true"]'); if (on) e.scrollLeft = on.offsetLeft - e.clientWidth / 2 + on.offsetWidth / 2; } });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#kr-tz [data-tf]'); if (!b || !lastRendered) return;
     var k = b.getAttribute('data-tf'), i = +b.getAttribute('data-ti'), P = lastRendered[0], T = tzTav(P); if (!T) return;
-    if (k === 'tm') { T.zm = tzModelli(T)[i][0]; render(P, lastRendered[1]); return; }
-    if (k === 'sm') { T.sm = i; render(P, lastRendered[1]); return; }
+    if (k === 'tf') { T.forma = TZ_FORME[i]; T.zm = null; render(P, lastRendered[1]); sofaShow('tav'); return; }
+    if (k === 'tg') { var o = tzOpz(T)[i]; if (o) T.zm = o.m; render(P, lastRendered[1]); sofaShow('tav'); return; }
+    if (k === 'sm') { T.sm = i; render(P, lastRendered[1]); sofaShow('tav'); return; }
     KR.fin[k] = i; if (window.CH3D) window.CH3D.setFin(k, i);
     b.parentNode.querySelectorAll('[data-tf]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
     krProg();
