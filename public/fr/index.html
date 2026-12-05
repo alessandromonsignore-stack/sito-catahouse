@@ -1493,7 +1493,7 @@ section[id] { scroll-margin-top: 90px; }
     if (m.t === 'sopracol') return 'Sopracolonna H. 36 1 vasistas L. ' + m.w + ' (' + ({ 45: '0098PE', 60: '0099PE', 75: '0131PE', 90: '0133PE' }[m.w] || '') + ')';
     if (m.t === 'oriz24') return 'Elemento a giorno sospeso orizzontale H. 24 L. ' + m.w + ' (' + ({ 45: '8570G', 60: '8571G', 90: '8572G', 120: '8573G' }[m.w] || '') + ', listino Complementi)';
     if (m.t === 'boiserie138') return 'Boiserie RITMO H. 138 con 4 mensole L. ' + m.w + ' dal top fino in cima (10039, listino Complementi)';
-    if (m.t === 'boipan') { var bph = m.h || (HSEL.c - HSEL.b - 4 - 65); return 'Pannello RITMO Sp. 1,8 cm al mq sopra lo schienale e dietro i pensili L. ' + m.w + ' H. ' + bph + ' (7135, ' + (m.w * bph / 10000).toFixed(2).replace('.', ',') + ' mq, listino Complementi)'; }
+    if (m.t === 'boipan') { var bph = m.h || (HSEL.c - HSEL.b - 4 - 54); return 'Pannello RITMO Sp. 1,8 cm al mq sopra lo schienale e dietro i pensili L. ' + m.w + ' H. ' + bph + ' (7135, ' + (m.w * bph / 10000).toFixed(2).replace('.', ',') + ' mq, listino Complementi)'; }
     if (m.t === 'retro') return 'Schienale H. ' + (m.h || (HSEL.c - HSEL.p - HSEL.b - 4)) + ' nella finitura del top (retro top) L. ' + m.w + ' (listino Complementi, codice secondo il top scelto: laminato SCH465001 a metro lineare)';
     if (m.t === 'mensole') { var mn = 2, ml = (mn * m.w / 100); return 'Mensole Sp. 4 cm Prof. 37,5 cm sul pannello: ' + mn + ' × L. ' + m.w + ' (MEN40375 a metro lineare, ' + ml.toFixed(2).replace('.', ',') + ' ml, listino Complementi) con supporti a scomparsa AC0029 (' + (2 * mn) + ' pezzi)'; }
     if (m.t === 'pensile_giorno') { var gh = m.h || HSEL.p, gc = ({ 72: { 15: '8538G', 30: '8539G', 45: '8540G', 60: '8541G', 75: '8607G' }, 78: { 15: '8592G', 30: '8593G', 45: '8594G', 60: '8595G', 75: '8608G' }, 48: { 45: '8530G', 60: '8531G', 75: '8587G' }, 60: { 45: '8536G', 60: '8537G', 75: '8606G' } }[gh] || {})[m.w]; return 'Elemento a giorno sospeso H. ' + gh + ' 2 vani L. ' + m.w + (gc ? ' (' + gc + ', listino Complementi)' : ''); }
@@ -2042,14 +2042,13 @@ section[id] { scroll-margin-top: 90px; }
       // parete del piano cottura = pensile angolo + pensile cappa centrato (120 se ci sta) + al massimo un pensile chiuso fino all'angolo;
       // altra parete = due elementi a giorno H. 72 accanto all'angolo
       var hobWall = row.mods.some(function (m) { return /^(piano_cottura|forno_sotto)$/.test(m.t); });
-      var y72 = YC - 72, y24 = YC - 96, marble = st === 'altea4' ? y72 - YP : 45;
+      var y72 = YC - 72, y24 = YC - 96, marble = (st === 'altea4' || st === 'domino8') ? 54 : 45;
       // Altea 4: la base angolo della Parete A è dove si attacca la penisola, lì niente pensile ad angolo
       var penJ = st === 'altea4' && row.wi === 0, strip24 = /^(altea1|altea2|altea3)$/.test(st), D8 = st === 'domino8';
       segs.forEach(function (g) {
         var e = ext(g);
         out.push({ t: 'retro', s: e[0], w: e[1] - e[0], h: marble });
-        if (st === 'altea4') out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: 72, y: y72 });
-        else out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: YC - (YP + marble), y: YP + marble }); // boiserie fino in cima alle colonne, non oltre
+        out.push({ t: 'boipan', s: e[0], w: e[1] - e[0], h: YC - (YP + marble), y: YP + marble }); // boiserie fino in cima alle colonne, non oltre
         var pieces = [];
         // pensile angolo: sul muro che ha la base angolo, all'inizio o in fondo
         var angS = !penJ && !D8 && row.mods[0] && row.mods[0].t === 'angolo' && g.a === 0, angE = !penJ && !D8 && row.mods.length && row.mods[row.mods.length - 1].t === 'angolo' && g.b === sx;
@@ -2129,7 +2128,8 @@ section[id] { scroll-margin-top: 90px; }
           aperti(lo, hi, !!cornerAtEnd);
         }
         // Domino 8: due mensole lunghe a 55 e 90 cm dal piano (a portata di mano), il resto è pannello
-        pieces.forEach(function (q) { if (D8 && q.t === 'mensole') { q.y = YP + 55; q.h = 70; } else { q.h = 72; q.y = y72; } out.push(q); });
+        // mensole a portata di mano: la prima a 60 cm dal piano (circa 150 da terra), la seconda 40 cm più su (circa 190)
+        pieces.forEach(function (q) { if (q.t === 'mensole') { q.y = YP + 60; q.h = 80; } else { q.h = 72; q.y = y72; } out.push(q); });
         // fascia a giorno H. 24 sotto pensili chiusi ed elementi a giorno (non sotto angolo e mensole), senza buchi
         var runs24 = [], r24 = null;
         if (!strip24) pieces = [];
@@ -2250,12 +2250,12 @@ section[id] { scroll-margin-top: 90px; }
         var cuts = fins.filter(function (f) { return !f.door && f.da < b && f.da + f.w > a; }).sort(function (x, y) { return x.da - y.da; }), cur = a;
         cuts.concat([{ da: b, w: 0 }]).forEach(function (f) {
           var zo = row.style === 'zoe2';
-          if (f.da - cur >= 5) { extra.push({ t: 'retro', s: cur, w: f.da - cur, h: row.boi && !zo ? 65 : null }); if (row.boi && !zo) extra.push({ t: 'boipan', s: cur, w: f.da - cur }); }
+          if (f.da - cur >= 5) { extra.push({ t: 'retro', s: cur, w: f.da - cur, h: row.boi && !zo ? 54 : null }); if (row.boi && !zo) extra.push({ t: 'boipan', s: cur, w: f.da - cur }); }
           cur = Math.max(cur, f.da + f.w);
         });
       });
       // Zoe 2: rivestimento fino ai pensili, pannello in legno solo dietro le parti aperte
-      if (row.style === 'zoe2') out.forEach(function (q) { if (q.t === 'mensole' || q.t === 'pensile_giorno') extra.push({ t: 'boipan', s: q.s, w: q.w, h: HSEL.p, y: 14 + HSEL.c - HSEL.p }); });
+      if (row.style === 'zoe2') out.forEach(function (q) { if (q.t === 'mensole') extra.push({ t: 'boipan', s: q.s, w: q.w, h: HSEL.c - HSEL.b - 4 - 54, y: 14 + HSEL.b + 4 + 54 }); else if (q.t === 'pensile_giorno') extra.push({ t: 'boipan', s: q.s, w: q.w, h: HSEL.p, y: 14 + HSEL.c - HSEL.p }); });
       out = extra.concat(out.sort(function (x, y) { return x.s - y.s; }));
     }
     return out;
