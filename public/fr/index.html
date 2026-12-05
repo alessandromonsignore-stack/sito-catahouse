@@ -4471,7 +4471,7 @@ section[id] { scroll-margin-top: 90px; }
   function tzPosti(T) { return (T.chairs || []).length || T.posti || 4; }
   function tzOpz(T) {
     var f = tzForma(T), out = [], seen = {};
-    function add(t, a, b) { var tp = ZTIPO_I[t[0]] || 'g4t'; if (seen[tp]) return; seen[tp] = 1; out.push({ m: t[0], row: t, tipo: tp, a: a, b: b, img: '/tex/pranzo/t_' + f + '_' + tp + '.jpg' }); }
+    function add(t, a, b) { var tp = ZTIPO_I[t[0]] || 'g4t'; if (seen[tp]) return; seen[tp] = 1; out.push({ m: t[0], row: t, tipo: tp, a: a, b: b, img: '/tex/pranzo/t_' + f + '_' + tp + '.jpg?z1' }); }
     if (f === 'rett') { tzModelli(T).forEach(function (t) { if (t[0] !== 'Apple' && t[0] !== 'Jet') add(t, T.a, T.b || 90); }); if (!out.length) add(['Diapason', 'T/1532', 120, 165, 90], T.a, T.b || 90); }
     else if (f === 'quad') ZT.forEach(function (t) { if (t[2] === 90 && t[3] === 90 && t[4] === 90) add(t, 90, 90); });
     else ZT.forEach(function (t) { if (t[0] === 'Apple' || t[0] === 'Jet') add(t, f === 'tondo' ? 120 : t[3], 120); });
@@ -4526,7 +4526,7 @@ section[id] { scroll-margin-top: 90px; }
     }).join('') + '</div>';
     if (nc < p) h += '<p class="tz-poco">' + esc(TZL.poco.replace('{p}', p).replace('{n}', nc)) + '</p>';
     if (O.length > 1) h += '<p>' + esc(TZL.gambe) + '</p><div class="tz-strip" data-k="g">' + O.map(function (o, i) { return tile('tg', i, cur && o.m === cur.m, '<img loading="lazy" src="' + o.img + '" alt="">'); }).join('') + '</div>';
-    h += '<p>' + esc(TZL.sedie) + ' (' + nc + ')</p><div class="tz-strip" data-k="s">' + TZ_SEDIE.map(function (s, i) { return tile('sm', i, i === (T.sm || 0), '<img loading="lazy" src="/tex/pranzo/s_' + i + '.jpg" alt="">'); }).join('') + '</div>';
+    h += '<p>' + esc(TZL.sedie) + ' (' + nc + ')</p><div class="tz-strip" data-k="s">' + TZ_SEDIE.map(function (s, i) { return tile('sm', i, i === (T.sm || 0), '<img loading="lazy" src="/tex/pranzo/s_' + i + '.jpg?z1" alt="">'); }).join('') + '</div>';
     h += row(TZL.tp, TZL.piani.map(function (n, i) { return bt('tp', i, i === (KR.fin.tp != null ? KR.fin.tp : 1), n); }).join(''));
     h += row(TZL.tb, TZL.basi.map(function (n, i) { return bt('tb', i, i === (KR.fin.tb || 0), n); }).join(''));
     h += row(TZL.sc, TZL.col.map(function (n, i) { return bt('sc', i, i === (KR.fin.sc || 0), n, 'border-left:14px solid ' + TZ_SC[i]); }).join(''));
