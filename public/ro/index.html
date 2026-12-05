@@ -4391,7 +4391,7 @@ section[id] { scroll-margin-top: 90px; }
     clearInterval(sofaShowT);
     sofaShowT = setInterval(function () {
       tries++;
-      try { if (tries >= 3 && window.CH3D && window.CH3D._sofaC && KR.state === 'ok') { var c = window.CH3D._sofaC(); if (isFinite(c[0])) { window.CH3D._look([c[0], 40, c[2]], [0.35, 0.55, -0.75], 300); clearInterval(sofaShowT); } } } catch (e) {}
+      try { if ((tries === 6 || tries === 12) && window.CH3D && window.CH3D._sofaC && KR.state === 'ok') { var c = window.CH3D._sofaC(); if (isFinite(c[0])) window.CH3D._look([c[0], 40, c[2]], [0.35, 0.55, -0.75], 300); if (tries === 12) clearInterval(sofaShowT); } } catch (e) {}
       if (tries > 25) clearInterval(sofaShowT);
     }, 200);
     var b = document.getElementById('sofa-back');
