@@ -31,6 +31,7 @@
 .kr-sw button { background-size: 64px 64px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85); min-width: 84px; }
 .kr-sw button[aria-pressed="true"] { outline: 2px solid #c9a46a; outline-offset: 2px; }
 .sofa-dis { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; } .sofa-dis img { height: 64px; background: #fff; border-radius: 4px; padding: 2px; }
+#kr-som select{background:#1f1c19;color:inherit;border:1px solid rgba(200,164,110,.35);border-radius:4px;padding:8px 10px;font:inherit;font-size:.9rem;max-width:100%}
 </style>
 <style>
 /* Layout: showroom di sera — fondo nero caldo, luce d'ottone sul disegno, titoli geometrici come il marchio, rosso solo nei punti */
@@ -990,7 +991,7 @@ section[id] { scroll-margin-top: 90px; }
             </div>
           </div>
           <div class="kr-wrap" id="kr-wrap"><div class="kr" id="kr"></div><p class="k3-hint">Zum Drehen ziehen</p></div>
-          <div class="kr-fin" id="kr-fin"><p>Fronten</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Eiche natur</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Anthrazitgrau</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Zweifarbig</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">Eine Farbe</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Unterschränke in anderer Farbe</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Hochschränke in anderer Farbe</button></div><p class="kr-a2" hidden>Zweite Farbe</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Eiche natur</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Anthrazitgrau</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Arbeitsplatte</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Beton</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Weißer Marmor</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix schwarz</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Eiche</button></div><p class="kr-sg" hidden>Hocker und Stühle: Gestell</p><div class="kr-sg" hidden><button type="button" data-fk="ss" data-fi="0" aria-pressed="false">Weiß matt</button><button type="button" data-fk="ss" data-fi="1" aria-pressed="false">Bleigrau matt</button><button type="button" data-fk="ss" data-fi="2" aria-pressed="true">Schwarz matt</button></div><p class="kr-sg" hidden>Hocker und Stühle: Sitz</p><div class="kr-sg" hidden><button type="button" data-fk="sd" data-fi="0" aria-pressed="false">Weiß</button><button type="button" data-fk="sd" data-fi="1" aria-pressed="true">Taupe</button><button type="button" data-fk="sd" data-fi="2" aria-pressed="false">Gelb</button><button type="button" data-fk="sd" data-fi="3" aria-pressed="false">Hellgrau</button><button type="button" data-fk="sd" data-fi="4" aria-pressed="false">Graphitgrau</button><button type="button" data-fk="sd" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-tv" hidden>Tisch und Theke</p><div class="kr-tv" hidden><button type="button" data-fk="tav" data-fi="0" aria-pressed="true">Wie die Arbeitsplatte</button><button type="button" data-fk="tav" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="tav" data-fi="2" aria-pressed="false">Nussbaum Canaletto</button><button type="button" data-fk="tav" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="tav" data-fi="4" aria-pressed="false">Weiß matt</button><button type="button" data-fk="tav" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-dv" hidden>Sofa: Modell</p><div class="kr-dv" id="kr-som" hidden></div><p class="kr-dv" hidden>Sofa: Bezug</p><div class="kr-dv" hidden><button type="button" data-fk="sof" data-fi="0" aria-pressed="false">Dandy · cat. A</button><button type="button" data-fk="sof" data-fi="1" aria-pressed="false">Tequila · cat. B</button><button type="button" data-fk="sof" data-fi="2" aria-pressed="true">Zoya · cat. C · Haustiere</button><button type="button" data-fk="sof" data-fi="3" aria-pressed="false">Leo · cat. D · Haustiere</button><button type="button" data-fk="sof" data-fi="4" aria-pressed="false">Velvet · cat. E</button><button type="button" data-fk="sof" data-fi="5" aria-pressed="false">Leder Super · cat. 1</button></div><p class="kr-dv" hidden>Sofa: Farbe</p><div class="kr-dv kr-sw" hidden><button type="button" data-fk="soc" data-fi="0" aria-pressed="true" style="background-image:url(/tex/divano/zoya_01.jpg)">Farbe 01</button><button type="button" data-fk="soc" data-fi="1" aria-pressed="false" style="background-image:url(/tex/divano/zoya_03.jpg)">Farbe 03</button><button type="button" data-fk="soc" data-fi="2" aria-pressed="false" style="background-image:url(/tex/divano/zoya_08.jpg)">Farbe 08</button><button type="button" data-fk="soc" data-fi="3" aria-pressed="false" style="background-image:url(/tex/divano/zoya_14.jpg)">Farbe 14</button><button type="button" data-fk="soc" data-fi="4" aria-pressed="false" style="background-image:url(/tex/divano/zoya_15.jpg)">Farbe 15</button><button type="button" data-fk="soc" data-fi="5" aria-pressed="false" style="background-image:url(/tex/divano/zoya_13.jpg)">Farbe 13</button><button type="button" data-fk="soc" data-fi="6" aria-pressed="false" style="background-image:url(/tex/divano/zoya_12.jpg)">Farbe 12</button><button type="button" data-fk="soc" data-fi="7" aria-pressed="false" style="background-image:url(/tex/divano/zoya_02.jpg)">Farbe 02</button></div><p class="kr-bo" hidden>Wandpaneel</p><div class="kr-bo" hidden><button type="button" data-fk="boi" data-fi="0" aria-pressed="false">Eiche weiß</button><button type="button" data-fk="boi" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="boi" data-fi="2" aria-pressed="true">Nussbaum Canaletto</button><button type="button" data-fk="boi" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="boi" data-fi="4" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="boi" data-fi="5" aria-pressed="false">Hanf</button></div><p>Griffe</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Schwarz</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Edelstahl</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Goldbronze</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Griffmulde (ohne Griffe)</button></div></div>
+          <div class="kr-fin" id="kr-fin"><p>Fronten</p><div><button type="button" data-fk="ante" data-fi="0" aria-pressed="true">Eiche natur</button><button type="button" data-fk="ante" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante" data-fi="2" aria-pressed="false">Anthrazitgrau</button><button type="button" data-fk="ante" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Zweifarbig</p><div><button type="button" data-fk="two" data-fi="0" aria-pressed="true">Eine Farbe</button><button type="button" data-fk="two" data-fi="1" aria-pressed="false">Unterschränke in anderer Farbe</button><button type="button" data-fk="two" data-fi="2" aria-pressed="false">Hochschränke in anderer Farbe</button></div><p class="kr-a2" hidden>Zweite Farbe</p><div class="kr-a2" hidden><button type="button" data-fk="ante2" data-fi="0" aria-pressed="false">Eiche natur</button><button type="button" data-fk="ante2" data-fi="1" aria-pressed="false">Lack weiß matt</button><button type="button" data-fk="ante2" data-fi="2" aria-pressed="true">Anthrazitgrau</button><button type="button" data-fk="ante2" data-fi="3" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="ante2" data-fi="4" aria-pressed="false">Waldgrün glänzend</button></div><p>Arbeitsplatte</p><div><button type="button" data-fk="top" data-fi="0" aria-pressed="true">Beton</button><button type="button" data-fk="top" data-fi="1" aria-pressed="false">Weißer Marmor</button><button type="button" data-fk="top" data-fi="2" aria-pressed="false">Fenix schwarz</button><button type="button" data-fk="top" data-fi="3" aria-pressed="false">Eiche</button></div><p class="kr-sg" hidden>Hocker und Stühle: Gestell</p><div class="kr-sg" hidden><button type="button" data-fk="ss" data-fi="0" aria-pressed="false">Weiß matt</button><button type="button" data-fk="ss" data-fi="1" aria-pressed="false">Bleigrau matt</button><button type="button" data-fk="ss" data-fi="2" aria-pressed="true">Schwarz matt</button></div><p class="kr-sg" hidden>Hocker und Stühle: Sitz</p><div class="kr-sg" hidden><button type="button" data-fk="sd" data-fi="0" aria-pressed="false">Weiß</button><button type="button" data-fk="sd" data-fi="1" aria-pressed="true">Taupe</button><button type="button" data-fk="sd" data-fi="2" aria-pressed="false">Gelb</button><button type="button" data-fk="sd" data-fi="3" aria-pressed="false">Hellgrau</button><button type="button" data-fk="sd" data-fi="4" aria-pressed="false">Graphitgrau</button><button type="button" data-fk="sd" data-fi="5" aria-pressed="false">Schwarz</button></div><p class="kr-tv" hidden>Tisch und Theke</p><div class="kr-tv" hidden><button type="button" data-fk="tav" data-fi="0" aria-pressed="true">Wie die Arbeitsplatte</button><button type="button" data-fk="tav" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="tav" data-fi="2" aria-pressed="false">Nussbaum Canaletto</button><button type="button" data-fk="tav" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="tav" data-fi="4" aria-pressed="false">Weiß matt</button><button type="button" data-fk="tav" data-fi="5" aria-pressed="false">Schwarz</button></div><div class="kr-dv" id="kr-som" hidden></div><div class="kr-tz" id="kr-tz" hidden></div><p class="kr-dv" hidden>Sofa: Bezug</p><div class="kr-dv" hidden><button type="button" data-fk="sof" data-fi="0" aria-pressed="false">Dandy · cat. A</button><button type="button" data-fk="sof" data-fi="1" aria-pressed="false">Tequila · cat. B</button><button type="button" data-fk="sof" data-fi="2" aria-pressed="true">Zoya · cat. C · Haustiere</button><button type="button" data-fk="sof" data-fi="3" aria-pressed="false">Leo · cat. D · Haustiere</button><button type="button" data-fk="sof" data-fi="4" aria-pressed="false">Velvet · cat. E</button><button type="button" data-fk="sof" data-fi="5" aria-pressed="false">Leder Super · cat. 1</button></div><p class="kr-dv" hidden>Sofa: Farbe</p><div class="kr-dv kr-sw" hidden><button type="button" data-fk="soc" data-fi="0" aria-pressed="true" style="background-image:url(/tex/divano/zoya_01.jpg)">Farbe 01</button><button type="button" data-fk="soc" data-fi="1" aria-pressed="false" style="background-image:url(/tex/divano/zoya_03.jpg)">Farbe 03</button><button type="button" data-fk="soc" data-fi="2" aria-pressed="false" style="background-image:url(/tex/divano/zoya_08.jpg)">Farbe 08</button><button type="button" data-fk="soc" data-fi="3" aria-pressed="false" style="background-image:url(/tex/divano/zoya_14.jpg)">Farbe 14</button><button type="button" data-fk="soc" data-fi="4" aria-pressed="false" style="background-image:url(/tex/divano/zoya_15.jpg)">Farbe 15</button><button type="button" data-fk="soc" data-fi="5" aria-pressed="false" style="background-image:url(/tex/divano/zoya_13.jpg)">Farbe 13</button><button type="button" data-fk="soc" data-fi="6" aria-pressed="false" style="background-image:url(/tex/divano/zoya_12.jpg)">Farbe 12</button><button type="button" data-fk="soc" data-fi="7" aria-pressed="false" style="background-image:url(/tex/divano/zoya_02.jpg)">Farbe 02</button></div><p class="kr-bo" hidden>Wandpaneel</p><div class="kr-bo" hidden><button type="button" data-fk="boi" data-fi="0" aria-pressed="false">Eiche weiß</button><button type="button" data-fk="boi" data-fi="1" aria-pressed="false">Eiche Vintage</button><button type="button" data-fk="boi" data-fi="2" aria-pressed="true">Nussbaum Canaletto</button><button type="button" data-fk="boi" data-fi="3" aria-pressed="false">Eiche schwarz</button><button type="button" data-fk="boi" data-fi="4" aria-pressed="false">Salbeigrün</button><button type="button" data-fk="boi" data-fi="5" aria-pressed="false">Hanf</button></div><p>Griffe</p><div><button type="button" data-fk="man" data-fi="0" aria-pressed="true">Schwarz</button><button type="button" data-fk="man" data-fi="1" aria-pressed="false">Edelstahl</button><button type="button" data-fk="man" data-fi="2" aria-pressed="false">Goldbronze</button><button type="button" data-fk="man" data-fi="3" aria-pressed="false">Griffmulde (ohne Griffe)</button></div></div>
           <div class="k3-wrap" id="k3-wrap" hidden>
             <svg id="k3d" role="img" tabindex="0" aria-label="3D-Ansicht der vorgeschlagenen Küche"></svg>
             <p class="k3-hint" id="k3-hint">Zum Drehen ziehen</p>
@@ -2823,7 +2824,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   async function withSofa(np) {
     if (!np.divano || !window.CHSofa) return;
-    try { await window.CHSofa.load(); np.sofaAlt = window.CHSofa.cerca(np.divano.forma, np.divano.L, 0, 8); np.sofa = np.sofaAlt[0] || null; } catch (e) {}
+    try { await window.CHSofa.load(); np.sofaAll = window.CHSofa.cerca(np.divano.forma, np.divano.L, 0, 400); np.sofaO = null; sofaApplica(np, 0); } catch (e) {}
   }
   function drawRow(row, y, k) {
     if (row.kind === 'soggiorno') return drawLiving(row, y, k);
@@ -2913,6 +2914,7 @@ section[id] { scroll-margin-top: 90px; }
   }
 
   function render(plan, tag) {
+    lastRendered = [plan, tag];
     setH(plan.h);
     HSEL = { b: (plan.h && plan.h.b) || 72, c: (plan.h && plan.h.c) || 216, p: (plan.h && plan.h.p) || 72 };
     fixRules(plan); lsNearSink(plan); cornerCuts(plan);
@@ -2941,12 +2943,12 @@ section[id] { scroll-margin-top: 90px; }
     wallComp.innerHTML = plan.rows.map(function (r) {
       var pz = r.kind === 'soggiorno' ? (function (P) { return P.pens.map(function (q) { return { t: 'pensile', w: q.w }; }).concat(P.pan ? [{ t: 'boiserie_tv', w: P.pan.s1 - P.pan.s0 }] : []); })(livingParts(r)) : pensOf(r).filter(function (m) { return m.t !== 'raccordo'; });
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(tName(m)); }).join(' · ') + '</p>' + (pz.length ? '<p><b>' + esc(r.nome) + ', ' + esc(TX.pensT) + '</b>: ' + pz.map(function (m) { return esc(tName(m)); }).join(' · ') + '</p>' : '');
-    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p><div class="sofa-dis">' + plan.sofa.pezzi.map(function (x) { var im = x.lato === 'SX' && x.a.imgSx ? x.a.imgSx : x.a.img; return im ? '<img loading="lazy" alt="' + esc(x.a.c + ' ' + x.a.d) + '" title="' + esc(x.a.c + (x.lato && x.lato !== 'angolo' ? ' ' + x.lato : '') + ' L. ' + x.a.L) + '" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(im) + '">' : ''; }).join('') + '</div>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + (plan.tavolo.zam ? 'Zamagna ' + esc(plan.tavolo.zam.m) + ' · ' : '') + plan.tavolo.L + ' × ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' (' + esc(TX.extTo.replace('{n}', plan.tavolo.zam.x)) + ')' : '') + ' · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' + (plan.tavolo.zam ? '<p><b>' + esc(TX.chairs) + '</b>: ' + esc(TX.chairsTxt) + '</p>' : '') : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
+    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p><div class="sofa-dis">' + plan.sofa.pezzi.map(function (x) { var im = x.lato === 'SX' && x.a.imgSx ? x.a.imgSx : x.a.img; return im ? '<img loading="lazy" alt="' + esc(x.a.c + ' ' + x.a.d) + '" title="' + esc(x.a.c + (x.lato && x.lato !== 'angolo' ? ' ' + x.lato : '') + ' L. ' + x.a.L) + '" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(im) + '">' : ''; }).join('') + '</div>' + (sofaExtra(plan.sofa) ? '<p>' + esc(sofaExtra(plan.sofa).replace(/^ \+ /, '')) + '</p>' : '') : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + (plan.tavolo.zam ? 'Zamagna ' + esc(plan.tavolo.zam.m) + ' · ' : '') + plan.tavolo.L + ' × ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' (' + esc(TX.extTo.replace('{n}', plan.tavolo.zam.x)) + ')' : '') + ' · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' + (plan.tavolo.zam ? '<p><b>' + esc(TX.chairs) + '</b>: ' + esc(TX.chairsTxt) + '</p>' : '') : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: 180 × 35 × 200 cm</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     var noteTxt = (plan.note || []).length ? ' | NOTE: ' + plan.note.join('; ') : '';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
       var nIt = 0; return (r.kind === 'parete' ? 'Parete ' + String(r.nome).trim().slice(-1) : ({ penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind)) + ' ' + (r.pcS || r.pcE ? (r.L + (r.pcS ? 60 : 0) + (r.pcE ? 60 : 0)) + ' cm (mobili ' + r.L + ' cm + angolo)' : r.L + ' cm') + finsTxt(r) + (r.water != null ? ' [attacco acqua a ' + r.water + ' cm]' : '') + ': ' + r.mods.map(pcLine).join(' + ') + (pensOf(r).length ? ' + Pensili: ' + pensOf(r).map(pcLine).join(' + ') : '') + backTxt(r) + snackTxt(r) + (r.kind !== 'parete' && r.mods.some(function (m) { return m.t === 'piano_cottura' || m.t === 'forno_sotto'; }) ? ' + Base fuochi: predisposizione per piano cottura a induzione (CAD 63, listino Cucine pag. 372) e foro top per induzione con fresate per aerazione (listino Complementi); se il cliente sceglie il piano con cappa integrata: predisposizione per cappa integrata (base ante battenti 32, base cestoni 53, listino Cucine pag. 372)' : '');
     }).join(' | ') + plan.rows.filter(function (r) { return r.kind === 'soggiorno'; }).map(function (r) { var P = livingParts(r), PC = { 45: '0480PE', 60: '0481PE', 75: '0079PE', 90: '0482PE', 120: '0483PE' }; return (P.pens.length ? ' | Pensili soggiorno H. 36 prof. 35 1 ribalta: ' + P.pens.map(function (q) { return 'L. ' + q.w + ' (' + (PC[q.w] || 'su misura') + ')'; }).join(' + ') : '') + (P.pan ? ' | Pannello RITMO Sp. 1,8 cm dietro la TV L. ' + (P.pan.s1 - P.pan.s0) + ' H. ' + (P.pan.y1 - 66) + ' (7135, ' + ((P.pan.s1 - P.pan.s0) * (P.pan.y1 - 66) / 10000).toFixed(2).replace('.', ',') + ' mq, listino Complementi)' : ''); }).join('') +
-      (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) : '') +
+      (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) + sofaExtra(plan.sofa, true) : '') +
       (plan.tavolo ? ' | Zona pranzo' + (plan.tavolo.room ? '' : ' ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm') + ': tavolo ' + (plan.tavolo.zam ? 'Zamagna ' + plan.tavolo.zam.m + ' ' + plan.tavolo.zam.c + ' ' : '') + plan.tavolo.L + ' x ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' allungabile a ' + plan.tavolo.zam.x : '') + (plan.tavolo.room ? ' (posizione nella pianta)' : plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)' : '') : '');
     window.__pcProg += noteTxt;
     aiExpl.textContent = plan.spiegazione;
@@ -3610,7 +3612,7 @@ section[id] { scroll-margin-top: 90px; }
   // altezze scelte dal cliente (listino Prima Cucine): basi H. 72/78, colonne H. 204/216/228, pensili H. 36-96 allineati alle colonne
   function setH(hh) { hh = hh || {}; var b = hh.b || 72, c = hh.c || 216, p = hh.p || 72; HB = b + 14; HT = HB + 4; HH = c; HW = c - p; WALLH = Math.max(250, c + 30); }
   var QUOTE = false; // true per rimostrare le quote nel 3D
-  var KR = { state: null, desc: null, fin: { ante: 0, top: 0, man: 0, two: 0, ante2: 2, ss: 2, sd: 1, boi: 2, tav: 0, sof: 2, soc: 0 } }, krFin = document.getElementById('kr-fin');
+  var KR = { state: null, desc: null, fin: { ante: 0, top: 0, man: 0, two: 0, ante2: 2, ss: 2, sd: 1, boi: 2, tav: 0, sof: 2, soc: 0, tp: 1, tb: 0, sc: 0 } }, krFin = document.getElementById('kr-fin');
   var K3 = { yaw: YAW0, pitch: PITCH0, wire: false, mode: 'real', scene: null, raf: 0, anim: 0, fresh: false, inView: false };
   var reduce3 = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var FACES = [
@@ -4000,15 +4002,16 @@ section[id] { scroll-margin-top: 90px; }
         sq.lb = sLeft ? Math.min(0, sq.c - sq.a / 2 - 39) - 60 : Math.max(B ? cornerX : LA, sq.c + sq.a / 2 + 39) + 60;
         xs = sLeft ? sq.lb - 100 - sog.L : sq.lb + 100;
         table3(S, 0, sq);
+        (S.runs = S.runs || []).push({ O: [0, 0, 0], u: [1, 0, 0], n: [0, 0, 1], kind: 'dining', L: 0, mods: [], pens: [], fins: [], lv: { pens: [], sofa: [], table: tz3d(sq) } });
         if (!sq.lib) sq.lb = null;
       }
       S.walls.push([[xs - 30, 0, 0], [xs + sog.L + 30, 0, 0]], [[xs - 30, WALLH, 0], [xs + sog.L + 30, WALLH, 0]]);
       sog.xs = xs;
       living3(S, xs, sog);
       var lvRun = null;
-      if (sog.tv) {
+      if (sog.tv || sog.tav) {
         var LP = livingParts(sog);
-        lvRun = { O: [xs, 0, 0], u: [1, 0, 0], n: [0, 0, 1], kind: 'living', L: sog.L, mods: sog.mods.map(function (m) { return { t: m.t, w: m.w }; }), pens: [], fins: LP.fins.map(function (f) { return { da: f.da, w: f.w, terra: !!f.terra, door: !!f.door }; }), lv: { pens: LP.pens, pan: LP.pan, tv: LP.tv, sofa: [], model: plan.sofa ? plan.sofa.modello : '' } };
+        lvRun = { O: [xs, 0, 0], u: [1, 0, 0], n: [0, 0, 1], kind: 'living', L: sog.L, mods: sog.mods.map(function (m) { return { t: m.t, w: m.w }; }), pens: [], fins: LP.fins.map(function (f) { return { da: f.da, w: f.w, terra: !!f.terra, door: !!f.door }; }), lv: { pens: LP.pens, pan: LP.pan, tv: LP.tv, sofa: [], model: plan.sofa ? plan.sofa.modello : '', opt: plan.sofa ? sofaOpt3d(plan.sofa) : null, table: tz3d(sog.tav) } };
         (S.runs = S.runs || []).push(lvRun);
       }
       if (plan.sofa && window.CHSofa) {
@@ -4139,7 +4142,7 @@ section[id] { scroll-margin-top: 90px; }
     K3.scene = build3d(plan);
     if (plan.style) { KR.fin = ({ altea5: { ante: 3, top: 2, man: 3, two: 1, ante2: 2 }, altea1: { ante: 4, top: 1, man: 3 }, domino8: { ante: 0, top: 2, man: 3 }, zoe2: { ante: 2, top: 0, man: 3 }, altea4: { ante: 0, top: 1, man: 3 }, altea2: { ante: 1, top: 2, man: 3 }, altea3: { ante: 2, top: 1, man: 3 } })[plan.style] || { ante: 4, top: 1, man: 3 }; if (KR.fin.two == null) { KR.fin.two = 0; KR.fin.ante2 = KR.fin.ante === 2 ? 1 : 2; } if (KR.fin.ss == null) { KR.fin.ss = 2; KR.fin.sd = 1; } if (KR.fin.boi == null) KR.fin.boi = 2; if (KR.fin.tav == null) KR.fin.tav = 0; if (KR.fin.sof == null) { KR.fin.sof = 2; KR.fin.soc = 0; } krTwo(); krFin.querySelectorAll('[data-fk]').forEach(function (o) { o.setAttribute('aria-pressed', +o.getAttribute('data-fi') === KR.fin[o.getAttribute('data-fk')] ? 'true' : 'false'); }); }
     KR.desc = { h: plan.h || { b: 72, c: 216, p: 72 }, runs: K3.scene.runs || [], fin: KR.fin, walls: (K3.scene.walls || []).filter(function (w) { return w[0][1] === 0 && w[1][1] === 0; }) };
-    krFin.querySelectorAll('.kr-sg').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return R.snack; }); }); krFin.querySelectorAll('.kr-dv').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return R.lv && R.lv.sofa && R.lv.sofa.length; }); }); krSof(); krSom(plan); krFin.querySelectorAll('.kr-tv').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return R.snack === 'basso' || R.snack === 'tondo'; }); }); krFin.querySelectorAll('.kr-bo').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return (R.lv && R.lv.pan) || (R.pens || []).some(function (q) { return q.t === 'boipan' || q.t === 'boiserie138'; }); }); }); var kOnly = KR.desc.runs.every(function (R) { return R.kind === 'living'; }); [].forEach.call(krFin.querySelectorAll('[data-fk="top"]'), function (b) { var d = b.parentNode, pp = d.previousElementSibling; d.hidden = kOnly; if (pp) pp.hidden = kOnly; });
+    krFin.querySelectorAll('.kr-sg').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return R.snack; }); }); krFin.querySelectorAll('.kr-dv').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return R.lv && R.lv.sofa && R.lv.sofa.length; }); }); krSof(); krSom(plan); krTz(plan); krFin.querySelectorAll('.kr-tv').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return R.snack === 'basso' || R.snack === 'tondo'; }); }); krFin.querySelectorAll('.kr-bo').forEach(function (e) { e.hidden = !KR.desc.runs.some(function (R) { return (R.lv && R.lv.pan) || (R.pens || []).some(function (q) { return q.t === 'boipan' || q.t === 'boiserie138'; }); }); }); var kOnly = KR.desc.runs.every(function (R) { return R.kind === 'living'; }); [].forEach.call(krFin.querySelectorAll('[data-fk="top"]'), function (b) { var d = b.parentNode, pp = d.previousElementSibling; d.hidden = kOnly; if (pp) pp.hidden = kOnly; });
     krProg(); krSync();
     YAW0 = K3.scene.yaw0 != null ? K3.scene.yaw0 : 0.5;
     PITCH0 = K3.scene.pitch0 || 0.42;
@@ -4203,23 +4206,148 @@ section[id] { scroll-margin-top: 90px; }
       KR.desc.runs.forEach(function (R) { R.mods.forEach(function (m) { if (/^colonna_/.test(m.t) || m.alto) { if (m.t !== 'raccordo') ver += (KR.desc.h.c || 216); } else if (m.t !== 'spazio') { lin += m.w; if (/^(cassettiera|piano_cottura|cestoni)$/.test(m.t)) mid += m.w; } }); });
       mt = 'Apertura con gola Linear (listino Complementi): gola sottotop per basi 10070 m ' + (lin / 100).toFixed(2).replace('.', ',') + (mid ? ', gola intermedia orizzontale 10071 m ' + (mid / 100).toFixed(2).replace('.', ',') : '') + (ver ? ', gola verticale per colonne 10072/10073 m ' + (ver / 100).toFixed(2).replace('.', ',') : '') + ' (metri da verificare)';
     }
-    window.__pcProg = String(window.__pcProg || '').replace(/ \| Finiture scelte dal cliente:.*$/, '') + ' | Finiture scelte dal cliente: ante ' + ['Rovere naturale', 'Laccato bianco opaco', 'Grigio antracite', 'Verde salvia', 'Verde bosco lucido'][KR.fin.ante] + (KR.desc && KR.desc.runs.length && KR.desc.runs.every(function (R) { return R.kind === 'living'; }) ? '' : ', top ' + ['Cemento', 'Marmo bianco', 'Fenix nero', 'Rovere'][KR.fin.top]) + (KR.fin.two ? ', ' + (KR.fin.two === 1 ? 'basi' : 'colonne') + ' in ' + ['Rovere naturale', 'Laccato bianco opaco', 'Grigio antracite', 'Verde salvia', 'Verde bosco lucido'][KR.fin.ante2] + ' (due colori)' : '') + (KR.desc && KR.desc.runs.some(function (R) { return R.snack; }) ? ', sgabelli/sedie Beth: struttura ' + ['bianco opaco 204', 'piombo opaco 277', 'nero opaco 206'][KR.fin.ss] + ', seduta ' + ['bianco 207', 'tortora 211', 'giallo 214', 'grigio chiaro 209', 'grigio grafite 208', 'nero 215'][KR.fin.sd] : '') + (KR.desc && KR.desc.runs.some(function (R) { return (R.lv && R.lv.pan) || (R.pens || []).some(function (q) { return q.t === 'boipan' || q.t === 'boiserie138'; }); }) ? ', boiserie pannello RITMO 7135 finitura ' + ['Rovere bianco 1276', 'Rovere vintage 555', 'Noce canaletto 1578', 'Rovere nero 1575', 'Verde salvia 1616', 'Canapa 549'][KR.fin.boi != null ? KR.fin.boi : 2] : '') + (KR.desc && KR.desc.runs.some(function (R) { return R.lv && R.lv.sofa && R.lv.sofa.length; }) ? (function () { var F = SOFD[KR.fin.sof != null ? KR.fin.sof : 2], c = F.c[KR.fin.soc || 0] || F.c[0]; return ', divano Samoa rivestimento ' + F.n + ' cat. ' + F.cat + ' col. ' + c[0]; })() : '') + (KR.desc && KR.desc.runs.some(function (R) { return R.snack === 'basso' || R.snack === 'tondo'; }) ? ', ' + (KR.desc.runs.some(function (R) { return R.snack === 'tondo'; }) ? 'tavolo tondo TOP40124001' : 'piano snack ribassato') + ' finitura ' + ['come il top', 'Rovere vintage 555', 'Noce canaletto 1578', 'Rovere nero 1575', 'Bianco matt 900', 'Nero 911'][KR.fin.tav || 0] : '') + ' | ' + mt;
+    window.__pcProg = String(window.__pcProg || '').replace(/ \| Finiture scelte dal cliente:.*$/, '') + ' | Finiture scelte dal cliente: ante ' + ['Rovere naturale', 'Laccato bianco opaco', 'Grigio antracite', 'Verde salvia', 'Verde bosco lucido'][KR.fin.ante] + (KR.desc && KR.desc.runs.length && KR.desc.runs.every(function (R) { return R.kind === 'living'; }) ? '' : ', top ' + ['Cemento', 'Marmo bianco', 'Fenix nero', 'Rovere'][KR.fin.top]) + (KR.fin.two ? ', ' + (KR.fin.two === 1 ? 'basi' : 'colonne') + ' in ' + ['Rovere naturale', 'Laccato bianco opaco', 'Grigio antracite', 'Verde salvia', 'Verde bosco lucido'][KR.fin.ante2] + ' (due colori)' : '') + (KR.desc && KR.desc.runs.some(function (R) { return R.snack; }) ? ', sgabelli/sedie Beth: struttura ' + ['bianco opaco 204', 'piombo opaco 277', 'nero opaco 206'][KR.fin.ss] + ', seduta ' + ['bianco 207', 'tortora 211', 'giallo 214', 'grigio chiaro 209', 'grigio grafite 208', 'nero 215'][KR.fin.sd] : '') + (KR.desc && KR.desc.runs.some(function (R) { return (R.lv && R.lv.pan) || (R.pens || []).some(function (q) { return q.t === 'boipan' || q.t === 'boiserie138'; }); }) ? ', boiserie pannello RITMO 7135 finitura ' + ['Rovere bianco 1276', 'Rovere vintage 555', 'Noce canaletto 1578', 'Rovere nero 1575', 'Verde salvia 1616', 'Canapa 549'][KR.fin.boi != null ? KR.fin.boi : 2] : '') + (KR.desc && KR.desc.runs.some(function (R) { return R.lv && R.lv.sofa && R.lv.sofa.length; }) ? (function () { var F = SOFD[KR.fin.sof != null ? KR.fin.sof : 2], c = F.c[KR.fin.soc || 0] || F.c[0]; return ', divano Samoa rivestimento ' + F.n + ' cat. ' + F.cat + ' col. ' + c[0]; })() : '') + (KR.desc && KR.desc.runs.some(function (R) { return R.snack === 'basso' || R.snack === 'tondo'; }) ? ', ' + (KR.desc.runs.some(function (R) { return R.snack === 'tondo'; }) ? 'tavolo tondo TOP40124001' : 'piano snack ribassato') + ' finitura ' + ['come il top', 'Rovere vintage 555', 'Noce canaletto 1578', 'Rovere nero 1575', 'Bianco matt 900', 'Nero 911'][KR.fin.tav || 0] : '') + tzTxt(lastRendered && lastRendered[0]) + ' | ' + mt;
   }
   // due colori: la riga del secondo colore si vede solo se il cliente sceglie basi o colonne di un altro colore
   var SOFD = [{"n":"DANDY","cat":"A","pet":0,"pelle":false,"vel":false,"c":[["001","dandy_001.jpg","#c7c9d6"],["603","dandy_603.jpg","#7e6b60"],["003","dandy_003.jpg","#7b517c"],["600","dandy_600.jpg","#60615b"],["200","dandy_200.jpg","#393b3e"],["002","dandy_002.jpg","#4c282a"],["400","dandy_400.jpg","#e8e1d1"],["711","dandy_711.jpg","#5bc8d6"]]},{"n":"TEQUILA","cat":"B","pet":0,"pelle":false,"vel":false,"c":[["102","tequila_102.jpg","#e9e1de"],["413","tequila_413.jpg","#b79e8b"],["415","tequila_415.jpg","#9b8270"],["430","tequila_430.jpg","#846953"],["405","tequila_405.jpg","#523a31"],["401","tequila_401.jpg","#e0cfc3"],["004","tequila_004.jpg","#622a47"],["700","tequila_700.jpg","#3fb4cf"]]},{"n":"ZOYA","cat":"C","pet":1,"pelle":false,"vel":false,"c":[["01","zoya_01.jpg","#b7adab"],["03","zoya_03.jpg","#a27f81"],["08","zoya_08.jpg","#4c5157"],["14","zoya_14.jpg","#322c23"],["15","zoya_15.jpg","#0c2230"],["13","zoya_13.jpg","#82643d"],["12","zoya_12.jpg","#aba7a8"],["02","zoya_02.jpg","#a99491"]]},{"n":"LEO","cat":"D","pet":1,"pelle":false,"vel":false,"c":[["02","leo_02.jpg","#e2e2dd"],["13","leo_13.jpg","#8f949a"],["15","leo_15.jpg","#6d6f72"],["17","leo_17.jpg","#544c46"],["16","leo_16.jpg","#16181c"],["11","leo_11.jpg","#2b3d51"],["08","leo_08.jpg","#6d5b34"],["03","leo_03.jpg","#d8d4d0"]]},{"n":"VELVET","cat":"E","pet":0,"pelle":false,"vel":true,"c":[["111","velvet_111.jpg","#f3efeb"],["401","velvet_401.jpg","#af9687"],["600","velvet_600.jpg","#776559"],["604","velvet_604.jpg","#504644"],["704","velvet_704.jpg","#06213c"],["400","velvet_400.jpg","#cab19d"],["700","velvet_700.jpg","#5392b9"],["900","velvet_900.jpg","#9a0c3d"]]},{"n":"PELLE SUPER","cat":"1","pet":0,"pelle":true,"vel":false,"c":[["300","pelle_300.jpg","#fdfdfd"],["313","pelle_313.jpg","#8c8885"],["314","pelle_314.jpg","#83847e"],["304","pelle_304.jpg","#7e614b"],["317","pelle_317.jpg","#1f1f1f"],["301","pelle_301.jpg","#ebe5d8"],["308","pelle_308.jpg","#6e2d32"],["312","pelle_312.jpg","#b5bab4"]]}];
   // colori del rivestimento scelto: foto del tessuto vero sul bottone
   function krSof() { var F = SOFD[KR.fin.sof != null ? KR.fin.sof : 2]; krFin.querySelectorAll('[data-fk="soc"]').forEach(function (b, i) { var c = F.c[i]; b.hidden = !c; if (!c) return; b.style.backgroundImage = 'url(/tex/divano/' + c[1] + ')'; b.textContent = "Farbe " + c[0]; b.setAttribute('aria-pressed', i === (KR.fin.soc || 0) ? 'true' : 'false'); }); }
-  // modelli Samoa che ci stanno sulla misura: il cliente passa da uno all'altro e il progetto si ridisegna
+  var SOFL_IT = {"forma": "Divano: forma", "forme": ["Lineare", "Penisola a sinistra", "Penisola a destra"], "model": "Divano: modello ({n} che ci stanno)", "pen": "Divano: tipo di penisola", "vers": "Divano: versione", "head": "Poggiatesta", "headUp": "poggiatesta alzati", "headDown": "Abbassati", "headUpB": "Alzati", "yes": "Sì", "no": "No", "relax": "Sistemi relax", "relax1": "1 sistema relax su richiesta", "relaxN": "{n} sistemi relax su richiesta", "none": "Nessuno", "feet": "Piedi", "std": "di serie", "pouf": "Pouff", "comp": "Componibile {n} pezzi", "runner": "seduta scorrevole runner", "verif": "(quantità da verificare)"};
+  var SOFLX, SOFL = {"forma": "Sofa: Form", "forme": ["Gerade", "Recamiere links", "Recamiere rechts"], "model": "Sofa: Modell ({n} passen)", "pen": "Sofa: Art der Recamiere", "vers": "Sofa: Ausführung", "head": "Kopfstützen", "headUp": "Kopfstützen hochgestellt", "headDown": "Abgesenkt", "headUpB": "Hochgestellt", "yes": "Ja", "no": "Nein", "relax": "Relaxfunktion", "relax1": "1 Relaxsystem auf Anfrage", "relaxN": "{n} Relaxsysteme auf Anfrage", "none": "Keine", "feet": "Füße", "std": "Serie", "pouf": "Hocker", "comp": "Modular, {n} Elemente", "runner": "Schiebesitz Runner", "verif": "(Menge zu prüfen)"}; SOFLX = SOFL;
+  // configuratore del divano Samoa: forma, modello (tutti quelli che ci stanno), tipo di penisola, poggiatesta, relax, piedi e pouff
+  // come nel listino del modello scelto; il progetto e il 3D si ridisegnano a ogni scelta
+  function sofaPulito(d) { return window.CHSofa.cap(String(d || '').replace(/\s*\d[\d, o]*sistem[ai] relax su richiesta/i, '').replace(/\bDX-SX\b/g, '').replace(/\s+/g, ' ').trim()); }
+  function sofaTipo(r) {
+    var sp = r.pezzi.filter(function (x) { return x.a.k === 'penisola' || x.a.k === 'panchetta'; })[0];
+    var run = r.pezzi.some(function (x) { return /RUNNER/i.test(x.a.d); }), t;
+    if (sp) t = sofaPulito(sp.a.d) + (sp.a.P ? ' · P. ' + sp.a.P : '');
+    else if (r.pezzi.length === 1) t = sofaPulito(r.pezzi[0].a.d).replace(/ c\/sistema runner/i, '');
+    else t = SOFL.comp.replace('{n}', r.pezzi.length);
+    return t + (run ? ' · ' + SOFL.runner : '');
+  }
+  function sofaVarianti(r) { var seen = {}, out = []; (r.alt || [r]).forEach(function (x) { var k = sofaTipo(x); if (seen[k]) return; seen[k] = 1; out.push(x); }); return out.slice(0, 10); }
+  function sofaAcc(m) {
+    var A = window.CHSofa.arts(m), uniq = function (f) { var s = {}; return A.filter(function (a) { if (!f(a) || s[a.d + a.L]) return false; s[a.d + a.L] = 1; return true; }); };
+    var pied = uniq(function (a) { return /^PIEDE/i.test(a.d || ''); });
+    pied.sort(function (a, b) { return (b.pz === 'DI SERIE') - (a.pz === 'DI SERIE'); });
+    return { head: uniq(function (a) { return /^POGGIATESTA/i.test(a.d || ''); }), piedi: pied, pouf: uniq(function (a) { return /^POUFF/i.test(a.d || '') && a.L; }) };
+  }
+  function sofaRelaxMax(r) { var n = 0; r.pezzi.forEach(function (x) { var m = /(\d)\s*sistem[ai] relax/i.exec(x.a.d || ''); if (m) n += +m[1]; }); return n; }
+  function sofaPosti(r) { var n = 0; r.pezzi.forEach(function (x) { var a = x.a; if (a.k === 'penisola' || a.k === 'panchetta') { n += 1; return; } var arms = a.r === 'full' ? 2 : a.r === 'end' ? 1 : 0; n += Math.max(1, Math.round((a.L - arms * 18) / 68)); }); return n; }
+  function sofaSeat(r) { var w = 0, n = 0; r.pezzi.forEach(function (x) { var a = x.a; if (a.k === 'penisola' || a.k === 'panchetta') return; var arms = a.r === 'full' ? 2 : a.r === 'end' ? 1 : 0, k = Math.max(1, Math.round((a.L - arms * 18) / 68)); w += a.L - arms * 18; n += k; }); return n ? w / n : 65; }
+  // scelte del cliente sul divano (si azzerano quando cambia il modello)
+  function sofaO(plan) { if (!plan.sofaO) plan.sofaO = { v: 0, head: 0, relax: 0, piede: 0, pouf: 0 }; return plan.sofaO; }
+  function sofaApplica(plan, mi) {
+    var all = plan.sofaAll || [], base = all[mi != null ? mi : plan.sofaMi || 0]; if (!base) { plan.sofa = null; return; }
+    plan.sofaMi = all.indexOf(base);
+    var o = sofaO(plan), V = sofaVarianti(base), r = V[o.v] || V[0];
+    plan.sofa = { pezzi: r.pezzi, lati: r.lati, tipo: r.tipo, scarto: r.scarto, alt: base.alt, modello: base.modello, col: base.col, forma: base.forma };
+    var acc = sofaAcc(base.modello), mx = sofaRelaxMax(plan.sofa), seat = sofaSeat(plan.sofa), pz = sofaPosti(plan.sofa);
+    var hd = o.head && acc.head.length ? acc.head.slice().sort(function (a, b) { return Math.abs(a.L - seat) - Math.abs(b.L - seat); })[0] : null;
+    plan.sofa.opt = {
+      head: !!o.head, headArt: hd, headN: pz, relax: Math.min(o.relax || 0, mx),
+      piede: acc.piedi[o.piede] || acc.piedi[0] || null, pouf: o.pouf ? acc.pouf[o.pouf - 1] || null : null
+    };
+  }
+  // testo per l'elenco pezzi e per il preventivo
+  function sofaExtra(s, it) {
+    var o = s && s.opt, SOFL = it ? SOFL_IT : SOFLX; if (!o) return '';
+    var t = [];
+    if (o.headArt) t.push(SOFL.head + ' ' + o.headArt.c + ' L. ' + o.headArt.L + ' × ' + o.headN + ' ' + SOFL.verif);
+    else if (o.head) t.push(SOFL.headUp);
+    if (o.relax) t.push(o.relax === 1 ? SOFL.relax1 : SOFL.relaxN.replace('{n}', o.relax));
+    if (o.piede) t.push(SOFL.feet + ' ' + o.piede.c + ' ' + o.piede.d + (o.piede.s ? ' ' + o.piede.s : '') + (o.piede.pz ? ' (' + o.piede.pz.toLowerCase() + ')' : ''));
+    if (o.pouf) t.push(o.pouf.c + ' ' + sofaPulito(o.pouf.d) + ' ' + o.pouf.L + (o.pouf.P ? ' × ' + o.pouf.P : ''));
+    return t.length ? ' + ' + t.join(' + ') : '';
+  }
   function krSom(plan) {
     var box = document.getElementById('kr-som'); if (!box) return;
-    var alt = (plan && plan.sofaAlt) || [];
-    box.innerHTML = alt.map(function (r, i) { return '<button type="button" data-som="' + i + '" aria-pressed="' + (plan.sofa && r.modello === plan.sofa.modello && r.forma === plan.sofa.forma ? 'true' : 'false') + '">' + esc(window.CHSofa.cap(r.modello)) + ' · ' + r.lati[0].L + ' cm</button>'; }).join('');
-    if (alt.length < 2) { box.hidden = true; if (box.previousElementSibling) box.previousElementSibling.hidden = true; }
+    var all = (plan && plan.sofaAll) || [];
+    if (!plan || !plan.sofa || !all.length) { box.innerHTML = ''; return; }
+    var s = plan.sofa, o = sofaO(plan), acc = sofaAcc(s.modello), V = sofaVarianti(all[plan.sofaMi || 0] || s), mx = sofaRelaxMax(s), tr = (window.CH3D && window.CH3D._trait) ? window.CH3D._trait(s.modello) : '';
+    function row(lab, html) { return '<p>' + esc(lab) + '</p><div>' + html + '</div>'; }
+    function bt(k, v, on, txt) { return '<button type="button" data-so="' + k + '" data-sv="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(txt) + '</button>'; }
+    var h = row(SOFL.forma, ['lineare', 'penisola-sx', 'penisola-dx'].map(function (f, i) { return bt('forma', f, s.forma === f, SOFL.forme[i]); }).join(''));
+    var gr = {}, ord = [];
+    all.forEach(function (r, i) { if (!gr[r.col]) { gr[r.col] = []; ord.push(r.col); } gr[r.col].push('<option value="' + i + '"' + (i === (plan.sofaMi || 0) ? ' selected' : '') + '>' + esc(window.CHSofa.cap(r.modello)) + ' · ' + r.lati[0].L + ' cm</option>'); });
+    h += row(SOFL.model.replace('{n}', all.length), '<select id="kr-som-sel" aria-label="' + esc(SOFL.model.replace('{n}', all.length)) + '">' + ord.map(function (c) { return '<optgroup label="' + esc(window.CHSofa.cap(c || '')) + '">' + gr[c].join('') + '</optgroup>'; }).join('') + '</select>');
+    if (V.length > 1) h += row(s.forma === 'lineare' ? SOFL.vers : SOFL.pen, V.map(function (r, i) { return bt('v', i, i === (o.v || 0), sofaTipo(r) + ' · ' + r.lati[0].L + ' cm'); }).join(''));
+    if (acc.head.length) h += row(SOFL.head, bt('head', 0, !o.head, SOFL.no) + bt('head', 1, !!o.head, SOFL.yes));
+    else if (/H$/.test(tr)) h += row(SOFL.head, bt('head', 0, !o.head, SOFL.headDown) + bt('head', 1, !!o.head, SOFL.headUpB));
+    if (mx) { var rb = ''; for (var i = 0; i <= mx; i++) rb += bt('relax', i, i === (o.relax || 0), i ? (i === 1 ? SOFL.relax1 : SOFL.relaxN.replace('{n}', i)) : SOFL.none); h += row(SOFL.relax, rb); }
+    if (acc.piedi.length > 1) h += row(SOFL.feet, acc.piedi.map(function (a, i) { return bt('piede', i, i === (o.piede || 0), sofaPulito(a.d).replace(/^Piede /, '') + (a.pz === 'DI SERIE' ? ' · ' + SOFL.std : '')); }).join(''));
+    if (acc.pouf.length) h += row(SOFL.pouf, bt('pouf', 0, !o.pouf, SOFL.no) + acc.pouf.map(function (a, i) { return bt('pouf', i + 1, o.pouf === i + 1, sofaPulito(a.d) + ' ' + a.L + (a.P ? '×' + a.P : '')); }).join(''));
+    box.innerHTML = h;
+  }
+  function sofaRidisegna(plan, tag) { sofaApplica(plan); render(plan, tag); }
+  document.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'kr-som-sel') return;
+    var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAll) return;
+    lp[0].sofaO = null; sofaApplica(lp[0], +e.target.value); render(lp[0], lp[1]);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#kr-som [data-so]'); if (!b) return;
+    var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAll) return;
+    var k = b.getAttribute('data-so'), v = b.getAttribute('data-sv'), P = lp[0], o = sofaO(P);
+    if (k === 'forma') {
+      if (!P.divano) return; var m = P.sofa && P.sofa.modello; P.divano.forma = v; P.sofaO = null;
+      withSofa(P).then(function () { var i = -1; (P.sofaAll || []).forEach(function (r, j) { if (i < 0 && r.modello === m) i = j; }); sofaApplica(P, i < 0 ? 0 : i); render(P, lp[1]); });
+      return;
+    }
+    o[k] = +v; if (k === 'v') { o.relax = 0; }
+    sofaRidisegna(P, lp[1]);
+  });
+  function sofaOpt3d(s) {
+    var o = s && s.opt; if (!o) return null;
+    var d = o.piede ? o.piede.d + ' ' + (o.piede.s || '') : '', m = /H\.?\s*(\d+)/i.exec(d);
+    return { head: !!o.head, relax: o.relax || 0, ph: m ? +m[1] : 0,
+      piede: !o.piede ? '' : /sospes|ABS/i.test(d) ? 'sosp' : /cromo|nichel(?! nero)|acciaio|alluminio/i.test(d) ? 'cromo' : /legno|naturale|rovere|noce|faggio/i.test(d) && !/weng/i.test(d) ? 'legno' : 'scuro' };
+  }
+  var TZL_IT = {"tm": "Tavolo Zamagna: modello", "tp": "Tavolo: piano", "tb": "Tavolo e sedie: struttura", "sm": "Sedie Zamagna: modello ({n})", "sc": "Sedie: rivestimento", "piani": ["Rovere naturale", "Noce canaletto", "Ceramica calacatta oro", "Ceramica noir desir", "Cemento scuro", "Bianco assoluto opaco", "Vetro dekor fumé"], "basi": ["Nero industry", "Bronzo", "Champagne", "Titanio", "Corten", "Antracite", "Bianco"], "col": ["Tortora", "Grigio antracite", "Verde bosco", "Senape", "Bordeaux", "Blu notte", "Sabbia", "Nero"]};
+  var TZL = {"tm": "Zamagna-Tisch: Modell", "tp": "Tisch: Platte", "tb": "Tisch und Stühle: Gestell", "sm": "Zamagna-Stühle: Modell ({n})", "sc": "Stühle: Bezug", "piani": ["Eiche natur", "Nussbaum Canaletto", "Keramik Calacatta Gold", "Keramik Noir Desir", "Dunkler Beton", "Absolutweiß matt", "Rauchglas Dekor"], "basi": ["Schwarz Industry", "Bronze", "Champagner", "Titan", "Corten", "Anthrazit", "Weiß"], "col": ["Taupe", "Anthrazit", "Waldgrün", "Senf", "Bordeaux", "Nachtblau", "Sand", "Schwarz"]};
+  // zona pranzo Zamagna: modello del tavolo, piano, basamento, modello e colore delle sedie (come su zamagna.it)
+  var TZ_SEDIE = [['Duke A', 'S/2238 A'], ['Duke B', 'S/2237 A'], ['Grace A', 'S/2232 A'], ['Bond', 'S/2188 A'], ['Branch', 'S/2199 A'], ['Pence', 'S/2227 A'], ['Kilt', 'S/2204 A'], ['Game', 'S/2221 A'], ['Fluid A', 'S/2248 A'], ['Futura', 'S/2288'], ['Flexa', 'S/2283']];
+  var TZ_SC = ['#a89a88', '#4a4c4f', '#2f4a3c', '#c99a3a', '#6e2430', '#1f2b3d', '#d9d2c4', '#1b1b1b'];
+  var lastRendered = null;
+  function tzTav(plan) { return plan && plan.tavolo && plan.tavolo.chairs ? plan.tavolo : null; }
+  // i modelli Zamagna che hanno la misura del tavolo del progetto (dal listino)
+  function tzModelli(T) {
+    var L = T.zam ? T.zam && T.L : (T.perp ? T.b : T.a) || T.L, P = T.zam ? T.b || 90 : 90, ext = T.zam ? T.zam.x > T.L : false, seen = {}, out = [];
+    ZT.forEach(function (t) { if (seen[t[0]] || t[2] !== L || t[4] !== P) return; if (T.zam && ((t[3] > t[2]) !== ext)) return; seen[t[0]] = 1; out.push(t); });
+    if (!out.length) ZT.forEach(function (t) { if (seen[t[0]]) return; var best = ZT.filter(function (u) { return u[0] === t[0]; }).sort(function (u, v) { return Math.abs(u[2] - L) + Math.abs(u[4] - P) - Math.abs(v[2] - L) - Math.abs(v[4] - P); })[0]; seen[t[0]] = 1; out.push(best); });
+    return out;
+  }
+  function tzSel(T) { var M = tzModelli(T), m = T.zm || (T.zam && T.zam.m); return M.filter(function (t) { return t[0] === m; })[0] || M.filter(function (t) { return t[0] === 'Diapason'; })[0] || M[0]; }
+  function tz3d(T) {
+    if (!T) return null; var t = tzSel(T);
+    return { m: t ? t[0] : 'Diapason', a: T.a, b: T.b || 90, c: T.c, z0: T.z0, z1: T.z1, chairs: T.chairs, sm: (TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0])[0], tondo: !!(t && (t[0] === 'Apple' || t[0] === 'Jet') && T.a === (T.b || 90)) };
+  }
+  function tzTxt(plan) {
+    var T = tzTav(plan); if (!T) return '';
+    var t = tzSel(T), s = TZ_SEDIE[T.sm || 0] || TZ_SEDIE[0];
+    return ', tavolo Zamagna ' + (t ? t[0] + ' ' + t[1] + ' L. ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + ' P. ' + t[4] : '') + ' piano ' + TZL_IT.piani[KR.fin.tp != null ? KR.fin.tp : 1] + ' basamento ' + TZL_IT.basi[KR.fin.tb || 0] + ', ' + (T.chairs || []).length + ' sedie Zamagna ' + s[0] + (s[1] ? ' ' + s[1] : '') + ' struttura ' + TZL_IT.basi[KR.fin.tb || 0] + ' rivestimento ' + TZL_IT.col[KR.fin.sc || 0] + ' (colore da scegliere sul campionario)';
+  }
+  function krTz(plan) {
+    var box = document.getElementById('kr-tz'); if (!box) return;
+    var T = tzTav(plan); box.hidden = !T; if (!T) { box.innerHTML = ''; return; }
+    var M = tzModelli(T), cur = tzSel(T);
+    function row(l, h) { return '<p>' + esc(l) + '</p><div>' + h + '</div>'; }
+    function bt(k, i, on, txt, sty) { return '<button type="button" data-tf="' + k + '" data-ti="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (sty ? ' style="' + sty + '"' : '') + '>' + esc(txt) + '</button>'; }
+    var h = row(TZL.tm, M.map(function (t, i) { return bt('tm', i, cur && t[0] === cur[0], t[0] + ' · ' + t[2] + (t[3] > t[2] ? '/' + t[3] : '') + '×' + t[4]); }).join(''));
+    h += row(TZL.tp, TZL.piani.map(function (n, i) { return bt('tp', i, i === (KR.fin.tp != null ? KR.fin.tp : 1), n); }).join(''));
+    h += row(TZL.tb, TZL.basi.map(function (n, i) { return bt('tb', i, i === (KR.fin.tb || 0), n); }).join(''));
+    h += row(TZL.sm.replace('{n}', (T.chairs || []).length), TZ_SEDIE.map(function (s, i) { return bt('sm', i, i === (T.sm || 0), s[0]); }).join(''));
+    h += row(TZL.sc, TZL.col.map(function (n, i) { return bt('sc', i, i === (KR.fin.sc || 0), n, 'border-left:14px solid ' + TZ_SC[i]); }).join(''));
+    box.innerHTML = h;
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('#kr-som [data-som]'); if (!b) return;
-    var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAlt) return;
-    lp[0].sofa = lp[0].sofaAlt[+b.getAttribute('data-som')]; render(lp[0], lp[1]);
+    var b = e.target.closest && e.target.closest('#kr-tz [data-tf]'); if (!b || !lastRendered) return;
+    var k = b.getAttribute('data-tf'), i = +b.getAttribute('data-ti'), P = lastRendered[0], T = tzTav(P); if (!T) return;
+    if (k === 'tm') { T.zm = tzModelli(T)[i][0]; render(P, lastRendered[1]); return; }
+    if (k === 'sm') { T.sm = i; render(P, lastRendered[1]); return; }
+    KR.fin[k] = i; if (window.CH3D) window.CH3D.setFin(k, i);
+    b.parentNode.querySelectorAll('[data-tf]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    krProg();
   });
   function krTwo() { krFin.querySelectorAll('.kr-a2').forEach(function (e) { e.hidden = !KR.fin.two; }); }
   function krSync() {
@@ -4446,7 +4574,9 @@ section[id] { scroll-margin-top: 90px; }
     res = res.filter(function (r) { return r.lati.every(function (l) { return l.L <= l.t && l.t - l.L <= 60; }); });
     res.forEach(function (r) { r.scarto = r.lati.reduce(function (s, l) { return s + (l.t - l.L); }, 0) + (r.tipo === 'panchetta' ? 25 : 0); });
     res.sort(function (a, b) { return (a.scarto - b.scarto) || (a.pezzi.length - b.pezzi.length); });
-    return res[0] || null;
+    if (!res.length) return null;
+    res[0].alt = res.slice(0, 60);
+    return res[0];
   }
   function cerca(f, target, tB, max) {
     var perModello = {};
@@ -4456,6 +4586,8 @@ section[id] { scroll-margin-top: 90px; }
     best.sort(function (a, b) { return (a.scarto - b.scarto) || (a.pezzi.length - b.pezzi.length) || (a.modello < b.modello ? -1 : 1); });
     return best.slice(0, max || 6);
   }
+  // tutti gli articoli di un modello (anche accessori: piedi, poggiatesta, pouff, schienali)
+  function arts(m) { return (DATA || []).filter(function (a) { return a.m === m; }); }
   function codici(r) {
     return r.pezzi.map(function (x) { return x.a.c + (x.lato && x.lato !== 'angolo' ? ' ' + x.lato : '') + ' ' + x.a.d + ' L. ' + x.a.L; }).join(' + ');
   }
@@ -4599,7 +4731,7 @@ section[id] { scroll-margin-top: 90px; }
     return { show: function (r) { V.B = boxes(r).boxes; V.yaw = -0.55; V.pitch = 0.5; draw(); } };
   }
 
-  window.CHSofa = { load: load, cerca: function (f, t, tb, max) { return cerca(f, t, tb, max); }, boxes: boxes, codici: codici, cap: cap };
+  window.CHSofa = { load: load, cerca: function (f, t, tb, max) { return cerca(f, t, tb, max); }, boxes: boxes, codici: codici, cap: cap, arts: arts };
 
   // ---- sezione divani ----
   var form = document.getElementById('dv-form');
