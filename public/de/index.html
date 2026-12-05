@@ -32,6 +32,8 @@
 .kr-sw button[aria-pressed="true"] { outline: 2px solid #c9a46a; outline-offset: 2px; }
 .sofa-dis { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; } .sofa-dis img { height: 64px; background: #fff; border-radius: 4px; padding: 2px; }
 #kr-som select{background:#1f1c19;color:inherit;border:1px solid rgba(200,164,110,.35);border-radius:4px;padding:8px 10px;font:inherit;font-size:.9rem;max-width:100%}
+#kr-som .kr-col{display:block;margin:8px 0 4px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+#kr-som [data-so="mod"]{padding:6px 9px;font-size:.8rem}
 </style>
 <style>
 /* Layout: showroom di sera — fondo nero caldo, luce d'ottone sul disegno, titoli geometrici come il marchio, rosso solo nei punti */
@@ -4277,8 +4279,8 @@ section[id] { scroll-margin-top: 90px; }
     function bt(k, v, on, txt) { return '<button type="button" data-so="' + k + '" data-sv="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(txt) + '</button>'; }
     var h = row(SOFL.forma, ['lineare', 'penisola-sx', 'penisola-dx'].map(function (f, i) { return bt('forma', f, s.forma === f, SOFL.forme[i]); }).join(''));
     var gr = {}, ord = [];
-    all.forEach(function (r, i) { if (!gr[r.col]) { gr[r.col] = []; ord.push(r.col); } gr[r.col].push('<option value="' + i + '"' + (i === (plan.sofaMi || 0) ? ' selected' : '') + '>' + esc(window.CHSofa.cap(r.modello)) + ' · ' + r.lati[0].L + ' cm</option>'); });
-    h += row(SOFL.model.replace('{n}', all.length), '<select id="kr-som-sel" aria-label="' + esc(SOFL.model.replace('{n}', all.length)) + '">' + ord.map(function (c) { return '<optgroup label="' + esc(window.CHSofa.cap(c || '')) + '">' + gr[c].join('') + '</optgroup>'; }).join('') + '</select>');
+    all.forEach(function (r, i) { if (!gr[r.col]) { gr[r.col] = []; ord.push(r.col); } gr[r.col].push(bt('mod', i, i === (plan.sofaMi || 0), window.CHSofa.cap(r.modello) + ' · ' + r.lati[0].L + ' cm')); });
+    h += row(SOFL.model.replace('{n}', all.length), ord.map(function (c) { return '<span class="kr-col">' + esc(window.CHSofa.cap(c || '')) + '</span>' + gr[c].join(''); }).join(''));
     if (V.length > 1) h += row(s.forma === 'lineare' ? SOFL.vers : SOFL.pen, V.map(function (r, i) { return bt('v', i, i === (o.v || 0), sofaTipo(r) + ' · ' + r.lati[0].L + ' cm'); }).join(''));
     if (acc.head.length) h += row(SOFL.head, bt('head', 0, !o.head, SOFL.no) + bt('head', 1, !!o.head, SOFL.yes));
     else if (/H$/.test(tr)) h += row(SOFL.head, bt('head', 0, !o.head, SOFL.headDown) + bt('head', 1, !!o.head, SOFL.headUpB));
@@ -4297,6 +4299,7 @@ section[id] { scroll-margin-top: 90px; }
     var b = e.target.closest && e.target.closest('#kr-som [data-so]'); if (!b) return;
     var lp = lastPlan.soggiorno; if (!lp || !lp[0].sofaAll) return;
     var k = b.getAttribute('data-so'), v = b.getAttribute('data-sv'), P = lp[0], o = sofaO(P);
+    if (k === 'mod') { P.sofaO = null; sofaApplica(P, +v); render(P, lp[1]); return; }
     if (k === 'forma') {
       if (!P.divano) return; var m = P.sofa && P.sofa.modello; P.divano.forma = v; P.sofaO = null;
       withSofa(P).then(function () { var i = -1; (P.sofaAll || []).forEach(function (r, j) { if (i < 0 && r.modello === m) i = j; }); sofaApplica(P, i < 0 ? 0 : i); render(P, lp[1]); });
