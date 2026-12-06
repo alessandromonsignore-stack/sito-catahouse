@@ -4394,7 +4394,7 @@ section[id] { scroll-margin-top: 90px; }
   }
   // dopo una scelta sul divano: la pagina sale al disegno 3D e inquadra il divano, poi un pulsante riporta giù alle scelte
   var sofaShowT = null;
-  function sofaLook() { try { var c = KR.fo === 'tav' && window.CH3D._tavC ? window.CH3D._tavC() : window.CH3D._sofaC(); if (!isFinite(c[0])) return; var w = document.getElementById('kr-wrap'), asp = w ? w.clientWidth / Math.max(1, w.clientHeight) : 1.6, m = Math.max(c[3] || 200, c[5] || 100); if (KR.fo === 'tav') window.CH3D._look([c[0], 50, c[2]], [0.3, 0.78, 0.55], Math.max(230, m * (asp < 1.3 ? 1.25 : 1.05) + 60)); else window.CH3D._look([c[0], 34, c[2]], [0.3, 0.62, -0.72], Math.max(210, m * (asp < 1.3 ? 1.1 : 0.95) + 40)); } catch (e) {} }
+  function sofaLook() { try { var c = KR.fo === 'tav' && window.CH3D._tavC ? window.CH3D._tavC() : window.CH3D._sofaC(); if (!isFinite(c[0])) return; var w = document.getElementById('kr-wrap'), asp = w ? w.clientWidth / Math.max(1, w.clientHeight) : 1.6, m = Math.max(c[3] || 200, c[5] || 100); if (KR.fo === 'tav') window.CH3D._look([c[0], 42, c[2]], [0.32, 0.46, 0.83], Math.max(230, m * (asp < 1.3 ? 1.3 : 1.08) + 60)); else window.CH3D._look([c[0], 34, c[2]], [0.3, 0.62, -0.72], Math.max(210, m * (asp < 1.3 ? 1.1 : 0.95) + 40)); } catch (e) {} }
   function sofaFocus(k) { if (k) KR.fo = k; KR.fs = Date.now(); [350, 1300].forEach(function (t) { setTimeout(function () { if (KR.state === 'ok') sofaLook(); }, t); }); }
   // sul cellulare, mentre il cliente sceglie il divano, il 3D resta fermo in alto e si vede cambiare
   function sofaStick() {
