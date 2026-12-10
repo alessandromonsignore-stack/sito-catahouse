@@ -2414,6 +2414,8 @@ section[id] { scroll-margin-top: 90px; }
       }
     });
     if (P.pan) rect(x0 + P.pan.s0 * k, Y(P.pan.y1), (P.pan.s1 - P.pan.s0) * k, (P.pan.y1 - 66) * v, 'kl thin');
+    var SPP = spcOk(row);
+    if (SPP) { var sq = SPC_MOD[row.spec.m], sx = x0 + (SPP.x - sq[3] / 2) * k, sw2 = sq[3] * k, sh2 = sq[4] * v; if (sq[6]) line('M' + sx + ' ' + Y(SPP.y + sq[4] / 2) + ' a' + sw2 / 2 + ' ' + sh2 / 2 + ' 0 1 0 ' + sw2 + ' 0 a' + sw2 / 2 + ' ' + sh2 / 2 + ' 0 1 0 ' + (-sw2) + ' 0', 'kl'); else rect(sx, Y(SPP.y + sq[4]), sw2, sh2, 'kl'); }
     P.pens.forEach(function (q) { rect(x0 + q.s * k, Y(204), q.w * k, 36 * v, 'kl'); line('M' + (x0 + (q.s + q.w / 2) * k - 10) + ' ' + (Y(168) - 8) + ' L' + (x0 + (q.s + q.w / 2) * k + 10) + ' ' + (Y(168) - 8), 'kl'); });
     if (P.tv) {
       var tx = x0 + P.tv.s0 * k, tw = (P.tv.s1 - P.tv.s0) * k;
@@ -2449,6 +2451,7 @@ section[id] { scroll-margin-top: 90px; }
     });
     P.pens.forEach(function (q) { bx(q.s, q.s + q.w, 168, 204, 0, 35, 'up'); });
     if (P.pan) bx(P.pan.s0, P.pan.s1, 66, P.pan.y1, 0, 2, 'pan');
+    var SP3 = spcOk(row); if (SP3) { var s3 = SPC_MOD[row.spec.m]; bx(SP3.x - s3[3] / 2, SP3.x + s3[3] / 2, SP3.y, SP3.y + s3[4], 0, 3, 'tvl'); }
     if (P.tv) bx(P.tv.s0, P.tv.s1, 85, 155, 0, 5, 'tv');
     P.fins.forEach(function (f) {
       var f0 = xs + f.da, f1 = f0 + f.w, fy0 = f.terra ? 0 : 105, fy1 = f.door ? 210 : f.terra ? 225 : 215;
@@ -2999,12 +3002,12 @@ section[id] { scroll-margin-top: 90px; }
     wallComp.innerHTML = plan.rows.map(function (r) {
       var pz = r.kind === 'soggiorno' ? (function (P) { return P.pens.map(function (q) { return { t: 'pensile', w: q.w }; }).concat(P.pan ? [{ t: 'boiserie_tv', w: P.pan.s1 - P.pan.s0 }] : []); })(livingParts(r)) : pensOf(r).filter(function (m) { return m.t !== 'raccordo'; });
       return '<p><b>' + esc(r.nome) + '</b>: ' + r.mods.filter(function (m) { return m.t !== 'raccordo'; }).map(function (m) { return esc(m.t === 'madia' && r.madia ? tzMNome(r.madia) : m.t === 'libreria' && r.lib ? tzLNome(r.lib) : m.t === 'consolle' && r.cons ? cnsNome(r.cons, false, true) : tName(m)); }).join(' · ') + '</p>' + (pz.length ? '<p><b>' + esc(r.nome) + ', ' + esc(TX.pensT) + '</b>: ' + pz.map(function (m) { return esc(tName(m)); }).join(' · ') + '</p>' : '');
-    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p><div class="sofa-dis">' + plan.sofa.pezzi.map(function (x) { var im = x.lato === 'SX' && x.a.imgSx ? x.a.imgSx : x.a.img; return im ? '<img loading="lazy" alt="' + esc(x.a.c + ' ' + x.a.d) + '" title="' + esc(x.a.c + (x.lato && x.lato !== 'angolo' ? ' ' + x.lato : '') + ' L. ' + x.a.L) + '" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(im) + '">' : ''; }).join('') + '</div>' + (sofaExtra(plan.sofa) ? '<p>' + esc(sofaExtra(plan.sofa).replace(/^ \+ /, '')) + '</p>' : '') : '') + (tvlOf(plan) ? '<p><b>' + esc(TVLL.tit) + '</b>: ' + esc(tvlNome(plan.tvl)) + '</p>' : '') + (cnsCheck(plan) ? '<p><b>' + esc(CNSL.tit) + '</b>: ' + esc(cnsNome(plan.cnsD)) + ' · ' + esc(CNSL.dietroW) + '</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + (plan.tavolo.zam ? 'Zamagna ' + esc(plan.tavolo.zam.m) + ' · ' : '') + plan.tavolo.L + ' × ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' (' + esc(TX.extTo.replace('{n}', plan.tavolo.zam.x)) + ')' : '') + ' · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' + (plan.tavolo.zam ? '<p><b>' + esc(TX.chairs) + '</b>: ' + esc(TX.chairsTxt) + '</p>' : '') : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: ' + (tzSep(plan.tavolo) ? esc(tzLNome(tzSep(plan.tavolo))) : '180 × 35 × 200 cm') + '</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
+    }).join('') + (plan.sofa ? '<p><b>' + esc(TX.sofa) + '</b>: Samoa ' + esc(window.CHSofa.cap(plan.sofa.modello)) + ' · ' + plan.sofa.lati[0].L + ' cm</p><div class="sofa-dis">' + plan.sofa.pezzi.map(function (x) { var im = x.lato === 'SX' && x.a.imgSx ? x.a.imgSx : x.a.img; return im ? '<img loading="lazy" alt="' + esc(x.a.c + ' ' + x.a.d) + '" title="' + esc(x.a.c + (x.lato && x.lato !== 'angolo' ? ' ' + x.lato : '') + ' L. ' + x.a.L) + '" src="https://catahouse-preventivi.netlify.app/disegni/' + esc(im) + '">' : ''; }).join('') + '</div>' + (sofaExtra(plan.sofa) ? '<p>' + esc(sofaExtra(plan.sofa).replace(/^ \+ /, '')) + '</p>' : '') : '') + (tvlOf(plan) ? '<p><b>' + esc(TVLL.tit) + '</b>: ' + esc(tvlNome(plan.tvl)) + '</p>' : '') + (spcRow(plan) ? '<p><b>' + esc(SPCL.tit) + '</b>: ' + esc(spcNome(spcRow(plan))) + '</p>' : '') + (cnsCheck(plan) ? '<p><b>' + esc(CNSL.tit) + '</b>: ' + esc(cnsNome(plan.cnsD)) + ' · ' + esc(CNSL.dietroW) + '</p>' : '') + (plan.tavolo ? '<p><b>' + esc(TX.table) + '</b>: ' + (plan.tavolo.zam ? 'Zamagna ' + esc(plan.tavolo.zam.m) + ' · ' : '') + plan.tavolo.L + ' × ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' (' + esc(TX.extTo.replace('{n}', plan.tavolo.zam.x)) + ')' : '') + ' · ' + esc(TX.seats.replace('{n}', plan.tavolo.posti)) + '</p>' + (plan.tavolo.zam ? '<p><b>' + esc(TX.chairs) + '</b>: ' + esc(TX.chairsTxt) + '</p>' : '') : '') + (plan.tavolo && plan.tavolo.lib ? '<p><b>' + esc(TX.shelf) + '</b>: ' + (tzSep(plan.tavolo) ? esc(tzLNome(tzSep(plan.tavolo))) : '180 × 35 × 200 cm') + '</p>' : '') + '<p class="note">' + esc(TX.pcNote) + '</p>';
     var noteTxt = (plan.note || []).length ? ' | NOTE: ' + plan.note.join('; ') : '';
     window.__pcProg = 'Progettista (codici Prima Cucine indicativi, da verificare): ' + plan.rows.map(function (r) {
       var nIt = 0; return (r.kind === 'parete' ? 'Parete ' + String(r.nome).trim().slice(-1) : ({ penisola: 'Penisola', isola: 'Isola' }[r.kind] || r.kind)) + ' ' + (r.pcS || r.pcE ? (r.L + (r.pcS ? 60 : 0) + (r.pcE ? 60 : 0)) + ' cm (mobili ' + r.L + ' cm + angolo)' : r.L + ' cm') + finsTxt(r) + (r.water != null ? ' [attacco acqua a ' + r.water + ' cm]' : '') + ': ' + r.mods.map(function (m) { return m.t === 'madia' && r.madia ? tzMNome(r.madia, true) + ' L. ' + m.w + ' (prezzo dal listino Zamagna)' : m.t === 'libreria' && r.lib ? tzLNome(r.lib, true) + ' (prezzo dal listino Zamagna)' : m.t === 'consolle' && r.cons ? cnsNome(r.cons, true) + ' (prezzo dal listino Zamagna)' : pcLine(m); }).join(' + ') + (pensOf(r).length ? ' + Pensili: ' + pensOf(r).map(pcLine).join(' + ') : '') + backTxt(r) + snackTxt(r) + (r.kind !== 'parete' && r.mods.some(function (m) { return m.t === 'piano_cottura' || m.t === 'forno_sotto'; }) ? ' + Base fuochi: predisposizione per piano cottura a induzione (CAD 63, listino Cucine pag. 372) e foro top per induzione con fresate per aerazione (listino Complementi); se il cliente sceglie il piano con cappa integrata: predisposizione per cappa integrata (base ante battenti 32, base cestoni 53, listino Cucine pag. 372)' : '');
     }).join(' | ') + plan.rows.filter(function (r) { return r.kind === 'soggiorno'; }).map(function (r) { var P = livingParts(r), PC = { 45: '0480PE', 60: '0481PE', 75: '0079PE', 90: '0482PE', 120: '0483PE' }; return (P.pens.length ? ' | Pensili soggiorno H. 36 prof. 35 1 ribalta: ' + P.pens.map(function (q) { return 'L. ' + q.w + ' (' + (PC[q.w] || 'su misura') + ')'; }).join(' + ') : '') + (P.pan ? ' | Pannello RITMO Sp. 1,8 cm dietro la TV L. ' + (P.pan.s1 - P.pan.s0) + ' H. ' + (P.pan.y1 - 66) + ' (7135, ' + ((P.pan.s1 - P.pan.s0) * (P.pan.y1 - 66) / 10000).toFixed(2).replace('.', ',') + ' mq, listino Complementi)' : ''); }).join('') +
-      (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) + sofaExtra(plan.sofa, true) : '') + (tvlOf(plan) ? ' | ' + tvlNome(plan.tvl, true) + ' (prezzo dal listino Zamagna)' : '') + (cnsCheck(plan) ? ' | ' + cnsNome(plan.cnsD, true) + ', dietro il divano (prezzo dal listino Zamagna)' : '') +
+      (plan.sofa ? ' | Divano Samoa ' + window.CHSofa.cap(plan.sofa.modello) + ' (' + plan.sofa.col + '), ' + plan.sofa.forma + ' ' + plan.sofa.lati[0].L + ' cm: ' + window.CHSofa.codici(plan.sofa) + sofaExtra(plan.sofa, true) : '') + (tvlOf(plan) ? ' | ' + tvlNome(plan.tvl, true) + ' (prezzo dal listino Zamagna)' : '') + (spcRow(plan) ? ' | ' + spcNome(spcRow(plan), true) + ' (prezzo dal listino Zamagna)' : '') + (cnsCheck(plan) ? ' | ' + cnsNome(plan.cnsD, true) + ', dietro il divano (prezzo dal listino Zamagna)' : '') +
       (plan.tavolo ? ' | Zona pranzo' + (plan.tavolo.room ? '' : ' ' + (plan.tavolo.zona || plan.tavolo.zw) + ' cm') + ': tavolo ' + (plan.tavolo.zam ? 'Zamagna ' + plan.tavolo.zam.m + ' ' + plan.tavolo.zam.c + ' ' : '') + plan.tavolo.L + ' x ' + (plan.tavolo.b || 90) + ' cm' + (plan.tavolo.zam && plan.tavolo.zam.x > plan.tavolo.L ? ' allungabile a ' + plan.tavolo.zam.x : '') + (plan.tavolo.room ? ' (posizione nella pianta)' : plan.tavolo.seq ? ' davanti alla cucina' : plan.tavolo.perp ? ' perpendicolare alla parete' : ' parallelo alla parete') + ', ' + plan.tavolo.posti + ' sedie (modelli da scegliere in negozio)' + (plan.tavolo.lib ? (tzSep(plan.tavolo) ? ' | Separè: ' + tzLNome(tzSep(plan.tavolo), true) + ' (prezzo dal listino Zamagna)' : ' | Libreria divisoria bifacciale tra zona pranzo e divano, circa 180 x 35 x 200 cm (da definire)') : '') : '');
     window.__pcProg += noteTxt;
     aiExpl.textContent = plan.spiegazione;
@@ -4072,7 +4075,7 @@ section[id] { scroll-margin-top: 90px; }
       var lvRun = null;
       if (sog.tv || sog.tav) {
         var LP = livingParts(sog);
-        lvRun = { O: [xs, 0, 0], u: [1, 0, 0], n: [0, 0, 1], kind: 'living', L: sog.L, mods: sog.mods.map(function (m) { return { t: m.t, w: m.w }; }), pens: [], fins: LP.fins.map(function (f) { return { da: f.da, w: f.w, terra: !!f.terra, door: !!f.door }; }), lv: { madia: sog.madia ? tzM3d(sog.madia) : null, libreria: sog.lib ? tzL3d(sog.lib) : null, consolle: sog.cons ? cns3d(sog.cons) : null, separe: sog.tav ? tzSep3d(sog.tav, xs) : null, pens: LP.pens, pan: LP.pan, tv: LP.tv, sofa: [], model: plan.sofa ? plan.sofa.modello : '', opt: plan.sofa ? sofaOpt3d(plan.sofa) : null, table: tz3d(sog.tav) } };
+        lvRun = { O: [xs, 0, 0], u: [1, 0, 0], n: [0, 0, 1], kind: 'living', L: sog.L, mods: sog.mods.map(function (m) { return { t: m.t, w: m.w }; }), pens: [], fins: LP.fins.map(function (f) { return { da: f.da, w: f.w, terra: !!f.terra, door: !!f.door }; }), lv: { madia: sog.madia ? tzM3d(sog.madia) : null, libreria: sog.lib ? tzL3d(sog.lib) : null, specchio: spc3d(sog), consolle: sog.cons ? cns3d(sog.cons) : null, separe: sog.tav ? tzSep3d(sog.tav, xs) : null, pens: LP.pens, pan: LP.pan, tv: LP.tv, sofa: [], model: plan.sofa ? plan.sofa.modello : '', opt: plan.sofa ? sofaOpt3d(plan.sofa) : null, table: tz3d(sog.tav) } };
         (S.runs = S.runs || []).push(lvRun);
       }
       if (plan.sofa && window.CHSofa) {
@@ -4635,6 +4638,34 @@ section[id] { scroll-margin-top: 90px; }
     if (cs) h += cnsRows(cs, 'so');
     return h;
   }
+  // ---- specchi Zamagna (modelli ufficiali del configuratore): sopra la madia o la consolle della sala da pranzo, centrati, 25 cm sopra il piano ----
+  // SPC_MOD: [nome, codice, figurina, L, H (misure del file 3D), colori in vendita, tondo]; R.spec = { m: indice, c: colore }
+  var SPC_MOD = [['Domus', 'T6000', 'domus', 120, 120, ['BR', 'FU'], 1], ['Atlas', 'T6002', 'atlas', 120, 119.9, ['BR', 'FU'], 1], ['Eclisse', 'T6003', 'eclisse', 100.4, 69.5, ['BR', 'FU'], 0],
+    ['Nuvola', 'T6006', 'nuvola', 89.3, 89.9, [], 0], ['Andrea', 'TE5000', 'andrea', 134.4, 90.1, ['BR', 'FU'], 0], ['Giò', 'TE5001', 'gio', 124.3, 120, ['BR', 'FU'], 0],
+    ['Ivo', 'TE5002', 'ivo', 163.8, 85, ['BR', 'FU'], 0], ['Piero', 'TE5003', 'piero', 120, 120, ['BR', 'FU'], 1], ['Bolla', 'TE5004', 'bolla', 124, 130.6, ['BR', 'FU'], 0],
+    ['Fiore', 'TE5005', 'fiore', 140.2, 120.2, ['M'], 0], ['Onda', 'TE5006', 'onda', 124.9, 124.9, ['BR', 'FU'], 1], ['Rainbow', 'TE5007', 'rainbow', 99.6, 99.6, ['BR', 'FU'], 1]];
+  var SPC_SW = { BR: '#756648', FU: '#4a4846', M: '#d8d8d8' };
+  var SPCL_IT = {"t": "Specchio sopra il mobile", "col": "Specchio: colore", "tit": "Specchio", "solo": "Lo specchio si può mettere sopra una madia o una consolle", "fin": "Sopra il mobile c'è una finestra: lo specchio non ci sta", "sopra_m": "sopra la madia", "sopra_c": "sopra la consolle", "cn": {"BR": "Bronzo", "FU": "Fumè", "M": "Molato con incisione"}}, SPCL = {"t": "Miroir au-dessus du meuble", "col": "Miroir : couleur", "tit": "Miroir", "solo": "Le miroir peut aller au-dessus d'un buffet ou d'une console", "fin": "Il y a une fenêtre au-dessus du meuble : le miroir ne rentre pas", "sopra_m": "au-dessus du buffet", "sopra_c": "au-dessus de la console", "cn": {"BR": "Bronze", "FU": "Fumé", "M": "Biseauté avec gravure"}};
+  function spcNuova(i) { var q = SPC_MOD[i]; return { m: i, c: q[5][0] || null }; }
+  function spcMis(q) { return q[6] ? 'Ø ' + Math.round(q[3]) : Math.round(q[3]) + ' × ' + Math.round(q[4]); }
+  function spcCod(sp) { var q = SPC_MOD[sp.m]; return q[1] + (sp.c || (q[1] === 'T6006' ? 'A' : '')); }
+  // dove va lo specchio: centrato sulla madia o sulla consolle, 25 cm sopra il piano; null = niente mobile, 'fin' = c'e' una finestra sopra
+  function spcPos(R) {
+    var sp = R && R.spec; if (!sp || !(R.madia || R.cons)) return null;
+    var q = SPC_MOD[sp.m], s = 0, x = null;
+    (R.mods || []).forEach(function (m) { if (x == null && (m.t === 'madia' || m.t === 'consolle')) x = s + m.w / 2; s += m.w; });
+    if (x == null) return null;
+    if (finHit(finsOf(R).filter(function (f) { return !f.terra; }), x - q[3] / 2, q[3], 2)) return 'fin';
+    var hm = R.madia ? tzMh(R.madia) : CNS_MOD[R.cons.m][5];
+    return { x: x, y: Math.min(hm + 25, WALLH - 3 - q[4]) };
+  }
+  function spcOk(R) { var p = spcPos(R); return p && p !== 'fin' ? p : null; }
+  function spcRow(plan) { return ((plan && plan.rows) || []).filter(function (r) { return spcOk(r); })[0] || null; }
+  function spc3d(R) { var p = spcOk(R); return p ? { f: SPC_MOD[R.spec.m][1], c: R.spec.c || 'BR', x: p.x, y: p.y, z: 0 } : null; }
+  function spcNome(R, it) {
+    var L = it ? SPCL_IT : SPCL, sp = R.spec, q = SPC_MOD[sp.m];
+    return (it ? 'Specchio Zamagna ' : '') + q[0] + ' ' + spcMis(q) + ' cm (' + spcCod(sp) + ')' + (sp.c ? ', ' + L.cn[sp.c] : '') + ', ' + (R.cons ? L.sopra_c : L.sopra_m);
+  }
   var TZL_IT = {"mp": "Sulla parete", "mb": "Madia: basamento", "mc": "Madia: colore", "tm": "Tavolo Zamagna: modello", "tp": "Tavolo: piano", "tb": "Tavolo e sedie: struttura", "sm": "Sedie Zamagna: modello ({n})", "sc": "Sedie: rivestimento", "piani": ["Rovere naturale", "Noce canaletto", "Ceramica calacatta oro", "Ceramica noir desir", "Cemento scuro", "Bianco assoluto opaco", "Vetro dekor fumé"], "basi": ["Nero industry", "Bronzo", "Champagne", "Titanio", "Corten", "Antracite", "Bianco"], "col": ["Tortora", "Grigio antracite", "Verde bosco", "Senape", "Bordeaux", "Blu notte", "Sabbia", "Nero"]};
   var TZL = {"lp": "Bibliothèque au mur", "sp": "Séparation (bibliothèque double face)", "mo": "Modules en largeur", "al": "Rangées en hauteur", "ve": "Vertical", "ori": "Horizontal", "co": "Couleur", "nospace": "Pas de place pour la séparation derrière la table", "mp": "Au mur", "mb": "Buffet : piètement", "mc": "Buffet : couleur", "tm": "Table Zamagna : modèle", "tp": "Table : plateau", "tb": "Table et chaises : structure", "sm": "Chaises Zamagna : modèle ({n})", "sc": "Chaises : revêtement", "piani": ["Chêne naturel", "Noyer canaletto", "Céramique calacatta or", "Céramique noir désir", "Béton foncé", "Blanc absolu mat", "Verre dekor fumé"], "basi": ["Noir industry", "Bronze", "Champagne", "Titane", "Corten", "Anthracite", "Blanc"], "col": ["Taupe", "Gris anthracite", "Vert forêt", "Moutarde", "Bordeaux", "Bleu nuit", "Sable", "Noir"], "titolo": "Le coin repas", "forma": "Table : forme", "forme": ["Ronde", "Ovale", "Carrée", "Rectangulaire"], "gambe": "Table : pieds", "sedie": "Les chaises", "poco": "Pour {p} personnes cette table est petite : {n} chaises seulement. Pour tout le monde, choisissez la table rectangulaire.", "back": "↓ Retour aux choix de la table"};
   // zona pranzo Zamagna: modello del tavolo, piano, basamento, modello e colore delle sedie (come su zamagna.it)
@@ -4762,10 +4793,15 @@ section[id] { scroll-margin-top: 90px; }
     else if (k === 'mc' && R.madia) R.madia.c = TZ_MADIE[R.madia.i][4][i];
     else if (k.charAt(0) === 'l' && R.lib) tzLCambia(R.lib, k.charAt(1), i, tzInner(R) - 20);
     else if (/^c[psi]$/.test(k) && R.cons) cnsCambiaQ(R.cons, k.charAt(1), i);
+    else if (k === 'rm') R.spec = i ? spcNuova(i - 1) : null;
+    else if (k === 'rc' && R.spec) R.spec.c = SPC_MOD[R.spec.m][5][i] || R.spec.c;
     var pieno = R.madia || R.lib || R.cons, mw = R.madia ? tzMw(R.madia) : R.lib ? tzLW(R.lib) : R.cons ? CNS_MOD[R.cons.m][3] : 0, mt = R.lib ? 'libreria' : R.cons ? 'consolle' : 'madia';
     R.mods = diningWall(R.L, !pieno, R.cols, mw, mt); R.noUp = !!pieno;
     if (pieno && !R.mods.some(function (m) { return m.t === mt; })) { R.madia = null; R.lib = null; R.cons = null; R.mods = diningWall(R.L, true, R.cols); R.noUp = false; }
     if (R.fins && R.fins.length) freeLiving(R);
+    // specchio: solo sopra madia o consolle; se sopra c'e' una finestra non si mette (e lo si dice)
+    if (!(R.madia || R.cons)) R.spec = null;
+    R.specNo = false; if (R.spec && spcPos(R) === 'fin') { R.spec = null; R.specNo = true; }
   }
   function tz3d(T) {
     if (!T) return null; var o = tzCur(T), f = tzForma(T);
@@ -4807,6 +4843,11 @@ section[id] { scroll-margin-top: 90px; }
         if (MQ[3].length > 1) h += '<p>' + esc(TZL.mb) + '</p><div class="tz-strip" data-k="mb">' + MQ[3].map(function (x, i) { return tile('mb', i, RW.madia.b === i, '<img loading="lazy" src="/tex/pranzo/mdb_' + 'ABCDE'[i] + '.jpg" alt="' + 'ABCDE'[i] + '">'); }).join('') + '</div>';
         h += row(TZL.mc, MQ[4].map(function (n, i) { return bt('mc', i, RW.madia.c === n, n, 'border-left:14px solid ' + (TZ_MHEX[n] || '#777')); }).join(''));
       }
+      if (RW.madia || RW.cons) {
+        h += '<p>' + esc(SPCL.t) + '</p><div class="tz-strip" data-k="rm">' + tile('rm', 0, !RW.spec, '<img loading="lazy" src="/tex/pranzo/spc_no.jpg" alt="">') + SPC_MOD.map(function (q, i) { return tile('rm', i + 1, RW.spec && RW.spec.m === i, '<img loading="lazy" src="/tex/pranzo/spc_' + q[2] + '.jpg" alt="' + esc(q[0]) + '">'); }).join('') + '</div>';
+        if (RW.specNo || (RW.spec && spcPos(RW) === 'fin')) h += '<p class="tz-poco">' + esc(SPCL.fin) + '</p>';
+        if (RW.spec && SPC_MOD[RW.spec.m][5].length) h += row(SPCL.col, SPC_MOD[RW.spec.m][5].map(function (c, i) { return bt('rc', i, RW.spec.c === c, SPCL.cn[c], 'border-left:14px solid ' + SPC_SW[c]); }).join(''));
+      } else if (!RW.lib) h += '<p class="tz-poco">' + esc(SPCL.solo) + '</p>';
     }
     var SP = tzSep(T);
     h += '<p>' + esc(TZL.sp) + '</p><div class="tz-strip" data-k="sp">' + tile('sp', 0, !SP, '<img loading="lazy" src="/tex/pranzo/sp_no.jpg" alt="">') + TZ_LIB.map(function (q, i) { return tile('sp', i + 1, SP && SP.i === i, '<img loading="lazy" src="/tex/pranzo/lb_' + q[2] + '.jpg" alt="' + esc(q[0]) + '">'); }).join('') + '</div>';
@@ -4824,7 +4865,7 @@ section[id] { scroll-margin-top: 90px; }
     if (k === 'tf') { T.forma = TZ_FORME[i]; T.zm = null; render(P, lastRendered[1]); sofaShow('tav'); return; }
     if (k === 'tg') { var o = tzOpz(T)[i]; if (o) T.zm = o.m; render(P, lastRendered[1]); sofaShow('tav'); return; }
     if (k === 'sm') { T.sm = i; render(P, lastRendered[1]); sofaShow('tav'); return; }
-    if (/^(md|mb|mc|lw|lh|lo|lk|cp|cs|ci)$/.test(k)) { var RW = tzRow(P, T); if (RW) { tzMadia(RW, k, i); render(P, lastRendered[1]); sofaShow('tav'); } return; }
+    if (/^(md|mb|mc|lw|lh|lo|lk|cp|cs|ci|rm|rc)$/.test(k)) { var RW = tzRow(P, T); if (RW) { tzMadia(RW, k, i); render(P, lastRendered[1]); sofaShow('tav'); } return; }
     if (/^(sp|sw|sh|so|sk)$/.test(k)) { tzSepSet(P, T, k, i); render(P, lastRendered[1]); sofaShow('tav'); return; }
     KR.fin[k] = i; if (window.CH3D) window.CH3D.setFin(k, i);
     b.parentNode.querySelectorAll('[data-tf]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
